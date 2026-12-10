@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NorthBridge — Where events become opportunities | Tech that connects</title>
+  <meta name="description" content="NorthBridge is a Moroccan tech initiative starting from northern Morocco and expanding nationwide to connect students, young tech talents, universities, and companies through hackathons, CTFs, training, and mobile tech festivals." />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Prevent flash of unstyled theme -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('nb_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Critical sizing safeguards so logos/SVGs never stretch while styles load -->
+  <style>
+    img, svg { max-width: 100%; }
+    img { height: auto; }
+    .brand-logo { width: 32px; height: 32px; max-width: 32px; max-height: 32px; object-fit: contain; }
+    .hero-logo-img { max-width: 204px; max-height: 148px; width: auto; height: auto; object-fit: contain; }
+    .brand-logo-fallback, .hero-logo-fallback { display: none; }
+  </style>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#hero" class="brand" aria-label="NorthBridge Home">
+        <div class="brand-logo-wrap">
+          <img src="./assets/logo.png" alt="NorthBridge Logo" width="32" height="32" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="brand-logo-fallback" aria-hidden="true">
+            <svg width="32" height="24" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 42V18C12 10 18 6 32 6C46 6 52 10 52 18V42" stroke="url(#nbGradNav)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M18 26H25L29 17L34 32L38 22L41 26H48" stroke="#00B4D8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="nbGradNav" x1="12" y1="6" x2="52" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#00B4D8"/>
+                  <stop offset="0.5" stop-color="#2563EB"/>
+                  <stop offset="1" stop-color="#8B5CF6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NorthBridge</span>
+          <span class="brand-sub" data-i18n="brand.taglineShort">Tech that connects</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#poles" class="nav-link" data-i18n="nav.poles">Activity Poles</a>
+        <a href="#why" class="nav-link" data-i18n="nav.why">Why Us</a>
+        <a href="#audience" class="nav-link" data-i18n="nav.audience">Ecosystem</a>
+        <a href="#tour" class="nav-link" data-i18n="nav.tour">City Tour</a>
+        <a href="#community" class="nav-link" data-i18n="nav.community">Community</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Join Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ=="
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-icon-ig"
+          aria-label="NorthBridge Instagram"
+          title="Instagram @north.bridgeofficiel"
+          data-instagram-link
+          data-instagram-title
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span class="ig-label-desktop">Instagram</span>
+        </a>
+
+        <button type="button" id="lang-toggle" class="control-pill" aria-label="Switch language">
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang-opt="fr">FR</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="control-icon-btn" aria-label="Toggle color theme" title="Toggle Light / Dark mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" x2="21" y1="6" y2="6"></line>
+            <line x1="3" x2="21" y1="12" y2="12"></line>
+            <line x1="3" x2="21" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#poles" class="mobile-nav-link" data-i18n="nav.poles">Activity Poles</a>
+        <a href="#why" class="mobile-nav-link" data-i18n="nav.why">Why Us</a>
+        <a href="#audience" class="mobile-nav-link" data-i18n="nav.audience">Ecosystem</a>
+        <a href="#tour" class="mobile-nav-link" data-i18n="nav.tour">City Tour</a>
+        <a href="#community" class="mobile-nav-link" data-i18n="nav.community">Community</a>
+        <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Join Us</a>
+        <a
+          href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ=="
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-instagram mobile-ig-btn"
+          data-instagram-link
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span data-i18n="cta.instagram">Follow @north.bridgeofficiel</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-cyan" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-purple" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Born in Northern Morocco · Nationwide Tech Tour</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="gradient-text" data-i18n="hero.taglinePrimary">Where events become opportunities</span>
+          </h1>
+          <p class="hero-subtitle-tag" data-i18n="hero.taglineSecondary">Tech that connects — IT · AI · Cybersecurity · Robotics</p>
+
+          <p class="hero-description" data-i18n="hero.description">
+            NorthBridge bridges the gap between ambitious students, young tech talents, universities, and recruiting companies. Starting from Tétouan &amp; Tangier to reach cities across Morocco, we turn live hackathons, CTFs, and training into direct career pathways.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#poles" class="btn btn-primary">
+              <span data-i18n="hero.ctaExplore">Explore Our 7 Poles</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-outline" data-i18n="hero.ctaJoin">Join / Partner With Us</a>
+            <a
+              href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-instagram"
+              data-instagram-link
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+              <span data-i18n="hero.ctaInstagram">Instagram</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat-item">
+              <span class="hero-stat-value">7</span>
+              <span class="hero-stat-label" data-i18n="hero.stat1">Activity Poles</span>
+            </div>
+            <div class="hero-stat-divider" aria-hidden="true"></div>
+            <div class="hero-stat-item">
+              <span class="hero-stat-value">5+</span>
+              <span class="hero-stat-label" data-i18n="hero.stat2">Moroccan Tour Cities</span>
+            </div>
+            <div class="hero-stat-divider" aria-hidden="true"></div>
+            <div class="hero-stat-item">
+              <span class="hero-stat-value">100%</span>
+              <span class="hero-stat-label" data-i18n="hero.stat3">Practice &amp; Employability</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-emblem-card">
+            <div class="emblem-ring emblem-ring-outer" aria-hidden="true"></div>
+            <div class="emblem-ring emblem-ring-inner" aria-hidden="true"></div>
+            <div class="hero-logo-stage">
+              <img
+                src="./assets/logo.png"
+                alt="NorthBridge Emblem — Tech that connects"
+                width="204"
+                height="148"
+                class="hero-logo-img"
+                onerror="this.style.display='none'; document.getElementById('hero-logo-fallback').style.display='flex';"
+              />
+              <div id="hero-logo-fallback" class="hero-logo-fallback" aria-hidden="true">
+                <svg width="150" height="112" viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 104V46C24 22 46 12 80 12C114 12 136 22 136 46V104" stroke="url(#heroArchGrad)" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M36 60H54L64 38L78 82L90 48L98 60H124" stroke="#00B4D8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="52" cy="86" r="4" fill="#00B4D8"/>
+                  <circle cx="80" cy="76" r="4" fill="#2563EB"/>
+                  <circle cx="108" cy="86" r="4" fill="#8B5CF6"/>
+                  <defs>
+                    <linearGradient id="heroArchGrad" x1="24" y1="12" x2="136" y2="104" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#00B4D8"/>
+                      <stop offset="0.5" stop-color="#2563EB"/>
+                      <stop offset="1" stop-color="#8B5CF6"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+            <div class="hero-emblem-caption">
+              <span class="caption-name">NorthBridge</span>
+              <span class="caption-sub" data-i18n="hero.cardSub">Tech that connects · SARL Initiative</span>
+            </div>
+
+            <div class="floating-chip chip-top-left">
+              <span class="chip-dot cyan"></span>
+              <span data-i18n="hero.chip1">AI &amp; Cyber CTFs</span>
+            </div>
+            <div class="floating-chip chip-bottom-right">
+              <span class="chip-dot purple"></span>
+              <span data-i18n="hero.chip2">PFE / PFA &amp; Talent Bridge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Activity Poles Section -->
+    <section id="poles" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="poles.eyebrow">What We Do</span>
+          <h2 class="section-title" data-i18n="poles.title">Our 7 Activity Poles</h2>
+          <p class="section-subtitle" data-i18n="poles.subtitle">
+            An integrated ecosystem combining live competitions, academic partnerships, corporate innovation, hands-on training, and a mobile tech festival.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter activity poles">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true" data-i18n="poles.filterAll">All 7 Poles</button>
+          <button type="button" class="filter-btn" data-filter="competitions" role="tab" aria-selected="false" data-i18n="poles.filterComp">Competitions &amp; Remote</button>
+          <button type="button" class="filter-btn" data-filter="partners" role="tab" aria-selected="false" data-i18n="poles.filterPartners">Schools &amp; Companies</button>
+          <button type="button" class="filter-btn" data-filter="training" role="tab" aria-selected="false" data-i18n="poles.filterTraining">Training &amp; Showcase</button>
+          <button type="button" class="filter-btn" data-filter="festival" role="tab" aria-selected="false" data-i18n="poles.filterFestival">Carnaval Tech</button>
+        </div>
+
+        <div class="poles-grid" id="poles-grid">
+          <!-- Pole 1 -->
+          <article class="pole-card" data-category="competitions">
+            <div class="pole-card-top">
+              <span class="pole-number">01</span>
+              <div class="pole-icon cyan" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+              </div>
+            </div>
+            <h3 class="pole-title" data-i18n="poles.p1.title">Tech Events &amp; Competitions</h3>
+            <p class="pole-desc" data-i18n="poles.p1.desc">
+              High-energy challenges designed to test real engineering reflexes under pressure and spotlight top problem solvers.
+            </p>
+            <div class="pole-tags">
+              <span>CTF</span>
+              <span>Hackathons</span>
+              <span>Coding Challenges</span>
+              <span>AI Challenges</span>
+              <span>Robotics</span>
+              <span>Tech Talks</span>
+            </div>
+          </article>
+
+          <!-- Pole 2 -->
+          <article class="pole-card" data-category="partners">
+            <div class="pole-card-top">
+              <span class="pole-number">02</span>
+              <div class="pole-icon blue" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+            </div>
+            <h3 class="pole-title" data-i18n="poles.p2.title">Schools &amp; Universities</h3>
+            <p class="pole-desc" data-i18n="poles.p2.desc">
+              Direct campus collaborations with ENSA, FST, 1337, and engineering schools to turn academic theory into real-world practice.
+            </p>
+            <div class="pole-tags">
+              <span data-i18n="poles.p2.t1">Workshops</span>
+              <span data-i18n="poles.p2.t2">Tech Days</span>
+              <span data-i18n="poles.p2.t3">Mini-Hackathons</span>
+              <span data-i18n="poles.p2.t4">School CTFs</span>
+              <span data-i18n="poles.p2.t5">Career Days</span>
+              <span data-i18n="poles.p2.t6">Practical Projects</span>
+            </div>
+          </article>
+
+          <!-- Pole 3 -->
+          <article class="pole-card" data-category="partners">
+            <div class="pole-card-top">
+              <span class="pole-number">03</span>
+              <div class="pole-icon purple" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect>
+                  <path d="M9 22v-4h6v4"></path>
+                  <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"></path>
+                </svg>
+              </div>
+            </div>
+            <h3 class="pole-title" data-i18n="poles.p3.title">Companies &amp; Startups</h3>
+            <p class="pole-desc" data-i18n="poles.p3.desc">
+              Tailored B2B tech programs helping recruiters evaluate talent in action and elevate their employer brand across Morocco.
+            </p>
+            <div class="pole-tags">
+              <span data-i18n="poles.p3.t1">Corporate Hackathons</span>
+              <span data-i18n="poles.p3.t2">Company CTFs</span>
+              <span data-i18n="poles.p3.t3">Showcases</span>
+              <span data-i18n="poles.p3.t4">Talent Discovery</span>
+              <span data-i18n="poles.p3.t5">Sponsored Challenges</span>
+              <span data-i18n="poles.p3.t6">Networking</span>
+            </div>
+          </article>
+
+          <!-- Pole 4 -->
+          <article class="pole-card" data-category="training">
+            <div class="pole-card-top">
+              <span class="pole-number">04</span>
+              <div class="pole-icon cyan" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+            </div>
+            <h3 class="pole-title" data-i18n="poles.p4.title">Training &amp; Skill Development</h3>
+            <p class="pole-desc" data-i18n="poles.p4.desc">
+              Intensive hands-on bootcamps and workshops led by partner trainers and industry experts on emerging technologies.
+            </p>
+            <div class="pole-tags">
+              <span data-i18n="poles.p4.t1">Cybersecurity</span>
+              <span data-i18n="poles.p4.t2">AI / GenAI</span>
+              <span>Python</span>
+              <span>Web &amp; Cloud</span>
+              <span>Git / GitHub</span>
+              <span data-i18n="poles.p4.t3">Robotics</span>
+            </div>
+          </article>
+
+          <!-- Pole 5 (Featured) -->
+          <article class="pole-card pole-card-featured" data-category="festival">
+            <div class="pole-card-top">
+              <span class="pole-number">05 · <span data-i18n="poles.p5.badge">Flagship</span></span>
+              <div class="pole-icon purple" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+                </svg>
+              </div>
+            </div>
+            <h3 class="pole-title" data-i18n="poles.p5.title">Annual Tech Festival — Carnaval Tech</h3>
+            <p class="pole-desc" data-i18n="poles.p5.desc">
+              Our signature 2-day mobile tech festival traveling from city to city with a full production kit, uniting competition, demos, and hiring.
+            </p>
+            <div class="pole-tags">
+              <span>CTF &amp; Hackathon</span>
+              <span data-i18n="poles.p5.t1">Tech Talks</span>
+              <span data-i18n="poles.p5.t2">AI &amp; Robotics Zones</span>
+              <span>Career Corner</span>
+              <span data-i18n="poles.p5.t3">Exhibitions</span>
+              <span data-i18n="poles.p5.t4">Awards</span>
+            </div>
+          </article>
+
+          <!-- Pole 6 -->
+          <article class="pole-card" data-category="competitions">
+            <div class="pole-card-top">
+              <span class="pole-number">06</span>
+              <div class="pole-icon blue" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" x2="22" y1="12" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+            </div>
+            <h3 class="pole-title" data-i18n="poles.p6.title">Online Challenges</h3>
+            <p class="pole-desc" data-i18n="poles.p6.desc">
+              Remote coding, AI, and security challenges open simultaneously across multiple Moroccan cities via our Knowledge Hub.
+            </p>
+            <div class="pole-tags">
+              <span data-i18n="poles.p6.t1">Multi-City Access</span>
+              <span data-i18n="poles.p6.t2">Remote CTF</span>
+              <span data-i18n="poles.p6.t3">Live Streaming</span>
+              <span data-i18n="poles.p6.t4">Knowledge Hub</span>
+            </div>
+          </article>
+
+          <!-- Pole 7 -->
+          <article class="pole-card" data-category="training">
+            <div class="pole-card-top">
+              <span class="pole-number">07</span>
+              <div class="pole-icon cyan" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                  <path d="M9 18h6"></path>
+                  <path d="M10 22h4"></path>
+                </svg>
+              </div>
+            </div>
+            <h3 class="pole-title" data-i18n="poles.p7.title">Tech Project Showcase</h3>
+            <p class="pole-desc" data-i18n="poles.p7.desc">
+              A dedicated exhibition space where student builders present working apps, AI prototypes, robots, and security tools to recruiters.
+            </p>
+            <div class="pole-tags">
+              <span data-i18n="poles.p7.t1">Web &amp; Mobile Apps</span>
+              <span data-i18n="poles.p7.t2">AI Prototypes</span>
+              <span data-i18n="poles.p7.t3">Robotics</span>
+              <span data-i18n="poles.p7.t4">Cybersecurity</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why NorthBridge Section -->
+    <section id="why" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="why.eyebrow">Our Differentiator</span>
+          <h2 class="section-title" data-i18n="why.title">Why NorthBridge?</h2>
+          <p class="section-subtitle" data-i18n="why.subtitle">
+            Built to overcome geographic centralization, passive paper resumes, and disconnected online formats.
+          </p>
+        </div>
+
+        <div class="compare-grid">
+          <!-- Pillar 1 -->
+          <div class="compare-card">
+            <div class="compare-badge cyan" data-i18n="why.c1.badge">Geographic Equity</div>
+            <h3 class="compare-title" data-i18n="why.c1.title">Mobile Regional Tour vs. Static Events</h3>
+            <div class="compare-split">
+              <div class="compare-old">
+                <span class="compare-label" data-i18n="why.traditionalLabel">Traditional Model</span>
+                <p data-i18n="why.c1.old">Centralized salons in Casablanca &amp; Marrakech with high travel barriers for students in Tétouan, Tangier, Fes, or Oujda.</p>
+              </div>
+              <div class="compare-new">
+                <span class="compare-label" data-i18n="why.nbLabel">NorthBridge Approach</span>
+                <p data-i18n="why.c1.new">An agile mobile festival traveling directly to regional campuses beyond the Casa-Rabat axis with zero travel hurdles.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="compare-card">
+            <div class="compare-badge blue" data-i18n="why.c2.badge">Merit Through Practice</div>
+            <h3 class="compare-title" data-i18n="why.c2.title">Live Technical Proof vs. Passive CVs</h3>
+            <div class="compare-split">
+              <div class="compare-old">
+                <span class="compare-label" data-i18n="why.traditionalLabel">Traditional Model</span>
+                <p data-i18n="why.c2.old">Static PDF resumes dropped at booths where qualified regional talent gets lost in the crowd.</p>
+              </div>
+              <div class="compare-new">
+                <span class="compare-label" data-i18n="why.nbLabel">NorthBridge Approach</span>
+                <p data-i18n="why.c2.new">Recruiters observe candidates live during AI hackathons, Cyber CTFs, and live coding challenges before hiring.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="compare-card">
+            <div class="compare-badge purple" data-i18n="why.c3.badge">Carnaval Tech Spirit</div>
+            <h3 class="compare-title" data-i18n="why.c3.title">Immersive Community vs. Purely Virtual</h3>
+            <div class="compare-split">
+              <div class="compare-old">
+                <span class="compare-label" data-i18n="why.traditionalLabel">Traditional Model</span>
+                <p data-i18n="why.c3.old">Isolated webinars or fragmented campus club activities with limited corporate ties and short lifespan.</p>
+              </div>
+              <div class="compare-new">
+                <span class="compare-label" data-i18n="why.nbLabel">NorthBridge Approach</span>
+                <p data-i18n="why.c3.new">High-energy 2-day in-person festivals backed by a hybrid Knowledge Hub platform for continuous year-round engagement.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Festival Logistics Strip -->
+        <div class="logistics-banner">
+          <div class="logistics-header">
+            <h3 data-i18n="why.logisticsTitle">How Our Mobile Festival Works — 3-Step Agile Logistics</h3>
+            <span class="logistics-tag" data-i18n="why.logisticsTag">2-Day Edition Blueprint</span>
+          </div>
+          <div class="logistics-steps">
+            <div class="logistics-step">
+              <span class="step-num">1</span>
+              <div>
+                <h4 data-i18n="why.step1.title">Prepare</h4>
+                <p data-i18n="why.step1.desc">Select the host city, align with local university partners, and mobilize sponsors &amp; volunteers.</p>
+              </div>
+            </div>
+            <div class="logistics-step">
+              <span class="step-num">2</span>
+              <div>
+                <h4 data-i18n="why.step2.title">Transport &amp; Setup</h4>
+                <p data-i18n="why.step2.desc">Deploy the mobile tech kit (screens, audio, workstations) with full pre-event technical checks.</p>
+              </div>
+            </div>
+            <div class="logistics-step">
+              <span class="step-num">3</span>
+              <div>
+                <h4 data-i18n="why.step3.title">Animate &amp; Capitalize</h4>
+                <p data-i18n="why.step3.desc">Run 2 days of challenges, Career Corner &amp; talks, then measure hiring &amp; Kaizen metrics.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audience Value Section -->
+    <section id="audience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="audience.eyebrow">Built For Everyone</span>
+          <h2 class="section-title" data-i18n="audience.title">Value Across the Tech Ecosystem</h2>
+          <p class="section-subtitle" data-i18n="audience.subtitle">
+            Every stakeholder gains concrete, measurable outcomes — from first PFE internships to qualified engineering hires.
+          </p>
+        </div>
+
+        <div class="audience-tabs" role="tablist" aria-label="Audience segments">
+          <button type="button" class="audience-tab active" data-audience="students" role="tab" aria-selected="true" data-i18n="audience.tabs.students">Students &amp; Talents</button>
+          <button type="button" class="audience-tab" data-audience="schools" role="tab" aria-selected="false" data-i18n="audience.tabs.schools">Schools &amp; Universities</button>
+          <button type="button" class="audience-tab" data-audience="companies" role="tab" aria-selected="false" data-i18n="audience.tabs.companies">Companies &amp; Startups</button>
+          <button type="button" class="audience-tab" data-audience="experts" role="tab" aria-selected="false" data-i18n="audience.tabs.experts">Experts &amp; Mentors</button>
+        </div>
+
+        <div class="audience-panel" id="audience-panel">
+          <!-- Populated dynamically by JS for smooth switching, with clean semantic markup -->
+        </div>
+
+        <!-- Overview 4-column quick matrix on desktop -->
+        <div class="audience-summary-grid">
+          <div class="mini-value-card" data-jump-audience="students">
+            <h4 data-i18n="audience.cards.students.shortTitle">Students</h4>
+            <p data-i18n="audience.cards.students.shortDesc">Direct PFE/PFA &amp; first-job access through live technical proof.</p>
+          </div>
+          <div class="mini-value-card" data-jump-audience="schools">
+            <h4 data-i18n="audience.cards.schools.shortTitle">Schools &amp; Universities</h4>
+            <p data-i18n="audience.cards.schools.shortDesc">Turnkey tech days, school CTFs, workshops &amp; Career Days.</p>
+          </div>
+          <div class="mini-value-card" data-jump-audience="companies">
+            <h4 data-i18n="audience.cards.companies.shortTitle">Companies &amp; Startups</h4>
+            <p data-i18n="audience.cards.companies.shortDesc">Qualified IT sourcing, lower hiring cost &amp; employer branding.</p>
+          </div>
+          <div class="mini-value-card" data-jump-audience="experts">
+            <h4 data-i18n="audience.cards.experts.shortTitle">Experts &amp; Trainers</h4>
+            <p data-i18n="audience.cards.experts.shortDesc">High-impact talks, mentorship, jury roles &amp; regional influence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- City Tour & Platform Preview Section -->
+    <section id="tour" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="tour.eyebrow">Regional Roadmap &amp; Platform</span>
+          <h2 class="section-title" data-i18n="tour.title">City Tour &amp; Live Dashboard Preview</h2>
+          <p class="section-subtitle" data-i18n="tour.subtitle">
+            Starting in Tétouan and Tangier before expanding across Morocco. Select a city below to preview its live tour metrics and platform status.
+          </p>
+        </div>
+
+        <!-- City Selector Pills -->
+        <div class="city-selector" role="tablist" aria-label="Select Moroccan tour city">
+          <button type="button" class="city-pill active" data-city="tetouan" role="tab" aria-selected="true">
+            <span class="city-status-dot live"></span>
+            <span>Tétouan</span>
+            <span class="city-tag" data-i18n="tour.status.active">Launch Hub</span>
+          </button>
+          <button type="button" class="city-pill" data-city="tangier" role="tab" aria-selected="false">
+            <span class="city-status-dot upcoming"></span>
+            <span>Tangier</span>
+            <span class="city-tag" data-i18n="tour.status.next">Next Stop</span>
+          </button>
+          <button type="button" class="city-pill" data-city="fes" role="tab" aria-selected="false">
+            <span class="city-status-dot planned"></span>
+            <span>Fes</span>
+            <span class="city-tag" data-i18n="tour.status.planned">Phase 2</span>
+          </button>
+          <button type="button" class="city-pill" data-city="marrakech" role="tab" aria-selected="false">
+            <span class="city-status-dot planned"></span>
+            <span>Marrakech</span>
+            <span class="city-tag" data-i18n="tour.status.planned">Phase 2</span>
+          </button>
+          <button type="button" class="city-pill" data-city="agadir" role="tab" aria-selected="false">
+            <span class="city-status-dot expansion"></span>
+            <span>Agadir</span>
+            <span class="city-tag" data-i18n="tour.status.expansion">Phase 3</span>
+          </button>
+        </div>
+
+        <!-- Dashboard Preview Window -->
+        <div class="dashboard-frame" aria-live="polite">
+          <div class="dashboard-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="dashboard-url">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>app.northbridge.ma/dashboard</span>
+            </div>
+            <div class="dashboard-city-badge" id="dash-city-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span id="dash-active-city-name">Tétouan</span>
+            </div>
+          </div>
+
+          <div class="dashboard-body">
+            <!-- Left Mini Sidebar -->
+            <aside class="dash-sidebar" aria-hidden="true">
+              <div class="dash-side-brand">
+                <span class="dash-side-dot"></span>
+                <span>NorthBridge Hub</span>
+              </div>
+              <ul class="dash-nav-list">
+                <li class="active" data-i18n="tour.dash.navDashboard">Dashboard</li>
+                <li data-i18n="tour.dash.navEvents">Events</li>
+                <li data-i18n="tour.dash.navRegs">Registrations</li>
+                <li data-i18n="tour.dash.navCompanies">Companies</li>
+                <li data-i18n="tour.dash.navTraining">Training</li>
+                <li data-i18n="tour.dash.navTour">City Tour</li>
+              </ul>
+              <div class="dash-illustrative-note" data-i18n="tour.dash.illustrative">
+                Illustrative preview metrics
+              </div>
+            </aside>
+
+            <!-- Main Dashboard Content -->
+            <div class="dash-main">
+              <div class="dash-header-banner">
+                <div>
+                  <span class="dash-banner-eyebrow" data-i18n="tour.dash.bannerEyebrow">NorthBridge Knowledge Hub</span>
+                  <h3 class="dash-banner-title" id="dash-banner-title">Edition Overview — Tétouan</h3>
+                  <p class="dash-banner-sub" id="dash-banner-sub">ENSA · FST · Regional Tech Talent Hub</p>
+                </div>
+                <span class="dash-status-pill" id="dash-status-pill">Active Launch Hub</span>
+              </div>
+
+              <!-- 4 KPI Cards -->
+              <div class="dash-kpi-grid">
+                <div class="dash-kpi-card">
+                  <span class="kpi-label" data-i18n="tour.dash.kpiParticipants">Participants</span>
+                  <strong class="kpi-value" id="kpi-participants">2,850</strong>
+                  <span class="kpi-trend up" id="kpi-participants-trend">+12%</span>
+                </div>
+                <div class="dash-kpi-card">
+                  <span class="kpi-label" data-i18n="tour.dash.kpiTeams">Teams</span>
+                  <strong class="kpi-value" id="kpi-teams">45</strong>
+                  <span class="kpi-trend up" id="kpi-teams-trend">+8%</span>
+                </div>
+                <div class="dash-kpi-card">
+                  <span class="kpi-label" data-i18n="tour.dash.kpiEvents">Events</span>
+                  <strong class="kpi-value" id="kpi-events">12</strong>
+                  <span class="kpi-trend up" id="kpi-events-trend">+10%</span>
+                </div>
+                <div class="dash-kpi-card">
+                  <span class="kpi-label" data-i18n="tour.dash.kpiPartners">Partner Companies</span>
+                  <strong class="kpi-value" id="kpi-partners">320</strong>
+                  <span class="kpi-trend up" id="kpi-partners-trend">+15%</span>
+                </div>
+              </div>
+
+              <!-- Chart & Morocco Map Grid -->
+              <div class="dash-widgets-grid">
+                <!-- Registration Growth Chart -->
+                <div class="dash-widget">
+                  <div class="widget-head">
+                    <h4 data-i18n="tour.dash.chartTitle">Registration Growth (W1 – W6)</h4>
+                    <span class="widget-badge" id="chart-peak-badge">Peak: 2,850</span>
+                  </div>
+                  <div class="chart-wrap">
+                    <svg id="growth-chart-svg" width="420" height="175" viewBox="0 0 420 175" class="growth-chart-svg" role="img" aria-label="Registration growth chart">
+                      <defs>
+                        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#00B4D8" stop-opacity="0.38"/>
+                          <stop offset="100%" stop-color="#2563EB" stop-opacity="0.0"/>
+                        </linearGradient>
+                        <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stop-color="#00B4D8"/>
+                          <stop offset="55%" stop-color="#2563EB"/>
+                          <stop offset="100%" stop-color="#8B5CF6"/>
+                        </linearGradient>
+                      </defs>
+                      <!-- Grid lines -->
+                      <line x1="40" y1="25" x2="400" y2="25" class="chart-grid-line"/>
+                      <line x1="40" y1="62" x2="400" y2="62" class="chart-grid-line"/>
+                      <line x1="40" y1="99" x2="400" y2="99" class="chart-grid-line"/>
+                      <line x1="40" y1="136" x2="400" y2="136" class="chart-grid-line"/>
+
+                      <text x="32" y="29" class="chart-axis-text" text-anchor="end">3k</text>
+                      <text x="32" y="66" class="chart-axis-text" text-anchor="end">2k</text>
+                      <text x="32" y="103" class="chart-axis-text" text-anchor="end">1k</text>
+                      <text x="32" y="140" class="chart-axis-text" text-anchor="end">0</text>
+
+                      <path id="chart-area-path" d="" fill="url(#areaGrad)"/>
+                      <path id="chart-line-path" d="" fill="none" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                      <g id="chart-points-group"></g>
+                      <g id="chart-x-labels"></g>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Morocco City Tour Map & Route -->
+                <div class="dash-widget">
+                  <div class="widget-head">
+                    <h4 data-i18n="tour.dash.mapTitle">Morocco City Tour</h4>
+                    <span class="widget-badge" data-i18n="tour.dash.mapBadge">North → National</span>
+                  </div>
+                  <div class="tour-map-layout">
+                    <svg width="210" height="190" viewBox="0 0 220 200" class="morocco-svg" role="img" aria-label="Morocco NorthBridge tour route">
+                      <!-- Stylized Morocco silhouette -->
+                      <path
+                        d="M128 16 L154 22 L176 34 L192 58 L178 86 L154 114 L120 134 L94 156 L72 184 L48 184 L52 150 L68 124 L82 96 L96 64 L114 34 Z"
+                        class="morocco-land"
+                      />
+                      <!-- Tour connection route -->
+                      <path d="M140 31 L118 20 L144 54 L106 106 L78 134" class="tour-route-line" fill="none" stroke-dasharray="4 4"/>
+                      <!-- City pins -->
+                      <g class="map-pin active" data-map-city="tetouan">
+                        <circle cx="140" cy="31" r="6"/>
+                        <text x="150" y="34">Tétouan</text>
+                      </g>
+                      <g class="map-pin" data-map-city="tangier">
+                        <circle cx="118" cy="20" r="5.5"/>
+                        <text x="108" y="21" text-anchor="end">Tangier</text>
+                      </g>
+                      <g class="map-pin" data-map-city="fes">
+                        <circle cx="144" cy="54" r="5.5"/>
+                        <text x="154" y="57">Fes</text>
+                      </g>
+                      <g class="map-pin" data-map-city="marrakech">
+                        <circle cx="106" cy="106" r="5.5"/>
+                        <text x="116" y="109">Marrakech</text>
+                      </g>
+                      <g class="map-pin" data-map-city="agadir">
+                        <circle cx="78" cy="134" r="5.5"/>
+                        <text x="88" y="138">Agadir</text>
+                      </g>
+                    </svg>
+                    <ul class="tour-city-list" id="tour-city-list">
+                      <li class="active" data-city-item="tetouan"><span>Tétouan</span><small data-i18n="tour.status.active">Launch Hub</small></li>
+                      <li data-city-item="tangier"><span>Tangier</span><small data-i18n="tour.status.next">Next Stop</small></li>
+                      <li data-city-item="fes"><span>Fes</span><small data-i18n="tour.status.planned">Phase 2</small></li>
+                      <li data-city-item="marrakech"><span>Marrakech</span><small data-i18n="tour.status.planned">Phase 2</small></li>
+                      <li data-city-item="agadir"><span>Agadir</span><small data-i18n="tour.status.expansion">Phase 3</small></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Platform Build Progress Bar -->
+              <div class="dash-progress-card">
+                <div class="progress-head">
+                  <span data-i18n="tour.dash.progressTitle">Platform &amp; Knowledge Hub Rollout</span>
+                  <strong id="progress-percent">75%</strong>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-fill" id="progress-fill" style="width: 75%;"></div>
+                </div>
+                <div class="progress-milestones">
+                  <span class="milestone done" data-i18n="tour.dash.m1">Design &amp; Prototype</span>
+                  <span class="milestone done" data-i18n="tour.dash.m2">Core Development</span>
+                  <span class="milestone done" data-i18n="tour.dash.m3">Pilot Testing</span>
+                  <span class="milestone current" data-i18n="tour.dash.m4">Public Launch</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community & Social Section -->
+    <section id="community" class="section">
+      <div class="container">
+        <div class="community-card">
+          <div class="community-copy">
+            <span class="section-eyebrow" data-i18n="community.eyebrow">Community &amp; Live Updates</span>
+            <h2 class="section-title" data-i18n="community.title">Join the NorthBridge Community on Instagram</h2>
+            <p class="community-desc" data-i18n="community.desc">
+              Follow behind-the-scenes preparations, hackathon recaps, upcoming CTF announcements, speaker reveals, and open PFE/PFA challenges directly on our official Instagram page.
+            </p>
+            <div class="community-actions">
+              <a
+                href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-instagram btn-lg"
+                data-instagram-link
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg>
+                <span data-i18n="community.cta">@north.bridgeofficiel on Instagram</span>
+              </a>
+              <a href="#contact" class="btn btn-outline" data-i18n="community.ctaSecondary">Get Involved</a>
+            </div>
+          </div>
+
+          <div class="community-meta">
+            <div class="ig-preview-box">
+              <div class="ig-preview-header">
+                <div class="ig-avatar">NB</div>
+                <div>
+                  <strong data-instagram-handle>north.bridgeofficiel</strong>
+                  <span data-i18n="community.handleSub">Where events become opportunities</span>
+                </div>
+              </div>
+              <div class="ig-highlights">
+                <div class="ig-pill" data-i18n="community.h1">Hackathon &amp; CTF Highlights</div>
+                <div class="ig-pill" data-i18n="community.h2">Carnaval Tech Tour Dates</div>
+                <div class="ig-pill" data-i18n="community.h3">Campus Workshops &amp; PFE Offers</div>
+              </div>
+            </div>
+
+            <div class="team-credit">
+              <span class="team-label" data-i18n="community.teamLabel">Founded &amp; driven by a 5-associate SARL team:</span>
+              <p class="team-names">El Mtili Aya · Bouajaj Raouia · Sghiar Yassmina · Abdelouahab Majida · Ouattassi Mariam</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Partner / Join Section -->
+    <section id="contact" class="section section-alt">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-eyebrow" data-i18n="contact.eyebrow">Take Action</span>
+          <h2 class="section-title" data-i18n="contact.title">Join, Host, or Sponsor an Edition</h2>
+          <p class="contact-lead" data-i18n="contact.subtitle">
+            Whether you are a student ready to prove your skills, a school wanting to host a Tech Day, or a company looking for top IT/AI/Cyber talent, let's build the next bridge together.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-mini-card">
+              <strong data-i18n="contact.card1Title">For Students &amp; Talents</strong>
+              <p data-i18n="contact.card1Desc">Register early for CTFs, hackathons, training bootcamps, and project showcases.</p>
+            </div>
+            <div class="contact-mini-card">
+              <strong data-i18n="contact.card2Title">For Schools &amp; Companies</strong>
+              <p data-i18n="contact.card2Desc">Co-organize campus events, sponsor challenges, or recruit directly at Career Corner.</p>
+            </div>
+          </div>
+
+          <div class="contact-social-inline">
+            <span data-i18n="contact.socialPrompt">Prefer reaching out directly?</span>
+            <a
+              href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-ig-link"
+              data-instagram-link
+              data-instagram-inline
+            >
+              Instagram @north.bridgeofficiel →
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="join-form" novalidate>
+            <div class="form-group">
+              <label for="profile-type" data-i18n="form.roleLabel">I am joining as</label>
+              <div class="role-selector" id="role-selector">
+                <button type="button" class="role-chip active" data-role="student" data-i18n="form.roleStudent">Student / Talent</button>
+                <button type="button" class="role-chip" data-role="school" data-i18n="form.roleSchool">School / University</button>
+                <button type="button" class="role-chip" data-role="company" data-i18n="form.roleCompany">Company / Sponsor</button>
+                <button type="button" class="role-chip" data-role="expert" data-i18n="form.roleExpert">Expert / Trainer</button>
+              </div>
+              <input type="hidden" id="profile-type" name="profileType" value="student" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="full-name" data-i18n="form.nameLabel">Full Name</label>
+                <input type="text" id="full-name" name="fullName" required data-i18n-placeholder="form.namePlaceholder" placeholder="e.g., Youssef El Amrani" />
+              </div>
+              <div class="form-group">
+                <label for="email" data-i18n="form.emailLabel">Email Address</label>
+                <input type="email" id="email" name="email" required data-i18n-placeholder="form.emailPlaceholder" placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="organization" data-i18n="form.orgLabel">School / Company / Track</label>
+                <input type="text" id="organization" name="organization" data-i18n-placeholder="form.orgPlaceholder" placeholder="e.g., ENSA Tétouan, AI / Cyber" />
+              </div>
+              <div class="form-group">
+                <label for="city" data-i18n="form.cityLabel">City</label>
+                <select id="city" name="city">
+                  <option value="tetouan">Tétouan</option>
+                  <option value="tangier">Tangier / Tanger</option>
+                  <option value="fes">Fes / Fès</option>
+                  <option value="marrakech">Marrakech</option>
+                  <option value="agadir">Agadir</option>
+                  <option value="other" data-i18n="form.cityOther">Other Moroccan City</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message" data-i18n="form.messageLabel">Message / Interest</label>
+              <textarea id="message" name="message" rows="3" required data-i18n-placeholder="form.messagePlaceholder" placeholder="Tell us about your interest (CTF, PFE, sponsorship, workshop...)"></textarea>
+            </div>
+
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <span data-i18n="form.submit">Send Registration / Inquiry</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" x2="11" y1="2" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Instant Confirmation Feedback -->
+          <div id="form-success" class="form-success" hidden aria-live="polite">
+            <div class="success-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="form.successTitle">Request Received!</h3>
+            <p id="form-success-details" data-i18n="form.successBody">
+              Thank you for connecting with NorthBridge. Our team will reach out shortly with next steps for your selected track.
+            </p>
+            <div class="success-actions">
+              <button type="button" id="reset-form-btn" class="btn btn-outline" data-i18n="form.sendAnother">Submit Another Request</button>
+              <a
+                href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-instagram"
+                data-i18n="cta.instagram"
+                data-instagram-link
+              >
+                Follow @north.bridgeofficiel
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="brand">
+          <div class="brand-logo-wrap">
+            <img src="./assets/logo.png" alt="NorthBridge Logo" width="32" height="32" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="brand-logo-fallback" aria-hidden="true">NB</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">NorthBridge</span>
+            <span class="brand-sub" data-i18n="brand.taglineShort">Tech that connects</span>
+          </div>
+        </a>
+        <p class="footer-tagline" data-i18n="footer.mission">
+          "Where events become opportunities" — Connecting Moroccan tech talent, schools, and companies from northern Morocco to the entire Kingdom.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.linksTitle">Navigation</h4>
+        <ul>
+          <li><a href="#poles" data-i18n="nav.poles">Activity Poles</a></li>
+          <li><a href="#why" data-i18n="nav.why">Why NorthBridge</a></li>
+          <li><a href="#audience" data-i18n="nav.audience">Ecosystem</a></li>
+          <li><a href="#tour" data-i18n="nav.tour">City Tour</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Join Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.citiesTitle">Tour Hubs</h4>
+        <ul>
+          <li>Tétouan &amp; Tangier</li>
+          <li>Fes</li>
+          <li>Marrakech</li>
+          <li>Agadir</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.socialTitle">Connect</h4>
+        <a
+          href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ=="
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-ig-btn"
+          data-instagram-link
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span data-instagram-at>@north.bridgeofficiel</span>
+        </a>
+        <p class="footer-legal" data-i18n="footer.legal">SARL Initiative · Northern Morocco</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="current-year">2026</span> NorthBridge. <span data-i18n="footer.rights">All rights reserved.</span></p>
+      <p class="footer-motto">Where events become opportunities · Tech that connects</p>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./translations.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
