@@ -29,7 +29,8 @@
   }
 
   function t(path) {
-    var dict = translations[state.lang] || translations.en;
+    var dicts = window.NB_TRANSLATIONS || translations || {};
+    var dict = dicts[state.lang] || dicts.en || {};
     var val = getByPath(dict, path);
     return val !== undefined ? val : path;
   }
@@ -459,9 +460,12 @@
     if (form && successBox) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var name = (document.getElementById('full-name').value || '').trim();
-        var email = (document.getElementById('email').value || '').trim();
-        var message = (document.getElementById('message').value || '').trim();
+        var nameEl = document.getElementById('full-name');
+        var emailEl = document.getElementById('email');
+        var msgEl = document.getElementById('message');
+        var name = nameEl ? nameEl.value.trim() : '';
+        var email = emailEl ? emailEl.value.trim() : '';
+        var message = msgEl ? msgEl.value.trim() : '';
         var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
         if (!name || !emailValid || !message) {
@@ -476,11 +480,15 @@
 
         // Personalized confirmation message
         var citySelect = document.getElementById('city');
-        var cityName = citySelect ? citySelect.options[citySelect.selectedIndex].text : '';
+        var selectedOpt =
+          citySelect && citySelect.selectedIndex >= 0
+            ? citySelect.options[citySelect.selectedIndex]
+            : null;
+        var cityName = selectedOpt ? selectedOpt.text : '';
         var detailsEl = document.getElementById('form-success-details');
         if (detailsEl) {
           var baseMsg = t('form.successBody');
-          detailsEl.textContent = name + ' (' + cityName + ') — ' + baseMsg;
+          detailsEl.textContent = name + (cityName ? ' (' + cityName + ')' : '') + ' — ' + baseMsg;
         }
 
         form.setAttribute('hidden', '');
@@ -550,7 +558,7 @@
   /* --------------------------------------------------------------------------
      Bootstrap
   -------------------------------------------------------------------------- */
-  document.addEventListener('DOMContentLoaded', function () {
+  function boot() {
     var yearEl = document.getElementById('current-year');
     if (yearEl) {
       yearEl.textContent = String(new Date().getFullYear());
@@ -568,5 +576,11 @@
 
     // Initialize language (renders audience panel & city dashboard too)
     initLang();
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })();

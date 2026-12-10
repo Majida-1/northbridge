@@ -30,16 +30,1986 @@
     })();
   </script>
 
-  <!-- Critical sizing safeguards so logos/SVGs never stretch while styles load -->
+  <!-- Full NorthBridge Design System & Explicit Logo/SVG Sizing Limits -->
   <style>
-    img, svg { max-width: 100%; }
-    img { height: auto; }
-    .brand-logo { width: 32px; height: 32px; max-width: 32px; max-height: 32px; object-fit: contain; }
-    .hero-logo-img { max-width: 204px; max-height: 148px; width: auto; height: auto; object-fit: contain; }
-    .brand-logo-fallback, .hero-logo-fallback { display: none; }
-  </style>
+/* ==========================================================================
+   NorthBridge Design System — Light & Dark Modes
+   Palette: Deep Navy (#0B1528 / #102040), Cyan/Blue (#00B4D8 / #2563EB), Purple (#7C3AED / #8B5CF6)
+   ========================================================================== */
 
-  <link rel="stylesheet" href="./styles.css" />
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --cyan: #00B4D8;
+  --blue: #2563EB;
+  --purple: #7C3AED;
+  --purple-bright: #8B5CF6;
+  --navy-deep: #0B1528;
+  --navy-mid: #102040;
+  --grad-brand: linear-gradient(135deg, #00B4D8 0%, #2563EB 52%, #7C3AED 100%);
+  --grad-ig: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  --container: 1180px;
+}
+
+/* Dark Theme (Default) */
+[data-theme="dark"] {
+  --bg-body: #070F1E;
+  --bg-alt: #0B1528;
+  --bg-surface: #102040;
+  --bg-surface-2: #15284E;
+  --bg-glass: rgba(11, 21, 40, 0.82);
+  --bg-badge: rgba(0, 180, 216, 0.12);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(0, 180, 216, 0.35);
+  --shadow-card: 0 14px 36px rgba(2, 6, 23, 0.45);
+  --shadow-glow: 0 0 40px rgba(0, 180, 216, 0.18);
+  --grid-line: rgba(148, 163, 184, 0.06);
+  --logo-backdrop: rgba(248, 250, 252, 0.94);
+  --map-land: #1B3361;
+  --map-land-stroke: #3B5B99;
+}
+
+/* Light Theme */
+[data-theme="light"] {
+  --bg-body: #F8FAFC;
+  --bg-alt: #EFF4FB;
+  --bg-surface: #FFFFFF;
+  --bg-surface-2: #F1F5F9;
+  --bg-glass: rgba(248, 250, 252, 0.88);
+  --bg-badge: rgba(37, 99, 235, 0.09);
+
+  --text-primary: #0B1528;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(37, 99, 235, 0.35);
+  --shadow-card: 0 12px 30px rgba(11, 21, 40, 0.07);
+  --shadow-glow: 0 10px 32px rgba(37, 99, 235, 0.12);
+  --grid-line: rgba(16, 32, 64, 0.05);
+  --logo-backdrop: #FFFFFF;
+  --map-land: #DCE7F7;
+  --map-land-stroke: #93B4E3;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  line-height: 1.6;
+  transition: background-color var(--transition), color var(--transition);
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--blue);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 9999;
+  border-radius: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.brand-logo-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--logo-backdrop);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  max-width: 40px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.brand-logo-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  display: none;
+  font-size: 0.72rem;
+  color: var(--cyan);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 22px;
+}
+
+.nav-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+  position: relative;
+  padding: 6px 0;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--grad-brand);
+  transition: width var(--transition);
+  border-radius: 2px;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-icon-ig {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--grad-ig);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(220, 39, 67, 0.28);
+  transition: transform var(--transition), filter var(--transition);
+}
+
+.btn-icon-ig:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.ig-label-desktop {
+  display: none;
+}
+
+.control-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.control-pill:hover,
+.control-icon-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.lang-opt {
+  opacity: 0.55;
+  transition: opacity var(--transition), color var(--transition);
+}
+
+.lang-opt.active {
+  opacity: 1;
+  color: var(--cyan);
+}
+
+.lang-sep {
+  opacity: 0.35;
+}
+
+.control-icon-btn,
+.mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+[data-theme="dark"] .icon-sun {
+  display: block;
+}
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+[data-theme="light"] .icon-moon {
+  display: block;
+}
+
+.mobile-drawer {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  padding: 16px 0 22px;
+}
+
+.mobile-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-nav-link {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.mobile-nav-link:hover {
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+}
+
+.mobile-ig-btn {
+  margin-top: 6px;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   Buttons & Shared Section Typography
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-lg {
+  padding: 14px 26px;
+  font-size: 1rem;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--grad-brand);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 14px 30px rgba(0, 180, 216, 0.38);
+}
+
+.btn-outline {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+.btn-outline:hover {
+  border-color: var(--cyan);
+}
+
+.btn-instagram {
+  background: var(--grad-ig);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(220, 39, 67, 0.28);
+}
+
+.section {
+  padding: 76px 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  max-width: 720px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  background: var(--bg-badge);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1.03rem;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  padding: 64px 0 80px;
+  overflow: hidden;
+}
+
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 40%, black 35%, transparent 80%);
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.hero-glow-cyan {
+  top: -120px;
+  left: -80px;
+  background: var(--cyan);
+}
+
+.hero-glow-purple {
+  bottom: -140px;
+  right: -60px;
+  background: var(--purple);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 0 rgba(0, 180, 216, 0.7);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 180, 216, 0.65); }
+  70% { box-shadow: 0 0 0 9px rgba(0, 180, 216, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 180, 216, 0); }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5vw, 3.55rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0 0 14px;
+}
+
+.gradient-text {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle-tag {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cyan);
+  margin: 0 0 18px;
+}
+
+.hero-description {
+  font-size: 1.06rem;
+  color: var(--text-secondary);
+  max-width: 58ch;
+  margin: 0 0 28px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hero-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.hero-stat-label {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.hero-stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border-subtle);
+}
+
+/* Hero Visual Card */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-emblem-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 36px 28px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-logo-stage {
+  position: relative;
+  width: 240px;
+  height: 185px;
+  border-radius: 22px;
+  background: var(--logo-backdrop);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: inset 0 0 24px rgba(37, 99, 235, 0.08);
+}
+
+.hero-logo-img {
+  max-height: 140px;
+  max-width: 180px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero-logo-fallback {
+  display: none;
+  width: 150px;
+  height: 115px;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-emblem-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.caption-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.caption-sub {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.floating-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip-top-left {
+  top: -14px;
+  left: 14px;
+}
+
+.chip-bottom-right {
+  bottom: -14px;
+  right: 14px;
+}
+
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.chip-dot.cyan { background: var(--cyan); }
+.chip-dot.purple { background: var(--purple-bright); }
+
+/* ==========================================================================
+   7 Activity Poles
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.filter-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--cyan);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background: var(--grad-brand);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+}
+
+.poles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.pole-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.pole-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+
+.pole-card.is-hidden {
+  display: none;
+}
+
+.pole-card-featured {
+  border-color: rgba(139, 92, 246, 0.45);
+  background: linear-gradient(160deg, var(--bg-surface) 0%, rgba(124, 58, 237, 0.08) 100%);
+}
+
+.pole-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pole-number {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.pole-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pole-icon.cyan { background: rgba(0, 180, 216, 0.14); color: var(--cyan); }
+.pole-icon.blue { background: rgba(37, 99, 235, 0.14); color: #3B82F6; }
+.pole-icon.purple { background: rgba(124, 58, 237, 0.16); color: var(--purple-bright); }
+
+.pole-title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.pole-desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  flex-grow: 1;
+}
+
+.pole-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 6px;
+}
+
+.pole-tags span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   Why NorthBridge & Logistics
+   ========================================================================== */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.compare-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-card);
+}
+
+.compare-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.compare-badge.cyan { background: rgba(0, 180, 216, 0.14); color: var(--cyan); }
+.compare-badge.blue { background: rgba(37, 99, 235, 0.14); color: #3B82F6; }
+.compare-badge.purple { background: rgba(139, 92, 246, 0.16); color: var(--purple-bright); }
+
+.compare-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin: 0 0 18px;
+}
+
+.compare-split {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.compare-old,
+.compare-new {
+  padding: 14px;
+  border-radius: var(--radius-md);
+}
+
+.compare-old {
+  background: var(--bg-surface-2);
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.compare-new {
+  background: rgba(0, 180, 216, 0.08);
+  border: 1px solid rgba(0, 180, 216, 0.35);
+}
+
+.compare-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.compare-new .compare-label {
+  color: var(--cyan);
+}
+
+.compare-old p,
+.compare-new p {
+  margin: 0;
+  font-size: 0.91rem;
+}
+
+.logistics-banner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.logistics-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.logistics-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.logistics-tag {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg-badge);
+  color: var(--cyan);
+}
+
+.logistics-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.logistics-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--grad-brand);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logistics-step h4 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.logistics-step p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Audience Value Section
+   ========================================================================== */
+.audience-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.audience-tab {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: all var(--transition);
+}
+
+.audience-tab:hover {
+  border-color: var(--cyan);
+  color: var(--text-primary);
+}
+
+.audience-tab.active {
+  background: var(--grad-brand);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
+}
+
+.audience-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
+}
+
+.audience-panel-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.audience-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.audience-panel h3 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  margin: 8px 0 12px;
+}
+
+.audience-lead {
+  color: var(--text-secondary);
+  margin: 0 0 22px;
+}
+
+.audience-benefits {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.benefit-item {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.benefit-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.benefit-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.audience-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.mini-value-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.mini-value-card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+.mini-value-card h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--cyan);
+}
+
+.mini-value-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   City Tour & Live Dashboard Preview
+   ========================================================================== */
+.city-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.city-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--transition);
+}
+
+.city-pill:hover {
+  border-color: var(--cyan);
+}
+
+.city-pill.active {
+  border-color: var(--cyan);
+  background: rgba(0, 180, 216, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 180, 216, 0.2);
+}
+
+.city-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.city-status-dot.live { background: #10B981; }
+.city-status-dot.upcoming { background: var(--cyan); }
+.city-status-dot.planned { background: #3B82F6; }
+.city-status-dot.expansion { background: var(--purple-bright); }
+
+.city-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-surface-2);
+}
+
+.dashboard-frame {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
+.dashboard-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--bg-surface-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.window-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.window-dots .dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.dot.red { background: #EF4444; }
+.dot.yellow { background: #F59E0B; }
+.dot.green { background: #10B981; }
+
+.dashboard-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+}
+
+.dashboard-city-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.dashboard-body {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.dash-sidebar {
+  display: none;
+  padding: 22px 18px;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-alt);
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dash-side-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.dash-side-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--grad-brand);
+}
+
+.dash-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dash-nav-list li {
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.dash-nav-list li.active {
+  background: rgba(0, 180, 216, 0.14);
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.dash-illustrative-note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 12px;
+}
+
+.dash-main {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dash-header-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(125deg, #0B1528 0%, #102040 55%, #3B1E78 100%);
+  color: #F8FAFC;
+}
+
+.dash-banner-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: #38BDF8;
+}
+
+.dash-banner-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 2px 0;
+}
+
+.dash-banner-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #CBD5E1;
+}
+
+.dash-status-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(0, 180, 216, 0.22);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #E0F2FE;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.dash-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.dash-kpi-card {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.kpi-trend.up {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #10B981;
+}
+
+.dash-widgets-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.dash-widget {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.widget-head h4 {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.widget-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--cyan);
+  background: var(--bg-badge);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.growth-chart-svg {
+  width: 100%;
+  max-height: 220px;
+  height: auto;
+  display: block;
+}
+
+.chart-grid-line {
+  stroke: var(--border-subtle);
+  stroke-dasharray: 3 3;
+}
+
+.chart-axis-text {
+  fill: var(--text-muted);
+  font-size: 10px;
+  font-family: var(--font-mono);
+}
+
+.tour-map-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.morocco-svg {
+  width: 100%;
+  max-width: 210px;
+  max-height: 195px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.morocco-land {
+  fill: var(--map-land);
+  stroke: var(--map-land-stroke);
+  stroke-width: 2;
+}
+
+.tour-route-line {
+  stroke: var(--cyan);
+  stroke-width: 2;
+}
+
+.map-pin {
+  cursor: pointer;
+}
+
+.map-pin circle {
+  fill: var(--text-muted);
+  stroke: var(--bg-surface);
+  stroke-width: 2;
+  transition: all var(--transition);
+}
+
+.map-pin text {
+  fill: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.map-pin.active circle {
+  fill: var(--cyan);
+  r: 7.5;
+}
+
+.map-pin.active text {
+  fill: var(--text-primary);
+  font-weight: 800;
+}
+
+.tour-city-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tour-city-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tour-city-list li.active {
+  border-color: var(--cyan);
+  background: rgba(0, 180, 216, 0.12);
+}
+
+.tour-city-list small {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.dash-progress-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--grad-brand);
+  transition: width 0.5s ease;
+}
+
+.progress-milestones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.milestone.done { color: #10B981; font-weight: 600; }
+.milestone.current { color: var(--cyan); font-weight: 600; }
+
+/* ==========================================================================
+   Community & Instagram Section
+   ========================================================================== */
+.community-card {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(124, 58, 237, 0.12) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.community-desc {
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+  max-width: 54ch;
+}
+
+.community-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ig-preview-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.ig-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ig-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--grad-ig);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ig-preview-header strong {
+  display: block;
+}
+
+.ig-preview-header span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.ig-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ig-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.team-credit {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.team-label {
+  display: block;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.team-names {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Contact / Partner / Join Section
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.contact-info .section-title {
+  text-align: left;
+}
+
+.contact-lead {
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.contact-mini-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.contact-mini-card strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.contact-mini-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+
+.contact-social-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+
+.inline-ig-link {
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.inline-ig-link:hover {
+  text-decoration: underline;
+}
+
+.contact-form-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.94rem;
+  transition: border-color var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+
+.role-selector {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.role-chip {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.role-chip.active {
+  background: rgba(0, 180, 216, 0.16);
+  border-color: var(--cyan);
+  color: var(--text-primary);
+}
+
+.form-error {
+  color: #EF4444;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.form-success {
+  text-align: center;
+  padding: 22px 10px;
+}
+
+.success-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.16);
+  color: #10B981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.form-success h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+}
+
+.form-success p {
+  margin: 0 0 22px;
+  color: var(--text-secondary);
+}
+
+.success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  padding: 54px 0 28px;
+  background: var(--bg-body);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-bottom: 34px;
+}
+
+.footer-tagline {
+  margin: 14px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  max-width: 38ch;
+}
+
+.footer-col h4 {
+  margin: 0 0 12px;
+  font-size: 0.94rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+
+.footer-col a:hover {
+  color: var(--cyan);
+}
+
+.footer-ig-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--grad-ig);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.footer-legal {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.footer-bottom {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.footer-motto {
+  margin: 0;
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 359px) {
+  .container { padding: 0 12px; }
+  .brand { gap: 7px; }
+  .brand-logo-wrap { width: 30px; height: 30px; border-radius: 8px; }
+  .brand-name { font-size: 0.88rem; }
+  .nav-actions { gap: 4px; }
+  .control-pill { padding: 5px 8px; font-size: 0.72rem; }
+  .control-icon-btn, .mobile-menu-btn { width: 34px; height: 34px; }
+}
+
+@media (min-width: 440px) {
+  .brand-sub { display: block; }
+  .btn-icon-ig { display: inline-flex; }
+}
+
+@media (min-width: 640px) {
+  .navbar-inner { gap: 16px; min-height: 74px; }
+  .brand { gap: 11px; }
+  .brand-logo-wrap { width: 42px; height: 42px; }
+  .brand-name { font-size: 1.12rem; }
+  .nav-actions { gap: 8px; }
+  .control-pill { padding: 7px 12px; font-size: 0.82rem; gap: 4px; }
+  .ig-label-desktop { display: inline; }
+  .poles-grid { grid-template-columns: repeat(2, 1fr); }
+  .logistics-steps { grid-template-columns: repeat(3, 1fr); }
+  .audience-benefits { grid-template-columns: repeat(2, 1fr); }
+  .audience-summary-grid { grid-template-columns: repeat(2, 1fr); }
+  .dash-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  .progress-milestones { grid-template-columns: repeat(4, 1fr); }
+  .form-row { grid-template-columns: repeat(2, 1fr); }
+  .contact-cards { grid-template-columns: repeat(2, 1fr); }
+  .tour-map-layout { grid-template-columns: 0.85fr 1.15fr; gap: 12px; }
+}
+
+@media (min-width: 960px) {
+  .nav-links { display: flex; }
+  .mobile-menu-btn { display: none; }
+  .mobile-drawer { display: none !important; }
+  .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
+  .poles-grid { grid-template-columns: repeat(3, 1fr); }
+  .pole-card-featured { grid-column: span 2; }
+  .compare-grid { grid-template-columns: repeat(3, 1fr); }
+  .audience-summary-grid { grid-template-columns: repeat(4, 1fr); }
+  .dashboard-body { grid-template-columns: 210px 1fr; }
+  .dash-sidebar { display: flex; }
+  .dash-widgets-grid { grid-template-columns: 1fr 1fr; }
+  .community-card { grid-template-columns: 1.15fr 0.85fr; }
+  .contact-grid { grid-template-columns: 0.9fr 1.1fr; }
+  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+}
+
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
@@ -225,8 +2195,8 @@
               <img
                 src="./assets/logo.png"
                 alt="NorthBridge Emblem — Tech that connects"
-                width="204"
-                height="148"
+                width="180"
+                height="131"
                 class="hero-logo-img"
                 onerror="this.style.display='none'; document.getElementById('hero-logo-fallback').style.display='flex';"
               />
@@ -1076,8 +3046,1425 @@
     </div>
   </footer>
 
-  <script src="./config.js"></script>
-  <script src="./translations.js"></script>
-  <script src="./app.js"></script>
+  <script>
+/**
+ * NorthBridge Central Configuration
+ * Update social URLs and handles in this single file — all links, UI badges,
+ * and EN/FR translations reference window.NB_CONFIG automatically.
+ */
+window.NB_CONFIG = Object.freeze({
+  instagramUrl: 'https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==',
+  instagramHandle: 'north.bridgeofficiel'
+});
+
+  </script>
+  <script>
+/**
+ * NorthBridge Bilingual Dictionary (EN / FR)
+ * Covers all UI copy, headings, labels, audience tabs, city tour preview, and forms.
+ */
+(function () {
+  var igHandle =
+    (window.NB_CONFIG && window.NB_CONFIG.instagramHandle) || 'north.bridgeofficiel';
+
+  window.NB_TRANSLATIONS = {
+  en: {
+    a11y: {
+      skip: 'Skip to main content'
+    },
+    brand: {
+      taglineShort: 'Tech that connects'
+    },
+    nav: {
+      poles: 'Activity Poles',
+      why: 'Why Us',
+      audience: 'Ecosystem',
+      tour: 'City Tour',
+      community: 'Community',
+      contact: 'Join Us'
+    },
+    cta: {
+      instagram: 'Follow @' + igHandle
+    },
+    hero: {
+      badge: 'Born in Northern Morocco · Nationwide Tech Tour',
+      taglinePrimary: 'Where events become opportunities',
+      taglineSecondary: 'Tech that connects — IT · AI · Cybersecurity · Robotics',
+      description:
+        'NorthBridge bridges the gap between ambitious students, young tech talents, universities, and recruiting companies. Starting from Tétouan & Tangier to reach cities across Morocco, we turn live hackathons, CTFs, and training into direct career pathways.',
+      ctaExplore: 'Explore Our 7 Poles',
+      ctaJoin: 'Join / Partner With Us',
+      ctaInstagram: 'Instagram',
+      stat1: 'Activity Poles',
+      stat2: 'Moroccan Tour Cities',
+      stat3: 'Practice & Employability',
+      cardSub: 'Tech that connects · SARL Initiative',
+      chip1: 'AI & Cyber CTFs',
+      chip2: 'PFE / PFA & Talent Bridge'
+    },
+    poles: {
+      eyebrow: 'What We Do',
+      title: 'Our 7 Activity Poles',
+      subtitle:
+        'An integrated ecosystem combining live competitions, academic partnerships, corporate innovation, hands-on training, and a mobile tech festival.',
+      filterAll: 'All 7 Poles',
+      filterComp: 'Competitions & Remote',
+      filterPartners: 'Schools & Companies',
+      filterTraining: 'Training & Showcase',
+      filterFestival: 'Carnaval Tech',
+      p1: {
+        title: 'Tech Events & Competitions',
+        desc: 'High-energy challenges designed to test real engineering reflexes under pressure and spotlight top problem solvers.'
+      },
+      p2: {
+        title: 'Schools & Universities',
+        desc: 'Direct campus collaborations with ENSA, FST, 1337, and engineering schools to turn academic theory into real-world practice.',
+        t1: 'Workshops',
+        t2: 'Tech Days',
+        t3: 'Mini-Hackathons',
+        t4: 'School CTFs',
+        t5: 'Career Days',
+        t6: 'Practical Projects'
+      },
+      p3: {
+        title: 'Companies & Startups',
+        desc: 'Tailored B2B tech programs helping recruiters evaluate talent in action and elevate their employer brand across Morocco.',
+        t1: 'Corporate Hackathons',
+        t2: 'Company CTFs',
+        t3: 'Showcases',
+        t4: 'Talent Discovery',
+        t5: 'Sponsored Challenges',
+        t6: 'Networking'
+      },
+      p4: {
+        title: 'Training & Skill Development',
+        desc: 'Intensive hands-on bootcamps and workshops led by partner trainers and industry experts on emerging technologies.',
+        t1: 'Cybersecurity',
+        t2: 'AI / GenAI',
+        t3: 'Robotics'
+      },
+      p5: {
+        badge: 'Flagship',
+        title: 'Annual Tech Festival — Carnaval Tech',
+        desc: 'Our signature 2-day mobile tech festival traveling from city to city with a full production kit, uniting competition, demos, and hiring.',
+        t1: 'Tech Talks',
+        t2: 'AI & Robotics Zones',
+        t3: 'Exhibitions',
+        t4: 'Awards'
+      },
+      p6: {
+        title: 'Online Challenges',
+        desc: 'Remote coding, AI, and security challenges open simultaneously across multiple Moroccan cities via our Knowledge Hub.',
+        t1: 'Multi-City Access',
+        t2: 'Remote CTF',
+        t3: 'Live Streaming',
+        t4: 'Knowledge Hub'
+      },
+      p7: {
+        title: 'Tech Project Showcase',
+        desc: 'A dedicated exhibition space where student builders present working apps, AI prototypes, robots, and security tools to recruiters.',
+        t1: 'Web & Mobile Apps',
+        t2: 'AI Prototypes',
+        t3: 'Robotics',
+        t4: 'Cybersecurity'
+      }
+    },
+    why: {
+      eyebrow: 'Our Differentiator',
+      title: 'Why NorthBridge?',
+      subtitle:
+        'Built to overcome geographic centralization, passive paper resumes, and disconnected online formats.',
+      traditionalLabel: 'Traditional Model',
+      nbLabel: 'NorthBridge Approach',
+      c1: {
+        badge: 'Geographic Equity',
+        title: 'Mobile Regional Tour vs. Static Events',
+        old: 'Centralized salons in Casablanca & Marrakech with high travel barriers for students in Tétouan, Tangier, Fes, or Oujda.',
+        new: 'An agile mobile festival traveling directly to regional campuses beyond the Casa-Rabat axis with zero travel hurdles.'
+      },
+      c2: {
+        badge: 'Merit Through Practice',
+        title: 'Live Technical Proof vs. Passive CVs',
+        old: 'Static PDF resumes dropped at booths where qualified regional talent gets lost in the crowd.',
+        new: 'Recruiters observe candidates live during AI hackathons, Cyber CTFs, and live coding challenges before hiring.'
+      },
+      c3: {
+        badge: 'Carnaval Tech Spirit',
+        title: 'Immersive Community vs. Purely Virtual',
+        old: 'Isolated webinars or fragmented campus club activities with limited corporate ties and short lifespan.',
+        new: 'High-energy 2-day in-person festivals backed by a hybrid Knowledge Hub platform for continuous year-round engagement.'
+      },
+      logisticsTitle: 'How Our Mobile Festival Works — 3-Step Agile Logistics',
+      logisticsTag: '2-Day Edition Blueprint',
+      step1: {
+        title: 'Prepare',
+        desc: 'Select the host city, align with local university partners, and mobilize sponsors & volunteers.'
+      },
+      step2: {
+        title: 'Transport & Setup',
+        desc: 'Deploy the mobile tech kit (screens, audio, workstations) with full pre-event technical checks.'
+      },
+      step3: {
+        title: 'Animate & Capitalize',
+        desc: 'Run 2 days of challenges, Career Corner & talks, then measure hiring & Kaizen metrics.'
+      }
+    },
+    audience: {
+      eyebrow: 'Built For Everyone',
+      title: 'Value Across the Tech Ecosystem',
+      subtitle:
+        'Every stakeholder gains concrete, measurable outcomes — from first PFE internships to qualified engineering hires.',
+      tabs: {
+        students: 'Students & Talents',
+        schools: 'Schools & Universities',
+        companies: 'Companies & Startups',
+        experts: 'Experts & Mentors'
+      },
+      cards: {
+        students: {
+          kicker: 'For Students & Young Tech Talents',
+          title: 'Prove your code. Land your PFE, PFA, or first tech job.',
+          lead: 'Skip generic resume queues. Demonstrate real problem-solving in AI, Cybersecurity, Web, and Robotics directly in front of hiring tech leads.',
+          benefits: [
+            { title: 'Direct PFE / PFA & Job Access', desc: 'Connect with recruiting startups and tech employers at Career Corner without intermediaries.' },
+            { title: 'Live Skill Proof', desc: 'Build undeniable credibility through ranked CTF flags, hackathon prototypes, and Project Showcase demos.' },
+            { title: 'Practical Upskilling', desc: 'Learn Cybersecurity, GenAI, Cloud, Python, Git/GitHub, and Robotics with seasoned practitioners.' },
+            { title: 'Zero Travel Barrier', desc: 'Access national-caliber tech events right in your region, from northern Morocco to every tour stop.' }
+          ],
+          shortTitle: 'Students',
+          shortDesc: 'Direct PFE/PFA & first-job access through live technical proof.'
+        },
+        schools: {
+          kicker: 'For Schools & Universities (ENSA, FST, 1337...)',
+          title: 'Elevate campus tech culture with turnkey industry events.',
+          lead: 'Partner with NorthBridge to bring structured competitions, practical workshops, and real IT recruiters onto your campus.',
+          benefits: [
+            { title: 'Co-Branded Tech Days & CTFs', desc: 'Host professionally organized mini-hackathons, school CTFs, and hands-on workshops.' },
+            { title: 'Stronger Graduate Employability', desc: 'Bridge coursework and industry expectations via Career Days and company-sponsored challenges.' },
+            { title: 'Student Project Visibility', desc: 'Spotlight your top student innovators inside the Tech Project Showcase.' },
+            { title: 'National Network Reach', desc: 'Plug your campus into a growing inter-university Moroccan tech community.' }
+          ],
+          shortTitle: 'Schools & Universities',
+          shortDesc: 'Turnkey tech days, school CTFs, workshops & Career Days.'
+        },
+        companies: {
+          kicker: 'For Companies, Startups & Sponsors',
+          title: 'Source qualified IT talent by watching them build.',
+          lead: 'Cut hiring time and recruitment guesswork by evaluating engineers live in realistic technical scenarios across under-tapped Moroccan talent hubs.',
+          benefits: [
+            { title: 'Qualified Regional Sourcing', desc: 'Access high-potential profiles in Tétouan, Tangier, Fes, Agadir, and Marrakech beyond Casa-Rabat.' },
+            { title: 'Real-Time Technical Evaluation', desc: 'Observe coding discipline, teamwork, and security mindset during Corporate Hackathons & CTFs.' },
+            { title: 'High-Impact Employer Branding', desc: 'Position your engineering brand in front of hundreds of future Moroccan tech leaders.' },
+            { title: 'Sponsored Innovation Challenges', desc: 'Turn your real business problems into hackathon tracks with Company Showcases.' }
+          ],
+          shortTitle: 'Companies & Startups',
+          shortDesc: 'Qualified IT sourcing, lower hiring cost & employer branding.'
+        },
+        experts: {
+          kicker: 'For Experts, Trainers & Mentors',
+          title: 'Share your craft and shape Morocco’s next tech generation.',
+          lead: 'Join our speaker and trainer roster to deliver masterclasses, mentor hackathon squads, and judge live engineering demos.',
+          benefits: [
+            { title: 'High-Engagement Tech Talks', desc: 'Speak to motivated, technical student and junior-developer audiences.' },
+            { title: 'Hands-On Bootcamp Delivery', desc: 'Lead specialized workshops in GenAI, Zero-day security, Cloud, or Robotics.' },
+            { title: 'Jury & Talent Mentoring', desc: 'Guide teams during 24h/48h sprints and identify standout engineers early.' },
+            { title: 'Hybrid Knowledge Hub Reach', desc: 'Amplify your sessions regionally and online through live streaming.' }
+          ],
+          shortTitle: 'Experts & Trainers',
+          shortDesc: 'High-impact talks, mentorship, jury roles & regional influence.'
+        }
+      }
+    },
+    tour: {
+      eyebrow: 'Regional Roadmap & Platform',
+      title: 'City Tour & Live Dashboard Preview',
+      subtitle:
+        'Starting in Tétouan and Tangier before expanding across Morocco. Select a city below to preview its live tour metrics and platform status.',
+      status: {
+        active: 'Launch Hub',
+        next: 'Next Stop',
+        planned: 'Phase 2',
+        expansion: 'Phase 3'
+      },
+      dash: {
+        navDashboard: 'Dashboard',
+        navEvents: 'Events',
+        navRegs: 'Registrations',
+        navCompanies: 'Companies',
+        navTraining: 'Training',
+        navTour: 'City Tour',
+        illustrative: 'Illustrative preview metrics',
+        bannerEyebrow: 'NorthBridge Knowledge Hub',
+        kpiParticipants: 'Participants',
+        kpiTeams: 'Teams',
+        kpiEvents: 'Events',
+        kpiPartners: 'Partner Companies',
+        chartTitle: 'Registration Growth (W1 – W6)',
+        mapTitle: 'Morocco City Tour',
+        mapBadge: 'North → National',
+        progressTitle: 'Platform & Knowledge Hub Rollout',
+        m1: 'Design & Prototype',
+        m2: 'Core Development',
+        m3: 'Pilot Testing',
+        m4: 'Public Launch'
+      },
+      cities: {
+        tetouan: {
+          name: 'Tétouan',
+          bannerTitle: 'Edition Overview — Tétouan',
+          bannerSub: 'ENSA Tétouan · FST · Northern Morocco Launch Hub',
+          statusBadge: 'Active Launch Hub',
+          participants: '2,850',
+          participantsTrend: '+12%',
+          teams: '45',
+          teamsTrend: '+8%',
+          events: '12',
+          eventsTrend: '+10%',
+          partners: '320',
+          partnersTrend: '+15%',
+          peak: 'Peak: 2,850',
+          progress: 75,
+          series: [1150, 1520, 1980, 2240, 2510, 2850]
+        },
+        tangier: {
+          name: 'Tangier',
+          bannerTitle: 'Edition Overview — Tangier',
+          bannerSub: 'ENSA Tanger · FSTT · Technopark Northern Corridor',
+          statusBadge: 'Next Tour Stop',
+          participants: '2,140',
+          participantsTrend: '+18%',
+          teams: '38',
+          teamsTrend: '+14%',
+          events: '9',
+          eventsTrend: '+12%',
+          partners: '260',
+          partnersTrend: '+11%',
+          peak: 'Target: 2,140',
+          progress: 80,
+          series: [840, 1120, 1390, 1680, 1910, 2140]
+        },
+        fes: {
+          name: 'Fes',
+          bannerTitle: 'Edition Overview — Fes',
+          bannerSub: 'ENSA Fès · USMBA · Central-North Campus Tour',
+          statusBadge: 'Phase 2 Scheduled',
+          participants: '1,760',
+          participantsTrend: '+14%',
+          teams: '32',
+          teamsTrend: '+9%',
+          events: '7',
+          eventsTrend: '+8%',
+          partners: '190',
+          partnersTrend: '+10%',
+          peak: 'Target: 1,760',
+          progress: 65,
+          series: [620, 880, 1080, 1320, 1540, 1760]
+        },
+        marrakech: {
+          name: 'Marrakech',
+          bannerTitle: 'Edition Overview — Marrakech',
+          bannerSub: 'ENSA · FSTG · Regional Carnaval Tech Stop',
+          statusBadge: 'Phase 2 Scheduled',
+          participants: '2,320',
+          participantsTrend: '+16%',
+          teams: '41',
+          teamsTrend: '+11%',
+          events: '10',
+          eventsTrend: '+13%',
+          partners: '245',
+          partnersTrend: '+14%',
+          peak: 'Target: 2,320',
+          progress: 60,
+          series: [780, 1090, 1410, 1720, 2040, 2320]
+        },
+        agadir: {
+          name: 'Agadir',
+          bannerTitle: 'Edition Overview — Agadir',
+          bannerSub: 'ENSA Agadir · UIZ · Southern Expansion Hub',
+          statusBadge: 'Phase 3 Expansion',
+          participants: '1,620',
+          participantsTrend: '+21%',
+          teams: '29',
+          teamsTrend: '+15%',
+          events: '6',
+          eventsTrend: '+12%',
+          partners: '175',
+          partnersTrend: '+16%',
+          peak: 'Target: 1,620',
+          progress: 55,
+          series: [490, 720, 940, 1180, 1410, 1620]
+        }
+      }
+    },
+    community: {
+      eyebrow: 'Community & Live Updates',
+      title: 'Join the NorthBridge Community on Instagram',
+      desc: 'Follow behind-the-scenes preparations, hackathon recaps, upcoming CTF announcements, speaker reveals, and open PFE/PFA challenges directly on our official Instagram page.',
+      cta: '@' + igHandle + ' on Instagram',
+      ctaSecondary: 'Get Involved',
+      handleSub: 'Where events become opportunities',
+      h1: 'Hackathon & CTF Highlights',
+      h2: 'Carnaval Tech Tour Dates',
+      h3: 'Campus Workshops & PFE Offers',
+      teamLabel: 'Founded & driven by a 5-associate SARL team:'
+    },
+    contact: {
+      eyebrow: 'Take Action',
+      title: 'Join, Host, or Sponsor an Edition',
+      subtitle:
+        'Whether you are a student ready to prove your skills, a school wanting to host a Tech Day, or a company looking for top IT/AI/Cyber talent, let’s build the next bridge together.',
+      card1Title: 'For Students & Talents',
+      card1Desc: 'Register early for CTFs, hackathons, training bootcamps, and project showcases.',
+      card2Title: 'For Schools & Companies',
+      card2Desc: 'Co-organize campus events, sponsor challenges, or recruit directly at Career Corner.',
+      socialPrompt: 'Prefer reaching out directly?'
+    },
+    form: {
+      roleLabel: 'I am joining as',
+      roleStudent: 'Student / Talent',
+      roleSchool: 'School / University',
+      roleCompany: 'Company / Sponsor',
+      roleExpert: 'Expert / Trainer',
+      nameLabel: 'Full Name',
+      namePlaceholder: 'e.g., Youssef El Amrani',
+      emailLabel: 'Email Address',
+      emailPlaceholder: 'you@example.com',
+      orgLabel: 'School / Company / Track',
+      orgPlaceholder: 'e.g., ENSA Tétouan, AI / Cyber',
+      cityLabel: 'City',
+      cityOther: 'Other Moroccan City',
+      messageLabel: 'Message / Interest',
+      messagePlaceholder: 'Tell us about your interest (CTF, PFE, sponsorship, workshop...)',
+      submit: 'Send Registration / Inquiry',
+      errorRequired: 'Please enter your name, a valid email address, and a short message.',
+      successTitle: 'Request Received!',
+      successBody:
+        'Thank you for connecting with NorthBridge. Our team will reach out shortly with next steps for your selected track.',
+      sendAnother: 'Submit Another Request',
+      rolePlaceholders: {
+        student: {
+          org: 'e.g., ENSA Tétouan · Cybersecurity / AI',
+          msg: 'I want to participate in upcoming hackathons, CTFs, or PFE opportunities...'
+        },
+        school: {
+          org: 'e.g., FST / ENSA / University Club',
+          msg: 'We would like to host a Tech Day, school CTF, or Career Day on our campus...'
+        },
+        company: {
+          org: 'e.g., Tech Startup / Enterprise Name',
+          msg: 'We want to sponsor a challenge, host a corporate hackathon, or recruit IT/AI talent...'
+        },
+        expert: {
+          org: 'e.g., Senior Cloud / GenAI / Security Engineer',
+          msg: 'I would like to lead a workshop, deliver a tech talk, or mentor participants...'
+        }
+      }
+    },
+    footer: {
+      mission:
+        '"Where events become opportunities" — Connecting Moroccan tech talent, schools, and companies from northern Morocco to the entire Kingdom.',
+      linksTitle: 'Navigation',
+      citiesTitle: 'Tour Hubs',
+      socialTitle: 'Connect',
+      legal: 'SARL Initiative · Northern Morocco',
+      rights: 'All rights reserved.'
+    }
+  },
+
+  fr: {
+    a11y: {
+      skip: 'Aller au contenu principal'
+    },
+    brand: {
+      taglineShort: 'Tech that connects'
+    },
+    nav: {
+      poles: 'Pôles d’activité',
+      why: 'Pourquoi nous',
+      audience: 'Écosystème',
+      tour: 'Tournée',
+      community: 'Communauté',
+      contact: 'Rejoindre'
+    },
+    cta: {
+      instagram: 'Suivre @' + igHandle
+    },
+    hero: {
+      badge: 'Né dans le Nord du Maroc · Tournée Tech Nationale',
+      taglinePrimary: 'Where events become opportunities',
+      taglineSecondary: 'Tech that connects — IT · IA · Cybersécurité · Robotique',
+      description:
+        'NorthBridge relie les étudiants ambitieux, les jeunes talents tech, les écoles/universités et les entreprises qui recrutent. En partant de Tétouan et Tanger pour toucher tout le Maroc, nous transformons hackathons, CTF et formations en passerelles concrètes vers l’emploi.',
+      ctaExplore: 'Découvrir nos 7 pôles',
+      ctaJoin: 'Rejoindre / Partenaire',
+      ctaInstagram: 'Instagram',
+      stat1: 'Pôles d’activité',
+      stat2: 'Villes de la tournée',
+      stat3: 'Pratique & Employabilité',
+      cardSub: 'Tech that connects · Initiative SARL',
+      chip1: 'IA & Cyber CTF',
+      chip2: 'Stages PFE / PFA & Emploi'
+    },
+    poles: {
+      eyebrow: 'Nos Activités',
+      title: 'Nos 7 Pôles d’Activité',
+      subtitle:
+        'Un écosystème complet réunissant compétitions en direct, partenariats académiques, défis entreprises, formations pratiques et festival itinérant.',
+      filterAll: 'Tous les 7 pôles',
+      filterComp: 'Compétitions & Online',
+      filterPartners: 'Écoles & Entreprises',
+      filterTraining: 'Formation & Showcase',
+      filterFestival: 'Carnaval Tech',
+      p1: {
+        title: 'Événements & Compétitions Tech',
+        desc: 'Des défis intensifs conçus pour tester les vrais réflexes techniques sous pression et révéler les meilleurs talents.'
+      },
+      p2: {
+        title: 'Collaboration Écoles & Universités',
+        desc: 'Partenariats directs avec les campus (ENSA, FST, 1337, universités) pour relier la formation académique au terrain.',
+        t1: 'Workshops',
+        t2: 'Journées Tech',
+        t3: 'Mini-Hackathons',
+        t4: 'CTF d’école',
+        t5: 'Career Days',
+        t6: 'Projets pratiques'
+      },
+      p3: {
+        title: 'Collaboration Entreprises & Startups',
+        desc: 'Programmes B2B sur mesure permettant aux recruteurs d’évaluer les candidats sur le concret et de valoriser leur marque employeur.',
+        t1: 'Corporate Hackathons',
+        t2: 'CTF Entreprises',
+        t3: 'Company Showcases',
+        t4: 'Talent Discovery',
+        t5: 'Challenges sponsorisés',
+        t6: 'Networking'
+      },
+      p4: {
+        title: 'Formation & Développement des Compétences',
+        desc: 'Ateliers et bootcamps pratiques animés par des formateurs et experts partenaires sur les technologies émergentes.',
+        t1: 'Cybersécurité',
+        t2: 'IA / GenAI',
+        t3: 'Robotique'
+      },
+      p5: {
+        badge: 'Événement Phare',
+        title: 'Festival Technologique Annuel — Carnaval Tech',
+        desc: 'Notre grand festival itinérant de 2 jours voyageant de ville en ville avec un kit mobile complet : compétitions, démos et recrutement.',
+        t1: 'Conférences Tech',
+        t2: 'Zones IA & Robotique',
+        t3: 'Expositions',
+        t4: 'Remise de prix'
+      },
+      p6: {
+        title: 'Online Challenges',
+        desc: 'Défis de programmation, d’IA et de sécurité à distance ouverts simultanément aux étudiants de plusieurs villes du Maroc.',
+        t1: 'Multi-villes',
+        t2: 'CTF à distance',
+        t3: 'Live Streaming',
+        t4: 'Knowledge Hub'
+      },
+      p7: {
+        title: 'Tech Project Showcase',
+        desc: 'Un espace d’exposition dédié où les étudiants présentent leurs applications, prototypes IA, robots et outils cyber aux recruteurs.',
+        t1: 'Apps Web & Mobile',
+        t2: 'Prototypes IA',
+        t3: 'Robotique',
+        t4: 'Cybersécurité'
+      }
+    },
+    why: {
+      eyebrow: 'Notre Différence',
+      title: 'Pourquoi NorthBridge ?',
+      subtitle:
+        'Pensé pour dépasser la centralisation géographique, les CV papier passifs et les formats purement virtuels.',
+      traditionalLabel: 'Modèle Classique',
+      nbLabel: 'Approche NorthBridge',
+      c1: {
+        badge: 'Équité Territoriale',
+        title: 'Itinérant vs Salons Statiques',
+        old: 'Des salons centralisés sur l’axe Casablanca-Marrakech avec des frais de déplacement élevés pour les étudiants de Tétouan, Tanger, Fès ou Oujda.',
+        new: 'Un festival mobile agile qui se déplace directement vers les régions hors axe Casa-Rabat, sans frais de transport pour les étudiants.'
+      },
+      c2: {
+        badge: 'Mérite par la Pratique',
+        title: 'Preuve Technique vs CV Papier',
+        old: 'Un dépôt passif de CV où les meilleurs profils régionaux restent noyés dans la masse.',
+        new: 'Une évaluation en direct : les recruteurs observent les candidats coder, résoudre des CTF et concevoir des solutions IA en situation réelle.'
+      },
+      c3: {
+        badge: 'Esprit Carnaval Tech',
+        title: 'Immersion Physique vs Virtualité',
+        old: 'Des webinaires isolés ou des événements de clubs locaux à portée limitée et sans pont durable vers l’emploi.',
+        new: 'Une vraie rencontre humaine de 2 jours sur le terrain, prolongée toute l’année par notre plateforme hybride Knowledge Hub.'
+      },
+      logisticsTitle: 'Notre Logistique Mobile — 3 Étapes Agiles',
+      logisticsTag: 'Format Édition 2 Jours',
+      step1: {
+        title: 'Préparer',
+        desc: 'Choisir la ville d’accueil, mobiliser les partenaires universitaires locaux, sponsors et bénévoles.'
+      },
+      step2: {
+        title: 'Transporter & Installer',
+        desc: 'Acheminer le kit mobile (écrans, son, postes) et effectuer les tests techniques complets avant ouverture.'
+      },
+      step3: {
+        title: 'Animer & Capitaliser',
+        desc: 'Piloter 2 jours de défis, Career Corner et conférences, puis analyser les résultats et retours RH (Kaizen).'
+      }
+    },
+    audience: {
+      eyebrow: 'Pour Chaque Acteur',
+      title: 'Valeur Ajoutée pour Tout l’Écosystème',
+      subtitle:
+        'Chaque participant repart avec des résultats concrets : du décrochage d’un stage PFE/PFA au recrutement de profils IT qualifiés.',
+      tabs: {
+        students: 'Étudiants & Talents',
+        schools: 'Écoles & Universités',
+        companies: 'Entreprises & Startups',
+        experts: 'Experts & Formateurs'
+      },
+      cards: {
+        students: {
+          kicker: 'Pour les Étudiants & Jeunes Talents',
+          title: 'Prouvez vos compétences en direct. Décrochez votre PFE ou emploi.',
+          lead: 'Ne laissez plus votre potentiel résumé sur une feuille A4. Démontrez votre niveau en IA, Cybersécurité, Dev et Robotique face aux recruteurs.',
+          benefits: [
+            { title: 'Accès direct PFE / PFA & Emploi', desc: 'Rencontrez les entreprises partenaires au Career Corner et accédez aux offres sans intermédiaires.' },
+            { title: 'Preuve de compétence en direct', desc: 'Validez votre savoir-faire via des classements CTF, hackathons et démos au Project Showcase.' },
+            { title: 'Montée en compétences pratique', desc: 'Formez-vous en Cybersécurité, GenAI, Cloud, Python, Git/GitHub et Robotique avec des experts.' },
+            { title: 'Proximité régionale', desc: 'Vivez des événements de niveau national directement dans votre ville, du Nord à tout le Royaume.' }
+          ],
+          shortTitle: 'Étudiants',
+          shortDesc: 'Accès direct PFE/PFA et premier emploi grâce à la preuve technique.'
+        },
+        schools: {
+          kicker: 'Pour les Écoles & Universités (ENSA, FST, 1337...)',
+          title: 'Dynamisez vos campus avec des événements tech clés en main.',
+          lead: 'Collaborez avec NorthBridge pour offrir à vos étudiants des compétitions structurées, des ateliers pratiques et des rencontres directes avec le marché.',
+          benefits: [
+            { title: 'Journées Tech & CTF de campus', desc: 'Organisez des mini-hackathons, CTF d’école et ateliers encadrés de qualité professionnelle.' },
+            { title: 'Insertion professionnelle renforcée', desc: 'Connectez vos promotions aux entreprises IT via des Career Days et challenges sponsorisés.' },
+            { title: 'Valorisation des projets étudiants', desc: 'Exposez les meilleures réalisations de vos élèves ingénieurs au Tech Project Showcase.' },
+            { title: 'Rayonnement inter-régional', desc: 'Intégrez votre établissement dans un réseau national dynamique d’écoles et de talents.' }
+          ],
+          shortTitle: 'Écoles & Universités',
+          shortDesc: 'Journées tech, CTF d’école, ateliers pratiques et Career Days.'
+        },
+        companies: {
+          kicker: 'Pour les Entreprises, Startups & Sponsors',
+          title: 'Recrutez des profils IT qualifiés en les voyant coder.',
+          lead: 'Réduisez vos délais et coûts de recrutement en évaluant les candidats sur des cas techniques concrets au cœur des viviers régionaux marocains.',
+          benefits: [
+            { title: 'Sourcing qualifié hors Casa-Rabat', desc: 'Accédez à des talents motivés à Tétouan, Tanger, Fès, Agadir et Marrakech.' },
+            { title: 'Évaluation technique réelle', desc: 'Observez le code, l’esprit d’équipe et la rigueur cyber pendant des Corporate Hackathons & CTF.' },
+            { title: 'Marque employeur valorisée', desc: 'Affirmez votre leadership technologique auprès des futurs ingénieurs du Maroc.' },
+            { title: 'Challenges sponsorisés sur mesure', desc: 'Soumettez vos problématiques métiers et repérez les meilleures équipes lors des Company Showcases.' }
+          ],
+          shortTitle: 'Entreprises & Startups',
+          shortDesc: 'Sourcing IT qualifié, coûts réduits et marque employeur.'
+        },
+        experts: {
+          kicker: 'Pour les Experts, Formateurs & Mentors',
+          title: 'Partagez votre expertise et inspirez la relève tech marocaine.',
+          lead: 'Rejoignez notre réseau d’intervenants pour animer des conférences, encadrer des ateliers pratiques et faire partie des jurys techniques.',
+          benefits: [
+            { title: 'Talks à fort impact', desc: 'Intervenez devant un public étudiant et développeur passionné et pragmatique.' },
+            { title: 'Animation de bootcamps', desc: 'Transmettez les dernières pratiques en GenAI, sécurité Zero-day, Cloud ou Robotique.' },
+            { title: 'Mentorat & Jury technique', desc: 'Accompagnez les équipes pendant les sprints et repérez les talents prometteurs.' },
+            { title: 'Diffusion sur le Knowledge Hub', desc: 'Étendez l’impact de vos sessions grâce au streaming et à l’apprentissage hybride.' }
+          ],
+          shortTitle: 'Experts & Formateurs',
+          shortDesc: 'Conférences, mentorat, jurys techniques et rayonnement régional.'
+        }
+      }
+    },
+    tour: {
+      eyebrow: 'Feuille de Route & Plateforme',
+      title: 'Tournée des Villes & Aperçu du Tableau de Bord',
+      subtitle:
+        'Un lancement à Tétouan et Tanger avant de rayonner dans tout le Maroc. Sélectionnez une ville pour visualiser ses indicateurs et l’avancement.',
+      status: {
+        active: 'Pôle Lancement',
+        next: 'Prochaine Étape',
+        planned: 'Phase 2',
+        expansion: 'Phase 3'
+      },
+      dash: {
+        navDashboard: 'Tableau de bord',
+        navEvents: 'Événements',
+        navRegs: 'Inscriptions',
+        navCompanies: 'Entreprises',
+        navTraining: 'Formation',
+        navTour: 'Tournée des villes',
+        illustrative: 'Données illustratives de démonstration',
+        bannerEyebrow: 'NorthBridge Knowledge Hub',
+        kpiParticipants: 'Participants',
+        kpiTeams: 'Équipes',
+        kpiEvents: 'Événements',
+        kpiPartners: 'Entreprises partenaires',
+        chartTitle: 'Évolution des inscriptions (S1 – S6)',
+        mapTitle: 'Tournée des villes du Maroc',
+        mapBadge: 'Nord → National',
+        progressTitle: 'Avancement du site web & de la plateforme',
+        m1: 'Maquette & Design',
+        m2: 'Développement',
+        m3: 'Tests pilotes',
+        m4: 'Mise en ligne'
+      },
+      cities: {
+        tetouan: {
+          name: 'Tétouan',
+          bannerTitle: 'Tableau de bord — Tétouan',
+          bannerSub: 'ENSA Tétouan · FST · Pôle de lancement Nord',
+          statusBadge: 'Pôle Actif (Lancement)',
+          participants: '2 850',
+          participantsTrend: '+12%',
+          teams: '45',
+          teamsTrend: '+8%',
+          events: '12',
+          eventsTrend: '+10%',
+          partners: '320',
+          partnersTrend: '+15%',
+          peak: 'Pic : 2 850',
+          progress: 75,
+          series: [1150, 1520, 1980, 2240, 2510, 2850]
+        },
+        tangier: {
+          name: 'Tanger',
+          bannerTitle: 'Tableau de bord — Tanger',
+          bannerSub: 'ENSA Tanger · FSTT · Corridor Technologique du Nord',
+          statusBadge: 'Prochaine Étape',
+          participants: '2 140',
+          participantsTrend: '+18%',
+          teams: '38',
+          teamsTrend: '+14%',
+          events: '9',
+          eventsTrend: '+12%',
+          partners: '260',
+          partnersTrend: '+11%',
+          peak: 'Objectif : 2 140',
+          progress: 80,
+          series: [840, 1120, 1390, 1680, 1910, 2140]
+        },
+        fes: {
+          name: 'Fès',
+          bannerTitle: 'Tableau de bord — Fès',
+          bannerSub: 'ENSA Fès · USMBA · Étape Universitaire Centre-Nord',
+          statusBadge: 'Phase 2 Planifiée',
+          participants: '1 760',
+          participantsTrend: '+14%',
+          teams: '32',
+          teamsTrend: '+9%',
+          events: '7',
+          eventsTrend: '+8%',
+          partners: '190',
+          partnersTrend: '+10%',
+          peak: 'Objectif : 1 760',
+          progress: 65,
+          series: [620, 880, 1080, 1320, 1540, 1760]
+        },
+        marrakech: {
+          name: 'Marrakech',
+          bannerTitle: 'Tableau de bord — Marrakech',
+          bannerSub: 'ENSA · FSTG · Étape Régionale Carnaval Tech',
+          statusBadge: 'Phase 2 Planifiée',
+          participants: '2 320',
+          participantsTrend: '+16%',
+          teams: '41',
+          teamsTrend: '+11%',
+          events: '10',
+          eventsTrend: '+13%',
+          partners: '245',
+          partnersTrend: '+14%',
+          peak: 'Objectif : 2 320',
+          progress: 60,
+          series: [780, 1090, 1410, 1720, 2040, 2320]
+        },
+        agadir: {
+          name: 'Agadir',
+          bannerTitle: 'Tableau de bord — Agadir',
+          bannerSub: 'ENSA Agadir · UIZ · Pôle d’Expansion Sud',
+          statusBadge: 'Phase 3 Expansion',
+          participants: '1 620',
+          participantsTrend: '+21%',
+          teams: '29',
+          teamsTrend: '+15%',
+          events: '6',
+          eventsTrend: '+12%',
+          partners: '175',
+          partnersTrend: '+16%',
+          peak: 'Objectif : 1 620',
+          progress: 55,
+          series: [490, 720, 940, 1180, 1410, 1620]
+        }
+      }
+    },
+    community: {
+      eyebrow: 'Communauté & Actualités',
+      title: 'Rejoignez la Communauté NorthBridge sur Instagram',
+      desc: 'Suivez les coulisses des préparatifs, les retours de hackathons, les annonces de CTF, les portraits d’intervenants et les opportunités PFE/PFA en direct sur notre page officielle.',
+      cta: '@' + igHandle + ' sur Instagram',
+      ctaSecondary: 'Participer',
+      handleSub: 'Where events become opportunities',
+      h1: 'Temps forts Hackathons & CTF',
+      h2: 'Dates de la tournée Carnaval Tech',
+      h3: 'Ateliers Campus & Offres PFE',
+      teamLabel: 'Fondé et porté par une équipe SARL de 5 associées :'
+    },
+    contact: {
+      eyebrow: 'Passer à l’Action',
+      title: 'Participer, Accueillir ou Sponsoriser une Édition',
+      subtitle:
+        'Étudiant prêt à relever un défi technique, école souhaitant co-organiser un Tech Day ou entreprise en quête de talents IT/IA/Cyber : construisons le pont ensemble.',
+      card1Title: 'Pour les Étudiants & Talents',
+      card1Desc: 'Pré-inscrivez-vous aux CTF, hackathons, bootcamps et au Tech Project Showcase.',
+      card2Title: 'Pour les Écoles & Entreprises',
+      card2Desc: 'Co-organisez des journées tech, sponsorisez un challenge ou recrutez au Career Corner.',
+      socialPrompt: 'Vous préférez nous écrire directement ?'
+    },
+    form: {
+      roleLabel: 'Je rejoins en tant que',
+      roleStudent: 'Étudiant / Talent',
+      roleSchool: 'École / Université',
+      roleCompany: 'Entreprise / Sponsor',
+      roleExpert: 'Expert / Formateur',
+      nameLabel: 'Nom complet',
+      namePlaceholder: 'ex. Youssef El Amrani',
+      emailLabel: 'Adresse e-mail',
+      emailPlaceholder: 'vous@exemple.com',
+      orgLabel: 'École / Entreprise / Domaine',
+      orgPlaceholder: 'ex. ENSA Tétouan, IA / Cyber',
+      cityLabel: 'Ville',
+      cityOther: 'Autre ville au Maroc',
+      messageLabel: 'Message / Intérêt',
+      messagePlaceholder: 'Précisez votre intérêt (CTF, stage PFE, sponsoring, workshop...)',
+      submit: 'Envoyer mon inscription / demande',
+      errorRequired: 'Veuillez saisir votre nom, une adresse e-mail valide et un court message.',
+      successTitle: 'Demande bien reçue !',
+      successBody:
+        'Merci d’avoir contacté NorthBridge. Notre équipe reviendra vers vous très rapidement pour la suite.',
+      sendAnother: 'Envoyer une autre demande',
+      rolePlaceholders: {
+        student: {
+          org: 'ex. ENSA Tétouan · Cybersécurité / IA',
+          msg: 'Je souhaite participer aux prochains hackathons, CTF ou opportunités PFE...'
+        },
+        school: {
+          org: 'ex. FST / ENSA / Club Étudiant',
+          msg: 'Nous souhaitons accueillir un Tech Day, un CTF d’école ou un Career Day...'
+        },
+        company: {
+          org: 'ex. Startup / Entreprise Tech',
+          msg: 'Nous souhaitons sponsoriser un challenge, organiser un hackathon ou recruter des profils IT/IA...'
+        },
+        expert: {
+          org: 'ex. Ingénieur Senior Cloud / GenAI / Cyber',
+          msg: 'Je souhaite animer un workshop, donner une conférence ou être membre du jury...'
+        }
+      }
+    },
+    footer: {
+      mission:
+        '« Where events become opportunities » — Relier les talents tech, écoles et entreprises du Nord du Maroc à tout le Royaume.',
+      linksTitle: 'Navigation',
+      citiesTitle: 'Villes Étapes',
+      socialTitle: 'Réseaux',
+      legal: 'Initiative SARL · Nord du Maroc',
+      rights: 'Tous droits réservés.'
+    }
+  }
+};
+})();
+
+  </script>
+  <script>
+/**
+ * NorthBridge Interactive Application Logic
+ * - Bilingual switcher (EN / FR) with localStorage persistence
+ * - Light & Dark mode toggle with prefers-color-scheme + localStorage persistence
+ * - 7 Activity Poles filtering
+ * - Audience Value tab switcher
+ * - Interactive City Tour & Dashboard Preview (KPIs, SVG chart, Morocco map)
+ * - Interactive Contact / Partner / Join form
+ */
+(function () {
+  'use strict';
+
+  var translations = window.NB_TRANSLATIONS || {};
+  var state = {
+    lang: 'en',
+    theme: 'dark',
+    audience: 'students',
+    city: 'tetouan',
+    role: 'student'
+  };
+
+  /* --------------------------------------------------------------------------
+     Helpers
+  -------------------------------------------------------------------------- */
+  function getByPath(obj, path) {
+    return path.split('.').reduce(function (acc, key) {
+      return acc && acc[key] !== undefined ? acc[key] : undefined;
+    }, obj);
+  }
+
+  function t(path) {
+    var dicts = window.NB_TRANSLATIONS || translations || {};
+    var dict = dicts[state.lang] || dicts.en || {};
+    var val = getByPath(dict, path);
+    return val !== undefined ? val : path;
+  }
+
+  function safeStorageGet(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {
+      // Ignore storage errors in restricted environments
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Theme Management
+  -------------------------------------------------------------------------- */
+  function initTheme() {
+    var saved = safeStorageGet('nb_theme');
+    if (saved === 'light' || saved === 'dark') {
+      state.theme = saved;
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+      state.theme = 'light';
+    } else {
+      state.theme = 'dark';
+    }
+    applyTheme(state.theme);
+  }
+
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    safeStorageSet('nb_theme', theme);
+  }
+
+  function setupThemeToggle() {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Language / i18n Management
+  -------------------------------------------------------------------------- */
+  function initLang() {
+    var saved = safeStorageGet('nb_lang');
+    if (saved === 'en' || saved === 'fr') {
+      state.lang = saved;
+    } else {
+      var navLang = (navigator.language || '').toLowerCase();
+      state.lang = navLang.indexOf('fr') === 0 ? 'fr' : 'en';
+    }
+    applyLanguage(state.lang);
+  }
+
+  function applyLanguage(lang) {
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    safeStorageSet('nb_lang', lang);
+
+    // Update toggle pill active indicator
+    document.querySelectorAll('[data-lang-opt]').forEach(function (el) {
+      el.classList.toggle('active', el.getAttribute('data-lang-opt') === lang);
+    });
+
+    // Update all static data-i18n nodes
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      var translated = t(key);
+      if (translated !== key) {
+        el.textContent = translated;
+      }
+    });
+
+    // Update placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-placeholder');
+      var translated = t(key);
+      if (translated !== key) {
+        el.setAttribute('placeholder', translated);
+      }
+    });
+
+    // Re-render dynamic sections
+    renderAudiencePanel(state.audience);
+    renderCityDashboard(state.city);
+    updateRolePlaceholders(state.role);
+  }
+
+  function setupLanguageToggle() {
+    var btn = document.getElementById('lang-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      var opt = e.target.closest('[data-lang-opt]');
+      if (opt) {
+        applyLanguage(opt.getAttribute('data-lang-opt'));
+      } else {
+        applyLanguage(state.lang === 'en' ? 'fr' : 'en');
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Mobile Drawer & Scroll-Spy
+  -------------------------------------------------------------------------- */
+  function setupNavigation() {
+    var menuBtn = document.getElementById('mobile-menu-btn');
+    var drawer = document.getElementById('mobile-drawer');
+
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', function () {
+        var isHidden = drawer.hasAttribute('hidden');
+        if (isHidden) {
+          drawer.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          drawer.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      drawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          drawer.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      var desktopMq = window.matchMedia('(min-width: 960px)');
+      if (desktopMq.addEventListener) {
+        desktopMq.addEventListener('change', function (e) {
+          if (e.matches) {
+            drawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    }
+
+    // Active section highlight on scroll
+    var sections = document.querySelectorAll('main section[id]');
+    var navLinks = document.querySelectorAll('.nav-links .nav-link');
+
+    if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute('id');
+              navLinks.forEach(function (link) {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     7 Activity Poles Filtering
+  -------------------------------------------------------------------------- */
+  function setupPolesFilter() {
+    var buttons = document.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('.pole-card');
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-filter');
+
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          var show = filter === 'all' || cat === filter;
+          card.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Audience Value Tabs
+  -------------------------------------------------------------------------- */
+  function renderAudiencePanel(audienceKey) {
+    state.audience = audienceKey;
+    var panel = document.getElementById('audience-panel');
+    if (!panel) return;
+
+    var data = t('audience.cards.' + audienceKey);
+    if (!data || typeof data === 'string') return;
+
+    var benefitsHtml = data.benefits
+      .map(function (b) {
+        return (
+          '<div class="benefit-item">' +
+          '<strong>' + escapeHtml(b.title) + '</strong>' +
+          '<p>' + escapeHtml(b.desc) + '</p>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    panel.innerHTML =
+      '<div class="audience-panel-grid">' +
+      '<div>' +
+      '<span class="audience-kicker">' + escapeHtml(data.kicker) + '</span>' +
+      '<h3>' + escapeHtml(data.title) + '</h3>' +
+      '<p class="audience-lead">' + escapeHtml(data.lead) + '</p>' +
+      '</div>' +
+      '<div class="audience-benefits">' +
+      benefitsHtml +
+      '</div>' +
+      '</div>';
+
+    document.querySelectorAll('.audience-tab').forEach(function (tab) {
+      var active = tab.getAttribute('data-audience') === audienceKey;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function setupAudienceTabs() {
+    document.querySelectorAll('.audience-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        renderAudiencePanel(tab.getAttribute('data-audience'));
+      });
+    });
+
+    document.querySelectorAll('[data-jump-audience]').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var key = card.getAttribute('data-jump-audience');
+        renderAudiencePanel(key);
+        var panel = document.getElementById('audience-panel');
+        if (panel) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     City Tour & Live Dashboard Preview
+  -------------------------------------------------------------------------- */
+  function renderCityDashboard(cityKey) {
+    state.city = cityKey;
+    var cityData = t('tour.cities.' + cityKey);
+    if (!cityData || typeof cityData === 'string') return;
+
+    setText('dash-active-city-name', cityData.name);
+    setText('dash-banner-title', cityData.bannerTitle);
+    setText('dash-banner-sub', cityData.bannerSub);
+    setText('dash-status-pill', cityData.statusBadge);
+
+    setText('kpi-participants', cityData.participants);
+    setText('kpi-participants-trend', cityData.participantsTrend);
+    setText('kpi-teams', cityData.teams);
+    setText('kpi-teams-trend', cityData.teamsTrend);
+    setText('kpi-events', cityData.events);
+    setText('kpi-events-trend', cityData.eventsTrend);
+    setText('kpi-partners', cityData.partners);
+    setText('kpi-partners-trend', cityData.partnersTrend);
+    setText('chart-peak-badge', cityData.peak);
+
+    var progressPct = cityData.progress || 75;
+    setText('progress-percent', progressPct + '%');
+    var fill = document.getElementById('progress-fill');
+    if (fill) {
+      fill.style.width = progressPct + '%';
+    }
+    var track = document.querySelector('.progress-track');
+    if (track) {
+      track.setAttribute('aria-valuenow', String(progressPct));
+    }
+
+    // Active states on pills, map pins, and list items
+    document.querySelectorAll('.city-pill').forEach(function (btn) {
+      var active = btn.getAttribute('data-city') === cityKey;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('[data-map-city]').forEach(function (pin) {
+      pin.classList.toggle('active', pin.getAttribute('data-map-city') === cityKey);
+    });
+
+    document.querySelectorAll('[data-city-item]').forEach(function (item) {
+      item.classList.toggle('active', item.getAttribute('data-city-item') === cityKey);
+    });
+
+    drawGrowthChart(cityData.series);
+  }
+
+  function drawGrowthChart(series) {
+    if (!Array.isArray(series) || !series.length) return;
+
+    var linePath = document.getElementById('chart-line-path');
+    var areaPath = document.getElementById('chart-area-path');
+    var pointsGroup = document.getElementById('chart-points-group');
+    var xLabelsGroup = document.getElementById('chart-x-labels');
+    if (!linePath || !areaPath || !pointsGroup || !xLabelsGroup) return;
+
+    var xStart = 50;
+    var xEnd = 390;
+    var yTop = 25;
+    var yBottom = 136;
+    var maxVal = 3000;
+    var stepX = (xEnd - xStart) / (series.length - 1);
+
+    var coords = series.map(function (val, idx) {
+      var x = xStart + idx * stepX;
+      var ratio = Math.min(val / maxVal, 1);
+      var y = yBottom - ratio * (yBottom - yTop);
+      return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, val: val };
+    });
+
+    var dLine = coords
+      .map(function (pt, idx) {
+        return (idx === 0 ? 'M ' : 'L ') + pt.x + ' ' + pt.y;
+      })
+      .join(' ');
+
+    var dArea = dLine + ' L ' + coords[coords.length - 1].x + ' ' + yBottom + ' L ' + coords[0].x + ' ' + yBottom + ' Z';
+
+    linePath.setAttribute('d', dLine);
+    areaPath.setAttribute('d', dArea);
+
+    var prefix = state.lang === 'fr' ? 'S' : 'W';
+    pointsGroup.innerHTML = coords
+      .map(function (pt) {
+        return (
+          '<circle cx="' +
+          pt.x +
+          '" cy="' +
+          pt.y +
+          '" r="4.5" fill="#00B4D8" stroke="#FFFFFF" stroke-width="2">' +
+          '<title>' +
+          pt.val +
+          '</title></circle>'
+        );
+      })
+      .join('');
+
+    xLabelsGroup.innerHTML = coords
+      .map(function (pt, idx) {
+        return (
+          '<text x="' +
+          pt.x +
+          '" y="158" class="chart-axis-text" text-anchor="middle">' +
+          prefix +
+          (idx + 1) +
+          '</text>'
+        );
+      })
+      .join('');
+  }
+
+  function setupCityTour() {
+    document.querySelectorAll('.city-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        renderCityDashboard(btn.getAttribute('data-city'));
+      });
+    });
+
+    document.querySelectorAll('[data-map-city]').forEach(function (pin) {
+      pin.addEventListener('click', function () {
+        renderCityDashboard(pin.getAttribute('data-map-city'));
+      });
+    });
+
+    document.querySelectorAll('[data-city-item]').forEach(function (item) {
+      item.addEventListener('click', function () {
+        renderCityDashboard(item.getAttribute('data-city-item'));
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Contact / Partner / Join Form
+  -------------------------------------------------------------------------- */
+  function updateRolePlaceholders(role) {
+    state.role = role;
+    var orgInput = document.getElementById('organization');
+    var msgInput = document.getElementById('message');
+    var roleData = t('form.rolePlaceholders.' + role);
+    if (roleData && typeof roleData === 'object') {
+      if (orgInput) orgInput.setAttribute('placeholder', roleData.org);
+      if (msgInput) msgInput.setAttribute('placeholder', roleData.msg);
+    }
+  }
+
+  function setupJoinForm() {
+    var form = document.getElementById('join-form');
+    var successBox = document.getElementById('form-success');
+    var errorBox = document.getElementById('form-error');
+    var resetBtn = document.getElementById('reset-form-btn');
+    var roleHidden = document.getElementById('profile-type');
+
+    document.querySelectorAll('.role-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var role = chip.getAttribute('data-role');
+        document.querySelectorAll('.role-chip').forEach(function (c) {
+          c.classList.toggle('active', c === chip);
+        });
+        if (roleHidden) roleHidden.value = role;
+        updateRolePlaceholders(role);
+      });
+    });
+
+    if (form && successBox) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nameEl = document.getElementById('full-name');
+        var emailEl = document.getElementById('email');
+        var msgEl = document.getElementById('message');
+        var name = nameEl ? nameEl.value.trim() : '';
+        var email = emailEl ? emailEl.value.trim() : '';
+        var message = msgEl ? msgEl.value.trim() : '';
+        var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!name || !emailValid || !message) {
+          if (errorBox) {
+            errorBox.textContent = t('form.errorRequired');
+            errorBox.removeAttribute('hidden');
+          }
+          return;
+        }
+
+        if (errorBox) errorBox.setAttribute('hidden', '');
+
+        // Personalized confirmation message
+        var citySelect = document.getElementById('city');
+        var selectedOpt =
+          citySelect && citySelect.selectedIndex >= 0
+            ? citySelect.options[citySelect.selectedIndex]
+            : null;
+        var cityName = selectedOpt ? selectedOpt.text : '';
+        var detailsEl = document.getElementById('form-success-details');
+        if (detailsEl) {
+          var baseMsg = t('form.successBody');
+          detailsEl.textContent = name + (cityName ? ' (' + cityName + ')' : '') + ' — ' + baseMsg;
+        }
+
+        form.setAttribute('hidden', '');
+        successBox.removeAttribute('hidden');
+      });
+    }
+
+    if (resetBtn && form && successBox) {
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        successBox.setAttribute('hidden', '');
+        form.removeAttribute('hidden');
+      });
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Utilities
+  -------------------------------------------------------------------------- */
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el && text !== undefined) {
+      el.textContent = text;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /* --------------------------------------------------------------------------
+     Centralized Social Links Config
+  -------------------------------------------------------------------------- */
+  function applySocialConfig() {
+    var config = window.NB_CONFIG || {};
+    var igUrl = config.instagramUrl || 'https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==';
+    var igHandle = config.instagramHandle || 'north.bridgeofficiel';
+
+    document.querySelectorAll('a[data-instagram-link]').forEach(function (link) {
+      link.setAttribute('href', igUrl);
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    });
+
+    document.querySelectorAll('[data-instagram-title]').forEach(function (el) {
+      el.setAttribute('title', 'Instagram @' + igHandle);
+    });
+
+    document.querySelectorAll('[data-instagram-handle]').forEach(function (el) {
+      el.textContent = igHandle;
+    });
+
+    document.querySelectorAll('[data-instagram-at]').forEach(function (el) {
+      el.textContent = '@' + igHandle;
+    });
+
+    document.querySelectorAll('[data-instagram-inline]').forEach(function (el) {
+      el.textContent = 'Instagram @' + igHandle + ' →';
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Bootstrap
+  -------------------------------------------------------------------------- */
+  function boot() {
+    var yearEl = document.getElementById('current-year');
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    applySocialConfig();
+    initTheme();
+    setupThemeToggle();
+    setupLanguageToggle();
+    setupNavigation();
+    setupPolesFilter();
+    setupAudienceTabs();
+    setupCityTour();
+    setupJoinForm();
+
+    // Initialize language (renders audience panel & city dashboard too)
+    initLang();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+
+  </script>
 </body>
 </html>
