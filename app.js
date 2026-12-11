@@ -12,11 +12,13 @@
 
   var translations = window.NB_TRANSLATIONS || {};
   var state = {
-    lang: 'en',
+    lang: 'fr',
     theme: 'dark',
     audience: 'students',
     city: 'tetouan',
-    role: 'student'
+    role: 'student',
+    programDay: 'day1',
+    openFaq: 0
   };
 
   /* --------------------------------------------------------------------------
@@ -88,8 +90,7 @@
     if (saved === 'en' || saved === 'fr') {
       state.lang = saved;
     } else {
-      var navLang = (navigator.language || '').toLowerCase();
-      state.lang = navLang.indexOf('fr') === 0 ? 'fr' : 'en';
+      state.lang = 'fr';
     }
     applyLanguage(state.lang);
   }
@@ -125,6 +126,8 @@
     // Re-render dynamic sections
     renderAudiencePanel(state.audience);
     renderCityDashboard(state.city);
+    renderProgram();
+    renderFaq();
     updateRolePlaceholders(state.role);
   }
 
@@ -525,12 +528,160 @@
   }
 
   /* --------------------------------------------------------------------------
-     Centralized Social Links Config
+     2-Day Festival Program
+  -------------------------------------------------------------------------- */
+  function renderProgramList(containerId, items) {
+    var el = document.getElementById(containerId);
+    if (!el || !Array.isArray(items)) return;
+
+    el.innerHTML = items
+      .map(function (item) {
+        return (
+          '<div class="program-item">' +
+          '<span class="program-time">' + escapeHtml(item.time) + '</span>' +
+          '<h4>' + escapeHtml(item.title) + '</h4>' +
+          '<p>' + escapeHtml(item.desc) + '</p>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  function renderProgram() {
+    renderProgramList('program-day1-list', t('program.day1.items'));
+    renderProgramList('program-day2-list', t('program.day2.items'));
+
+    var d1Card = document.getElementById('program-day1-card');
+    var d2Card = document.getElementById('program-day2-card');
+    if (d1Card && d2Card) {
+      d1Card.classList.toggle('is-hidden-mobile', state.programDay !== 'day1');
+      d2Card.classList.toggle('is-hidden-mobile', state.programDay !== 'day2');
+    }
+
+    document.querySelectorAll('.program-tab').forEach(function (tab) {
+      var active = tab.getAttribute('data-day') === state.programDay;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function setupProgramTabs() {
+    document.querySelectorAll('.program-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        state.programDay = tab.getAttribute('data-day') || 'day1';
+        renderProgram();
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     FAQ Accordion
+  -------------------------------------------------------------------------- */
+  function renderFaq() {
+    var list = document.getElementById('faq-list');
+    var items = t('faq.items');
+    if (!list || !Array.isArray(items)) return;
+
+    list.innerHTML = items
+      .map(function (item, idx) {
+        var isOpen = state.openFaq === idx;
+        return (
+          '<div class="faq-item' + (isOpen ? ' open' : '') + '">' +
+          '<button type="button" class="faq-question" aria-expanded="' + (isOpen ? 'true' : 'false') + '" data-faq-index="' + idx + '">' +
+          '<span>' + escapeHtml(item.q) + '</span>' +
+          '<svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<polyline points="6 9 12 15 18 9"></polyline>' +
+          '</svg>' +
+          '</button>' +
+          '<div class="faq-answer"' + (isOpen ? '' : ' hidden') + '>' +
+          escapeHtml(item.a) +
+          '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  function setupFaqAccordion() {
+    var list = document.getElementById('faq-list');
+    if (!list) return;
+    list.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-faq-index]');
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute('data-faq-index'), 10);
+      state.openFaq = state.openFaq === idx ? -1 : idx;
+      renderFaq();
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Sponsor CTA & Email Copy
+  -------------------------------------------------------------------------- */
+  function setupSponsorCta() {
+    var ctaBtn = document.getElementById('sponsor-cta-btn');
+    if (!ctaBtn) return;
+    ctaBtn.addEventListener('click', function () {
+      var companyChip = document.querySelector('.role-chip[data-role="company"]');
+      if (companyChip) {
+        companyChip.click();
+      }
+    });
+  }
+
+  function setupEmailCopy() {
+    var copyBtn = document.getElementById('copy-email-btn');
+    var copyText = document.getElementById('copy-email-text');
+    if (!copyBtn || !copyText) return;
+
+    copyBtn.addEventListener('click', function () {
+      var config = window.NB_CONFIG || {};
+      var email = config.contactEmail || 'contact@northbridge.ma';
+
+      var markCopied = function () {
+        copyBtn.classList.add('copied');
+        copyText.textContent = t('contact.copiedEmail');
+        setTimeout(function () {
+          copyBtn.classList.remove('copied');
+          copyText.textContent = t('contact.copyEmail');
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(markCopied, function () {
+          fallbackCopy(email);
+          markCopied();
+        });
+      } else {
+        fallbackCopy(email);
+        markCopied();
+      }
+    });
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'absolute';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand('copy');
+    } catch (e) {
+      // Ignore if copy is blocked
+    }
+    document.body.removeChild(area);
+  }
+
+  /* --------------------------------------------------------------------------
+     Centralized Social & Contact Config
   -------------------------------------------------------------------------- */
   function applySocialConfig() {
     var config = window.NB_CONFIG || {};
     var igUrl = config.instagramUrl || 'https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==';
     var igHandle = config.instagramHandle || 'north.bridgeofficiel';
+    var email = config.contactEmail || 'contact@northbridge.ma';
 
     document.querySelectorAll('a[data-instagram-link]').forEach(function (link) {
       link.setAttribute('href', igUrl);
@@ -553,6 +704,15 @@
     document.querySelectorAll('[data-instagram-inline]').forEach(function (el) {
       el.textContent = 'Instagram @' + igHandle + ' →';
     });
+
+    document.querySelectorAll('a[data-contact-email]').forEach(function (el) {
+      el.setAttribute('href', 'mailto:' + email);
+      el.textContent = email;
+    });
+
+    document.querySelectorAll('[data-contact-email-text]').forEach(function (el) {
+      el.textContent = email;
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -572,9 +732,13 @@
     setupPolesFilter();
     setupAudienceTabs();
     setupCityTour();
+    setupProgramTabs();
+    setupFaqAccordion();
+    setupSponsorCta();
+    setupEmailCopy();
     setupJoinForm();
 
-    // Initialize language (renders audience panel & city dashboard too)
+    // Initialize language (renders audience panel, city dashboard, program & FAQ)
     initLang();
   }
 

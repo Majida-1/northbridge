@@ -1,9 +1,10 @@
 /**
  * NorthBridge Central Configuration
- * Update social URLs and handles in this single file — all links, UI badges,
- * and EN/FR translations reference window.NB_CONFIG automatically.
+ * Update social URLs, handles, and contact email in this single file —
+ * all links, UI badges, mailto actions, and EN/FR translations pull from window.NB_CONFIG.
  */
 window.NB_CONFIG = Object.freeze({
   instagramUrl: 'https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==',
-  instagramHandle: 'north.bridgeofficiel'
+  instagramHandle: 'north.bridgeofficiel',
+  contactEmail: 'contact@northbridge.ma'
 });

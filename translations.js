@@ -15,12 +15,16 @@
       taglineShort: 'Tech that connects'
     },
     nav: {
-      poles: 'Activity Poles',
+      poles: 'Poles',
       why: 'Why Us',
       audience: 'Ecosystem',
       tour: 'City Tour',
+      team: 'Team',
+      sponsors: 'Sponsors',
+      program: 'Program',
+      faq: 'FAQ',
       community: 'Community',
-      contact: 'Join Us'
+      contact: 'Contact'
     },
     cta: {
       instagram: 'Follow @' + igHandle
@@ -335,6 +339,159 @@
         }
       }
     },
+    team: {
+      eyebrow: 'Governance & Organization',
+      title: 'Leadership Team & 6 Departments',
+      subtitle:
+        'A 5-associate SARL leadership team organized across 6 operational departments to deliver regional tech events, practical training, and employer partnerships.',
+      membersTitle: 'Founding Leadership Team',
+      adjustNote: '* Assignment split between Events & Competitions and Training & Content can be fine-tuned per edition.',
+      m1: {
+        name: 'Majida',
+        fullName: 'Abdelouahab Majida',
+        role: 'CEO · Tech & Digital Platform Dept.',
+        desc: 'Leads overall strategy, Knowledge Hub & digital platform architecture, and co-manages Finance & Administration.'
+      },
+      m2: {
+        name: 'Raouia',
+        fullName: 'Bouajaj Raouia',
+        role: 'Deputy CEO & HR · Partnerships & Commercial Dept.',
+        desc: 'Heads HR, university & corporate partnerships, commercial sponsorships, and co-manages Finance & Administration.'
+      },
+      m3: {
+        name: 'Aya',
+        fullName: 'El Mtili Aya',
+        role: 'Marketing, Communication & Media Dept.',
+        desc: 'Drives brand identity, digital campaigns, Instagram community growth, and visual event coverage.'
+      },
+      m4: {
+        name: 'Mariam & Yassmina',
+        fullName: 'Ouattassi Mariam · Sghiar Yassmina',
+        role: 'Events & Competitions + Training & Content Depts.',
+        desc: 'Coordinate 1) Events & Competitions (hackathons, CTFs, festival logistics) and 2) Training & Content (AI, Cyber, Robotics workshops & curricula).'
+      },
+      deptsTitle: 'Our 6 Structured Departments',
+      d1: {
+        num: '01',
+        title: 'Events & Competitions Dept.',
+        desc: 'Hackathons, Cyber CTFs, coding/robotics challenges, festival logistics, and on-site jury execution.'
+      },
+      d2: {
+        num: '02',
+        title: 'Training & Content Dept.',
+        desc: 'Hands-on bootcamps, technical workshops (AI, Cyber, Python, Cloud, Robotics), and speaker curation.'
+      },
+      d3: {
+        num: '03',
+        title: 'Tech & Digital Platform Dept.',
+        desc: 'NorthBridge web platform, Knowledge Hub, online challenge infrastructure, and live dashboards.'
+      },
+      d4: {
+        num: '04',
+        title: 'Partnerships & Commercial Dept.',
+        desc: 'Corporate sponsoring, Career Corner recruitment packs, and institutional agreements with schools.'
+      },
+      d5: {
+        num: '05',
+        title: 'Marketing & Communication Dept.',
+        desc: 'Brand strategy, @north.bridgeofficiel social media, campus outreach, and event media production.'
+      },
+      d6: {
+        num: '06',
+        title: 'Finance & Administrative Dept.',
+        desc: 'SARL governance, event budgeting, sponsor invoicing, and agile Kaizen cost control.'
+      }
+    },
+    sponsors: {
+      eyebrow: 'Sponsor Kit',
+      title: 'Sponsoring Packs (Bronze · Silver · Gold)',
+      subtitle:
+        'Connect directly with top regional engineering & IT talent across Morocco through tailored sponsorship packages ranging from 3,000 to 50,000 MAD per event.',
+      bronze: {
+        tier: 'Pack Bronze',
+        price: 'From 3,000 MAD',
+        summary: 'Essential brand presence and ecosystem visibility during an edition.',
+        b1: 'Logo placement on digital & event communication materials',
+        b2: 'Official partner mention during opening & social posts',
+        b3: 'Access to Career Corner & networking sessions'
+      },
+      silver: {
+        tier: 'Pack Silver',
+        price: '10,000 – 20,000 MAD',
+        summary: 'Active campus engagement, booth presence, and talent sourcing.',
+        b1: 'Enhanced branding on stage backdrops & event banners',
+        b2: 'Dedicated booth / showcase corner (depending on venue)',
+        b3: 'Company pitch or technical workshop slot',
+        b4: 'Curated access to participant CVs & top competition profiles'
+      },
+      gold: {
+        badge: 'Maximum Impact',
+        tier: 'Pack Gold',
+        price: '35,000 – 50,000 MAD',
+        summary: 'Headline co-branding, flagship challenge ownership, and priority hiring.',
+        b1: 'Major event sponsor / co-branding across all media & press',
+        b2: 'Flagship keynote talk, sponsored hackathon/CTF track & jury seat',
+        b3: 'Premium booth & priority PFE/PFA recruitment corner',
+        b4: 'Maximum employer branding & post-event talent report'
+      },
+      note: 'Note: Sponsorship amounts and deliverables adapt flexibly to each event format (3,000 to 50,000 MAD per event).',
+      cta: 'Request Sponsor Kit / Partner Now'
+    },
+    program: {
+      eyebrow: 'Festival Blueprint',
+      title: 'Typical 2-Day Festival Program',
+      subtitle:
+        'An action-packed 48-hour Carnaval Tech format combining high-level talks, live engineering competitions, hands-on workshops, and direct hiring.',
+      day1Tab: 'Day 1 · Launch & Build',
+      day2Tab: 'Day 2 · Demos & Hiring',
+      day1: {
+        badge: 'Day 1 — Kickoff, Talks & Challenge Launch',
+        items: [
+          { time: '08:30 – 09:30', title: 'Welcome, Badges & Team Check-In', desc: 'Participant onboarding, kit distribution, and campus networking coffee.' },
+          { time: '09:30 – 10:30', title: 'Opening Ceremony & Keynote Talk', desc: 'Welcome word from NorthBridge, host university, and headline sponsors.' },
+          { time: '10:45 – 12:30', title: 'Tech Panels & Practical Workshops', desc: 'Parallel sessions on GenAI, Zero-Day Cybersecurity, Cloud, and Git/GitHub.' },
+          { time: '14:00 – 18:00', title: 'Hackathon, Cyber CTF & Robotics Kickoff', desc: 'Official launch of live coding, AI, and security challenges with mentor support.' },
+          { time: '18:00 – 19:30', title: 'Networking & Speed-Mentoring', desc: 'Informal exchanges between students, trainers, startups, and recruiters.' }
+        ]
+      },
+      day2: {
+        badge: 'Day 2 — Final Sprint, Career Corner & Awards',
+        items: [
+          { time: '09:00 – 12:00', title: 'Final Sprint & AI / Robotics Zones', desc: 'Last build hours for teams alongside open AI, Robotics & Project Showcase booths.' },
+          { time: '12:00 – 14:30', title: 'Career Corner & PFE / PFA Interviews', desc: 'Live technical conversations and internship/job matching with partner companies.' },
+          { time: '14:30 – 16:30', title: 'Team Pitches & Live Jury Demos', desc: 'Finalist teams present working prototypes and CTF write-ups to industry judges.' },
+          { time: '16:45 – 17:45', title: 'Awards Ceremony & Partner Prizes', desc: 'Announcement of Hackathon, CTF, and Project Showcase winners + certificates.' },
+          { time: '17:45 – 18:30', title: 'Closing & Community Photo', desc: 'Official wrap-up, next city tour announcement, and Kaizen feedback collection.' }
+        ]
+      }
+    },
+    faq: {
+      eyebrow: 'Questions & Answers',
+      title: 'Frequently Asked Questions',
+      subtitle: 'Everything students, schools, and partner companies ask before joining a NorthBridge edition.',
+      items: [
+        {
+          q: 'Is it paid or free?',
+          a: 'Access depends on the profile and event format: campus talks, visitor zones, and several student initiatives are free or offered at accessible student rates, while specialized bootcamps or specific competition passes are clearly detailed per edition.'
+        },
+        {
+          q: 'Do I need to be an IT student to join?',
+          a: 'No! NorthBridge is open to motivated students from all academic backgrounds (engineering, science, business, design, communication) as well as young self-taught talents and tech professionals interested in AI, cybersecurity, product, and innovation.'
+        },
+        {
+          q: 'How can I register for upcoming hackathons, CTFs, or workshops?',
+          a: 'Simply fill out the registration form below choosing your profile (Student, School, Company, or Expert) and follow @north.bridgeofficiel on Instagram for open registration links and edition dates.'
+        },
+        {
+          q: 'Which cities does NorthBridge cover?',
+          a: 'We start in northern Morocco (Tétouan & Tangier) and travel across the Kingdom (Fes, Marrakech, Agadir, and more) through our mobile Carnaval Tech tour, alongside remote Online Challenges open to all Moroccan cities.'
+        },
+        {
+          q: 'How can a company or school become a partner or sponsor?',
+          a: 'Companies can choose from our Bronze, Silver, or Gold packs (3,000 to 50,000 MAD per event) or sponsor custom challenges, while schools can co-host Tech Days and Career Days. Reach out via the form below or email contact@northbridge.ma.'
+        }
+      ]
+    },
     community: {
       eyebrow: 'Community & Live Updates',
       title: 'Join the NorthBridge Community on Instagram',
@@ -356,7 +513,10 @@
       card1Desc: 'Register early for CTFs, hackathons, training bootcamps, and project showcases.',
       card2Title: 'For Schools & Companies',
       card2Desc: 'Co-organize campus events, sponsor challenges, or recruit directly at Career Corner.',
-      socialPrompt: 'Prefer reaching out directly?'
+      emailLabel: 'Direct Contact Email',
+      copyEmail: 'Copy email',
+      copiedEmail: 'Copied!',
+      socialPrompt: 'Prefer reaching out on Instagram?'
     },
     form: {
       roleLabel: 'I am joining as',
@@ -418,12 +578,16 @@
       taglineShort: 'Tech that connects'
     },
     nav: {
-      poles: 'Pôles d’activité',
+      poles: 'Pôles',
       why: 'Pourquoi nous',
       audience: 'Écosystème',
       tour: 'Tournée',
+      team: 'Équipe',
+      sponsors: 'Sponsors',
+      program: 'Programme',
+      faq: 'FAQ',
       community: 'Communauté',
-      contact: 'Rejoindre'
+      contact: 'Contact'
     },
     cta: {
       instagram: 'Suivre @' + igHandle
@@ -738,6 +902,159 @@
         }
       }
     },
+    team: {
+      eyebrow: 'Gouvernance & Organisation',
+      title: 'Notre Équipe & Nos 6 Départements',
+      subtitle:
+        'Une équipe dirigeante SARL de 5 associées structurée autour de 6 départements complémentaires pour orchestrer nos événements tech, formations et partenariats.',
+      membersTitle: 'L’équipe dirigeante',
+      adjustNote: '* La répartition entre Événements & Compétitions et Formation & Contenu reste modulable selon chaque édition.',
+      m1: {
+        name: 'Majida',
+        fullName: 'Abdelouahab Majida',
+        role: 'CEO · Département Tech & Plateforme Numérique',
+        desc: 'Pilote la vision stratégique, la plateforme numérique Knowledge Hub et co-gère le département Finance & Administratif.'
+      },
+      m2: {
+        name: 'Raouia',
+        fullName: 'Bouajaj Raouia',
+        role: 'Sous-CEO & RH · Département Partenariats & Commercial',
+        desc: 'Supervise les RH, les partenariats écoles/entreprises, les offres de sponsoring et co-gère Finance & Administratif.'
+      },
+      m3: {
+        name: 'Aya',
+        fullName: 'El Mtili Aya',
+        role: 'Département Marketing & Communication / Média',
+        desc: 'Dirige l’image de marque, les campagnes digitales, la communauté @north.bridgeofficiel et la couverture média.'
+      },
+      m4: {
+        name: 'Mariam & Yassmina',
+        fullName: 'Ouattassi Mariam · Sghiar Yassmina',
+        role: 'Dépts. Événements & Compétitions · Formation & Contenu',
+        desc: 'Coordonnent 1) le Département Événements & Compétitions et 2) le Département Formation & Contenu (hackathons, CTF, ateliers IA/Cyber/Robotique).'
+      },
+      deptsTitle: 'Les 6 Départements NorthBridge',
+      d1: {
+        num: '01',
+        title: 'Département Événements & Compétitions',
+        desc: 'Conception et logistique des Hackathons, Cyber CTF, défis IA/Robotique et du festival itinérant.'
+      },
+      d2: {
+        num: '02',
+        title: 'Département Formation & Contenu',
+        desc: 'Programmes pédagogiques, workshops pratiques (Cybersécurité, IA, Python, Cloud, Robotique) et experts.'
+      },
+      d3: {
+        num: '03',
+        title: 'Département Tech & Plateforme Numérique',
+        desc: 'Développement du site, plateforme Knowledge Hub, défis en ligne et tableaux de bord temps réel.'
+      },
+      d4: {
+        num: '04',
+        title: 'Département Partenariats & Commercial',
+        desc: 'Sponsoring entreprises (Bronze, Argent, Or), Career Corner et conventions avec les écoles/universités.'
+      },
+      d5: {
+        num: '05',
+        title: 'Département Marketing & Communication',
+        desc: 'Communication digitale, animation Instagram, mobilisation des campus et relations média.'
+      },
+      d6: {
+        num: '06',
+        title: 'Département Finance & Administratif',
+        desc: 'Gestion financière SARL, facturation sponsors, maîtrise des coûts et amélioration continue Kaizen.'
+      }
+    },
+    sponsors: {
+      eyebrow: 'Kit Sponsor',
+      title: 'Offres de Sponsoring (Bronze · Argent · Or)',
+      subtitle:
+        'Associez votre marque aux futurs talents IT, IA et Cybersécurité du Maroc grâce à des formules modulables entre 3 000 et 50 000 MAD par événement.',
+      bronze: {
+        tier: 'Pack Bronze',
+        price: 'À partir de 3 000 MAD',
+        summary: 'Visibilité essentielle sur l’événement et présence au sein de l’écosystème.',
+        b1: 'Présence du logo sur les supports digitaux et événementiels',
+        b2: 'Mention partenaire officielle lors de l’ouverture et sur nos réseaux',
+        b3: 'Accès aux sessions de networking'
+      },
+      silver: {
+        tier: 'Pack Argent',
+        price: '10 000 – 20 000 MAD',
+        summary: 'Présence renforcée sur place, stand dédié et accès direct aux talents.',
+        b1: 'Visibilité renforcée sur scène, bannières et supports de communication',
+        b2: 'Stand ou espace dédié selon la configuration de l’événement',
+        b3: 'Créneau de pitch entreprise ou atelier pratique',
+        b4: 'Accès qualifié aux CV et profils techniques des participants'
+      },
+      gold: {
+        badge: 'Impact Maximal',
+        tier: 'Pack Or',
+        price: '35 000 – 50 000 MAD',
+        summary: 'Sponsoring majeur, co-branding complet et priorité recrutement PFE/Emploi.',
+        b1: 'Co-branding majeur de l’événement sur tous les supports & médias',
+        b2: 'Prise de parole / atelier flagship, challenge sponsorisé & place au jury',
+        b3: 'Stand premium et accès prioritaire au Career Corner',
+        b4: 'Visibilité marque employeur maximale & bilan talents post-événement'
+      },
+      note: 'Note : Les montants et contreparties s’adaptent au format et à l’envergure de chaque événement (3 000 à 50 000 MAD).',
+      cta: 'Demander le Kit Sponsor / Devenir Partenaire'
+    },
+    program: {
+      eyebrow: 'Format Festival',
+      title: 'Programme Type sur 2 Jours',
+      subtitle:
+        'Un condensé de 48 heures alliant conférences tech, compétitions en direct, ateliers pratiques, Career Corner et remise de prix.',
+      day1Tab: 'Jour 1 · Lancement & Défis',
+      day2Tab: 'Jour 2 · Pitchs & Recrutement',
+      day1: {
+        badge: 'Jour 1 — Accueil, Conférences & Lancement des Défis',
+        items: [
+          { time: '08h30 – 09h30', title: 'Accueil, Badges & Check-in', desc: 'Enregistrement des participants, kits de bienvenue et café networking.' },
+          { time: '09h30 – 10h30', title: 'Ouverture & Keynote d’Inspiration', desc: 'Mot d’accueil NorthBridge, partenaires académiques et sponsors majeurs.' },
+          { time: '10h45 – 12h30', title: 'Panels Tech & Ateliers Pratiques', desc: 'Sessions parallèles : GenAI, Cybersécurité Zero-Day, Cloud et Git/GitHub.' },
+          { time: '14h00 – 18h00', title: 'Lancement Hackathon, CTF & Robotique', desc: 'Top départ des défis techniques en équipe avec accompagnement des mentors.' },
+          { time: '18h00 – 19h30', title: 'Networking & Mentorat Rapide', desc: 'Échanges directs entre étudiants, formateurs, startups et recruteurs.' }
+        ]
+      },
+      day2: {
+        badge: 'Jour 2 — Sprint Final, Career Corner & Remise des Prix',
+        items: [
+          { time: '09h00 – 12h00', title: 'Sprint Final & Zones IA / Robotique', desc: 'Dernière ligne droite des compétitions et ouverture des stands Project Showcase.' },
+          { time: '12h00 – 14h30', title: 'Career Corner & Entretiens PFE / Emploi', desc: 'Rencontres directes entre candidats évalués sur le terrain et entreprises partenaires.' },
+          { time: '14h30 – 16h30', title: 'Pitchs & Démos devant le Jury', desc: 'Présentation des prototypes, applications et résolutions CTF face aux experts.' },
+          { time: '16h45 – 17h45', title: 'Remise des Prix & Distinctions', desc: 'Récompenses des meilleures équipes Hackathon, CTF et Project Showcase.' },
+          { time: '17h45 – 18h30', title: 'Clôture & Bilan Communautaire', desc: 'Mot de fin, annonce de la prochaine ville étape et retours d’expérience.' }
+        ]
+      }
+    },
+    faq: {
+      eyebrow: 'Questions Fréquentes',
+      title: 'Foire Aux Questions (FAQ)',
+      subtitle: 'Les réponses essentielles pour les étudiants, écoles et entreprises avant de rejoindre une édition.',
+      items: [
+        {
+          q: 'C’est payant ?',
+          a: 'L’accès varie selon le profil et le format : les conférences, espaces découvertes et plusieurs journées campus sont gratuits ou proposés à tarif étudiant très accessible, tandis que les formations certifiantes ou certains pass compétition sont précisés à chaque édition.'
+        },
+        {
+          q: 'Je dois être étudiant en IT ?',
+          a: 'Non ! L’initiative est ouverte aux étudiants de toutes filières motivés par la tech, l’IA, la cybersécurité, le produit, le design ou le business/communication, ainsi qu’aux jeunes talents autodidactes et professionnels.'
+        },
+        {
+          q: 'Comment s’inscrire aux prochains événements et défis ?',
+          a: 'Remplissez le formulaire ci-dessous en sélectionnant votre profil (Étudiant, École, Entreprise ou Expert) et suivez @north.bridgeofficiel sur Instagram pour recevoir les liens d’inscription dès l’ouverture.'
+        },
+        {
+          q: 'Dans quelles villes organisez-vous vos événements ?',
+          a: 'Nous démarrons dans le Nord du Maroc (Tétouan et Tanger) avant de rayonner vers Fès, Marrakech, Agadir et d’autres villes grâce à notre format itinérant, complété par des Online Challenges accessibles partout au Maroc.'
+        },
+        {
+          q: 'Comment devenir sponsor, partenaire ou intervenant ?',
+          a: 'Les entreprises peuvent choisir nos Packs Bronze, Argent ou Or (3 000 à 50 000 MAD par événement) et les écoles peuvent co-organiser des Tech Days. Contactez-nous via le formulaire ou directement à contact@northbridge.ma.'
+        }
+      ]
+    },
     community: {
       eyebrow: 'Communauté & Actualités',
       title: 'Rejoignez la Communauté NorthBridge sur Instagram',
@@ -759,7 +1076,10 @@
       card1Desc: 'Pré-inscrivez-vous aux CTF, hackathons, bootcamps et au Tech Project Showcase.',
       card2Title: 'Pour les Écoles & Entreprises',
       card2Desc: 'Co-organisez des journées tech, sponsorisez un challenge ou recrutez au Career Corner.',
-      socialPrompt: 'Vous préférez nous écrire directement ?'
+      emailLabel: 'E-mail de contact professionnel',
+      copyEmail: 'Copier l’adresse',
+      copiedEmail: 'Copié !',
+      socialPrompt: 'Vous préférez nous écrire sur Instagram ?'
     },
     form: {
       roleLabel: 'Je rejoins en tant que',

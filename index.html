@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1938,6 +1938,493 @@ textarea:focus {
   color: var(--text-muted);
 }
 
+.footer-email-link {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cyan);
+}
+
+.footer-email-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Team & 6 Departments Section
+   ========================================================================== */
+.subsection-heading {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 18px;
+  color: var(--text-primary);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.member-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.member-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+
+.member-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.member-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--grad-brand);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.member-avatar.purple {
+  background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+}
+
+.member-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.member-fullname {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.member-role {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--cyan);
+  background: var(--bg-badge);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.member-desc {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+}
+
+.team-adjust-note {
+  margin: 0 0 36px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.dept-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.dept-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color var(--transition);
+}
+
+.dept-card:hover {
+  border-color: var(--border-strong);
+}
+
+.dept-num {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cyan);
+  background: var(--bg-badge);
+  padding: 6px 10px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+
+.dept-card h4 {
+  margin: 0 0 5px;
+  font-size: 1rem;
+  font-family: var(--font-display);
+}
+
+.dept-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Sponsor Kit (Bronze, Silver, Gold)
+   ========================================================================== */
+.sponsor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.sponsor-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+.sponsor-card.sponsor-gold {
+  border-color: rgba(139, 92, 246, 0.55);
+  background: linear-gradient(160deg, var(--bg-surface) 0%, rgba(124, 58, 237, 0.12) 100%);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
+.sponsor-tier-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sponsor-tier {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.sponsor-tier.bronze { background: rgba(217, 119, 6, 0.16); color: #F59E0B; }
+.sponsor-tier.silver { background: rgba(148, 163, 184, 0.18); color: var(--text-primary); }
+.sponsor-tier.gold { background: rgba(0, 180, 216, 0.16); color: var(--cyan); }
+
+.sponsor-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--grad-brand);
+  color: #ffffff;
+}
+
+.sponsor-price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.sponsor-summary {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.sponsor-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+.sponsor-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.sponsor-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--cyan);
+  font-weight: 800;
+}
+
+.sponsor-footer-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+}
+
+.sponsor-note {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   2-Day Festival Program
+   ========================================================================== */
+.program-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.program-tab {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: all var(--transition);
+}
+
+.program-tab:hover {
+  border-color: var(--cyan);
+  color: var(--text-primary);
+}
+
+.program-tab.active {
+  background: var(--grad-brand);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.program-day-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  box-shadow: var(--shadow-card);
+}
+
+.program-day-card.is-hidden-mobile {
+  display: none;
+}
+
+.program-day-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cyan);
+  background: var(--bg-badge);
+  padding: 6px 13px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.program-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.program-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.program-time {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.program-item h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-family: var(--font-display);
+}
+
+.program-item p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   FAQ Accordion
+   ========================================================================== */
+.faq-list {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+
+.faq-item.open {
+  border-color: var(--border-strong);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--cyan);
+  transition: transform var(--transition);
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding: 0 22px 18px;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Contact Email Box
+   ========================================================================== */
+.contact-email-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  margin-bottom: 18px;
+}
+
+.contact-email-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.contact-email-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.contact-email-link {
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.contact-email-link:hover {
+  text-decoration: underline;
+}
+
+.email-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.email-copy-btn:hover {
+  border-color: var(--cyan);
+}
+
+.email-copy-btn.copied {
+  border-color: #10B981;
+  color: #10B981;
+}
+
 .footer-bottom {
   padding-top: 20px;
   border-top: 1px solid var(--border-subtle);
@@ -1982,6 +2469,8 @@ textarea:focus {
   .control-pill { padding: 7px 12px; font-size: 0.82rem; gap: 4px; }
   .ig-label-desktop { display: inline; }
   .poles-grid { grid-template-columns: repeat(2, 1fr); }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .dept-grid { grid-template-columns: repeat(2, 1fr); }
   .logistics-steps { grid-template-columns: repeat(3, 1fr); }
   .audience-benefits { grid-template-columns: repeat(2, 1fr); }
   .audience-summary-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1999,6 +2488,12 @@ textarea:focus {
   .hero-grid { grid-template-columns: 1.15fr 0.85fr; }
   .poles-grid { grid-template-columns: repeat(3, 1fr); }
   .pole-card-featured { grid-column: span 2; }
+  .team-grid { grid-template-columns: repeat(4, 1fr); }
+  .dept-grid { grid-template-columns: repeat(3, 1fr); }
+  .sponsor-grid { grid-template-columns: repeat(3, 1fr); }
+  .program-tabs { display: none; }
+  .program-grid { grid-template-columns: repeat(2, 1fr); }
+  .program-day-card.is-hidden-mobile { display: block; }
   .compare-grid { grid-template-columns: repeat(3, 1fr); }
   .audience-summary-grid { grid-template-columns: repeat(4, 1fr); }
   .dashboard-body { grid-template-columns: 210px 1fr; }
@@ -2041,12 +2536,12 @@ textarea:focus {
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#poles" class="nav-link" data-i18n="nav.poles">Activity Poles</a>
-        <a href="#why" class="nav-link" data-i18n="nav.why">Why Us</a>
-        <a href="#audience" class="nav-link" data-i18n="nav.audience">Ecosystem</a>
-        <a href="#tour" class="nav-link" data-i18n="nav.tour">City Tour</a>
-        <a href="#community" class="nav-link" data-i18n="nav.community">Community</a>
-        <a href="#contact" class="nav-link" data-i18n="nav.contact">Join Us</a>
+        <a href="#poles" class="nav-link" data-i18n="nav.poles">Pôles</a>
+        <a href="#team" class="nav-link" data-i18n="nav.team">Équipe</a>
+        <a href="#sponsors" class="nav-link" data-i18n="nav.sponsors">Sponsors</a>
+        <a href="#program" class="nav-link" data-i18n="nav.program">Programme</a>
+        <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
@@ -2097,12 +2592,15 @@ textarea:focus {
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-drawer" class="mobile-drawer" hidden>
       <div class="container mobile-drawer-inner">
-        <a href="#poles" class="mobile-nav-link" data-i18n="nav.poles">Activity Poles</a>
-        <a href="#why" class="mobile-nav-link" data-i18n="nav.why">Why Us</a>
-        <a href="#audience" class="mobile-nav-link" data-i18n="nav.audience">Ecosystem</a>
-        <a href="#tour" class="mobile-nav-link" data-i18n="nav.tour">City Tour</a>
-        <a href="#community" class="mobile-nav-link" data-i18n="nav.community">Community</a>
-        <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Join Us</a>
+        <a href="#poles" class="mobile-nav-link" data-i18n="nav.poles">Pôles</a>
+        <a href="#why" class="mobile-nav-link" data-i18n="nav.why">Pourquoi nous</a>
+        <a href="#audience" class="mobile-nav-link" data-i18n="nav.audience">Écosystème</a>
+        <a href="#tour" class="mobile-nav-link" data-i18n="nav.tour">Tournée</a>
+        <a href="#team" class="mobile-nav-link" data-i18n="nav.team">Équipe</a>
+        <a href="#sponsors" class="mobile-nav-link" data-i18n="nav.sponsors">Sponsors</a>
+        <a href="#program" class="mobile-nav-link" data-i18n="nav.program">Programme</a>
+        <a href="#faq" class="mobile-nav-link" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
         <a
           href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ=="
           target="_blank"
@@ -2802,6 +3300,241 @@ textarea:focus {
       </div>
     </section>
 
+    <!-- Team & 6 Departments Section -->
+    <section id="team" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="team.eyebrow">Gouvernance &amp; Organisation</span>
+          <h2 class="section-title" data-i18n="team.title">Notre Équipe &amp; Nos 6 Départements</h2>
+          <p class="section-subtitle" data-i18n="team.subtitle">
+            Une équipe dirigeante SARL de 5 associées structurée autour de 6 départements complémentaires pour orchestrer nos événements tech, formations et partenariats.
+          </p>
+        </div>
+
+        <h3 class="subsection-heading" data-i18n="team.membersTitle">L’équipe dirigeante</h3>
+        <div class="team-grid">
+          <article class="member-card">
+            <div class="member-head">
+              <div class="member-avatar" aria-hidden="true">M</div>
+              <div>
+                <h4 class="member-name" data-i18n="team.m1.name">Majida</h4>
+                <span class="member-fullname" data-i18n="team.m1.fullName">Abdelouahab Majida</span>
+              </div>
+            </div>
+            <span class="member-role" data-i18n="team.m1.role">CEO · Département Tech &amp; Plateforme Numérique</span>
+            <p class="member-desc" data-i18n="team.m1.desc">
+              Pilote la vision stratégique, la plateforme numérique Knowledge Hub et co-gère le département Finance &amp; Administratif.
+            </p>
+          </article>
+
+          <article class="member-card">
+            <div class="member-head">
+              <div class="member-avatar" aria-hidden="true">R</div>
+              <div>
+                <h4 class="member-name" data-i18n="team.m2.name">Raouia</h4>
+                <span class="member-fullname" data-i18n="team.m2.fullName">Bouajaj Raouia</span>
+              </div>
+            </div>
+            <span class="member-role" data-i18n="team.m2.role">Sous-CEO &amp; RH · Département Partenariats &amp; Commercial</span>
+            <p class="member-desc" data-i18n="team.m2.desc">
+              Supervise les RH, les partenariats écoles/entreprises, les offres de sponsoring et co-gère Finance &amp; Administratif.
+            </p>
+          </article>
+
+          <article class="member-card">
+            <div class="member-head">
+              <div class="member-avatar purple" aria-hidden="true">A</div>
+              <div>
+                <h4 class="member-name" data-i18n="team.m3.name">Aya</h4>
+                <span class="member-fullname" data-i18n="team.m3.fullName">El Mtili Aya</span>
+              </div>
+            </div>
+            <span class="member-role" data-i18n="team.m3.role">Département Marketing &amp; Communication / Média</span>
+            <p class="member-desc" data-i18n="team.m3.desc">
+              Dirige l’image de marque, les campagnes digitales, la communauté @north.bridgeofficiel et la couverture média.
+            </p>
+          </article>
+
+          <article class="member-card">
+            <div class="member-head">
+              <div class="member-avatar purple" aria-hidden="true">M·Y</div>
+              <div>
+                <h4 class="member-name" data-i18n="team.m4.name">Mariam &amp; Yassmina</h4>
+                <span class="member-fullname" data-i18n="team.m4.fullName">Ouattassi Mariam · Sghiar Yassmina</span>
+              </div>
+            </div>
+            <span class="member-role" data-i18n="team.m4.role">Dépts. Événements &amp; Compétitions · Formation &amp; Contenu</span>
+            <p class="member-desc" data-i18n="team.m4.desc">
+              Coordonnent 1) le Département Événements &amp; Compétitions et 2) le Département Formation &amp; Contenu (hackathons, CTF, ateliers IA/Cyber/Robotique).
+            </p>
+          </article>
+        </div>
+        <p class="team-adjust-note" data-i18n="team.adjustNote">
+          * La répartition entre Événements &amp; Compétitions et Formation &amp; Contenu reste modulable selon chaque édition.
+        </p>
+
+        <h3 class="subsection-heading" data-i18n="team.deptsTitle">Les 6 Départements NorthBridge</h3>
+        <div class="dept-grid">
+          <div class="dept-card">
+            <span class="dept-num" data-i18n="team.d1.num">01</span>
+            <div>
+              <h4 data-i18n="team.d1.title">Département Événements &amp; Compétitions</h4>
+              <p data-i18n="team.d1.desc">Conception et logistique des Hackathons, Cyber CTF, défis IA/Robotique et du festival itinérant.</p>
+            </div>
+          </div>
+          <div class="dept-card">
+            <span class="dept-num" data-i18n="team.d2.num">02</span>
+            <div>
+              <h4 data-i18n="team.d2.title">Département Formation &amp; Contenu</h4>
+              <p data-i18n="team.d2.desc">Programmes pédagogiques, workshops pratiques (Cybersécurité, IA, Python, Cloud, Robotique) et experts.</p>
+            </div>
+          </div>
+          <div class="dept-card">
+            <span class="dept-num" data-i18n="team.d3.num">03</span>
+            <div>
+              <h4 data-i18n="team.d3.title">Département Tech &amp; Plateforme Numérique</h4>
+              <p data-i18n="team.d3.desc">Développement du site, plateforme Knowledge Hub, défis en ligne et tableaux de bord temps réel.</p>
+            </div>
+          </div>
+          <div class="dept-card">
+            <span class="dept-num" data-i18n="team.d4.num">04</span>
+            <div>
+              <h4 data-i18n="team.d4.title">Département Partenariats &amp; Commercial</h4>
+              <p data-i18n="team.d4.desc">Sponsoring entreprises (Bronze, Argent, Or), Career Corner et conventions avec les écoles/universités.</p>
+            </div>
+          </div>
+          <div class="dept-card">
+            <span class="dept-num" data-i18n="team.d5.num">05</span>
+            <div>
+              <h4 data-i18n="team.d5.title">Département Marketing &amp; Communication</h4>
+              <p data-i18n="team.d5.desc">Communication digitale, animation Instagram, mobilisation des campus et relations média.</p>
+            </div>
+          </div>
+          <div class="dept-card">
+            <span class="dept-num" data-i18n="team.d6.num">06</span>
+            <div>
+              <h4 data-i18n="team.d6.title">Département Finance &amp; Administratif</h4>
+              <p data-i18n="team.d6.desc">Gestion financière SARL, facturation sponsors, maîtrise des coûts et amélioration continue Kaizen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsor Kit Section -->
+    <section id="sponsors" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="sponsors.eyebrow">Kit Sponsor</span>
+          <h2 class="section-title" data-i18n="sponsors.title">Offres de Sponsoring (Bronze · Argent · Or)</h2>
+          <p class="section-subtitle" data-i18n="sponsors.subtitle">
+            Associez votre marque aux futurs talents IT, IA et Cybersécurité du Maroc grâce à des formules modulables entre 3 000 et 50 000 MAD par événement.
+          </p>
+        </div>
+
+        <div class="sponsor-grid">
+          <!-- Pack Bronze -->
+          <article class="sponsor-card sponsor-bronze">
+            <div class="sponsor-tier-row">
+              <span class="sponsor-tier bronze" data-i18n="sponsors.bronze.tier">Pack Bronze</span>
+            </div>
+            <p class="sponsor-price" data-i18n="sponsors.bronze.price">À partir de 3 000 MAD</p>
+            <p class="sponsor-summary" data-i18n="sponsors.bronze.summary">Visibilité essentielle sur l’événement et présence au sein de l’écosystème.</p>
+            <ul class="sponsor-list">
+              <li data-i18n="sponsors.bronze.b1">Présence du logo sur les supports digitaux et événementiels</li>
+              <li data-i18n="sponsors.bronze.b2">Mention partenaire officielle lors de l’ouverture et sur nos réseaux</li>
+              <li data-i18n="sponsors.bronze.b3">Accès aux sessions de networking</li>
+            </ul>
+          </article>
+
+          <!-- Pack Silver -->
+          <article class="sponsor-card sponsor-silver">
+            <div class="sponsor-tier-row">
+              <span class="sponsor-tier silver" data-i18n="sponsors.silver.tier">Pack Argent</span>
+            </div>
+            <p class="sponsor-price" data-i18n="sponsors.silver.price">10 000 – 20 000 MAD</p>
+            <p class="sponsor-summary" data-i18n="sponsors.silver.summary">Présence renforcée sur place, stand dédié et accès direct aux talents.</p>
+            <ul class="sponsor-list">
+              <li data-i18n="sponsors.silver.b1">Visibilité renforcée sur scène, bannières et supports de communication</li>
+              <li data-i18n="sponsors.silver.b2">Stand ou espace dédié selon la configuration de l’événement</li>
+              <li data-i18n="sponsors.silver.b3">Créneau de pitch entreprise ou atelier pratique</li>
+              <li data-i18n="sponsors.silver.b4">Accès qualifié aux CV et profils techniques des participants</li>
+            </ul>
+          </article>
+
+          <!-- Pack Gold -->
+          <article class="sponsor-card sponsor-gold">
+            <div class="sponsor-tier-row">
+              <span class="sponsor-tier gold" data-i18n="sponsors.gold.tier">Pack Or</span>
+              <span class="sponsor-badge" data-i18n="sponsors.gold.badge">Impact Maximal</span>
+            </div>
+            <p class="sponsor-price" data-i18n="sponsors.gold.price">35 000 – 50 000 MAD</p>
+            <p class="sponsor-summary" data-i18n="sponsors.gold.summary">Sponsoring majeur, co-branding complet et priorité recrutement PFE/Emploi.</p>
+            <ul class="sponsor-list">
+              <li data-i18n="sponsors.gold.b1">Co-branding majeur de l’événement sur tous les supports &amp; médias</li>
+              <li data-i18n="sponsors.gold.b2">Prise de parole / atelier flagship, challenge sponsorisé &amp; place au jury</li>
+              <li data-i18n="sponsors.gold.b3">Stand premium et accès prioritaire au Career Corner</li>
+              <li data-i18n="sponsors.gold.b4">Visibilité marque employeur maximale &amp; bilan talents post-événement</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="sponsor-footer-bar">
+          <p class="sponsor-note" data-i18n="sponsors.note">
+            Note : Les montants et contreparties s’adaptent au format et à l’envergure de chaque événement (3 000 à 50 000 MAD).
+          </p>
+          <a href="#contact" id="sponsor-cta-btn" class="btn btn-primary" data-i18n="sponsors.cta">
+            Demander le Kit Sponsor / Devenir Partenaire
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Day Festival Program Section -->
+    <section id="program" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="program.eyebrow">Format Festival</span>
+          <h2 class="section-title" data-i18n="program.title">Programme Type sur 2 Jours</h2>
+          <p class="section-subtitle" data-i18n="program.subtitle">
+            Un condensé de 48 heures alliant conférences tech, compétitions en direct, ateliers pratiques, Career Corner et remise de prix.
+          </p>
+        </div>
+
+        <div class="program-tabs" role="tablist" aria-label="Festival program days">
+          <button type="button" class="program-tab active" data-day="day1" role="tab" aria-selected="true" data-i18n="program.day1Tab">Jour 1 · Lancement &amp; Défis</button>
+          <button type="button" class="program-tab" data-day="day2" role="tab" aria-selected="false" data-i18n="program.day2Tab">Jour 2 · Pitchs &amp; Recrutement</button>
+        </div>
+
+        <div class="program-grid">
+          <div class="program-day-card" id="program-day1-card">
+            <span class="program-day-badge" data-i18n="program.day1.badge">Jour 1 — Accueil, Conférences &amp; Lancement des Défis</span>
+            <div class="program-list" id="program-day1-list"></div>
+          </div>
+
+          <div class="program-day-card is-hidden-mobile" id="program-day2-card">
+            <span class="program-day-badge" data-i18n="program.day2.badge">Jour 2 — Sprint Final, Career Corner &amp; Remise des Prix</span>
+            <div class="program-list" id="program-day2-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="faq.eyebrow">Questions Fréquentes</span>
+          <h2 class="section-title" data-i18n="faq.title">Foire Aux Questions (FAQ)</h2>
+          <p class="section-subtitle" data-i18n="faq.subtitle">
+            Les réponses essentielles pour les étudiants, écoles et entreprises avant de rejoindre une édition.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+
     <!-- Community & Social Section -->
     <section id="community" class="section">
       <div class="container">
@@ -2875,6 +3608,20 @@ textarea:focus {
               <strong data-i18n="contact.card2Title">For Schools &amp; Companies</strong>
               <p data-i18n="contact.card2Desc">Co-organize campus events, sponsor challenges, or recruit directly at Career Corner.</p>
             </div>
+          </div>
+
+          <div class="contact-email-box">
+            <div class="contact-email-meta">
+              <span class="contact-email-label" data-i18n="contact.emailLabel">E-mail de contact professionnel</span>
+              <a href="mailto:contact@northbridge.ma" class="contact-email-link" data-contact-email>contact@northbridge.ma</a>
+            </div>
+            <button type="button" id="copy-email-btn" class="email-copy-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span id="copy-email-text" data-i18n="contact.copyEmail">Copier l’adresse</span>
+            </button>
           </div>
 
           <div class="contact-social-inline">
@@ -3002,11 +3749,12 @@ textarea:focus {
       <div class="footer-col">
         <h4 data-i18n="footer.linksTitle">Navigation</h4>
         <ul>
-          <li><a href="#poles" data-i18n="nav.poles">Activity Poles</a></li>
-          <li><a href="#why" data-i18n="nav.why">Why NorthBridge</a></li>
-          <li><a href="#audience" data-i18n="nav.audience">Ecosystem</a></li>
-          <li><a href="#tour" data-i18n="nav.tour">City Tour</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Join Us</a></li>
+          <li><a href="#poles" data-i18n="nav.poles">Pôles</a></li>
+          <li><a href="#team" data-i18n="nav.team">Équipe</a></li>
+          <li><a href="#sponsors" data-i18n="nav.sponsors">Sponsors</a></li>
+          <li><a href="#program" data-i18n="nav.program">Programme</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
 
@@ -3036,6 +3784,9 @@ textarea:focus {
           </svg>
           <span data-instagram-at>@north.bridgeofficiel</span>
         </a>
+        <div>
+          <a href="mailto:contact@northbridge.ma" class="footer-email-link" data-contact-email>contact@northbridge.ma</a>
+        </div>
         <p class="footer-legal" data-i18n="footer.legal">SARL Initiative · Northern Morocco</p>
       </div>
     </div>
@@ -3049,12 +3800,13 @@ textarea:focus {
   <script>
 /**
  * NorthBridge Central Configuration
- * Update social URLs and handles in this single file — all links, UI badges,
- * and EN/FR translations reference window.NB_CONFIG automatically.
+ * Update social URLs, handles, and contact email in this single file —
+ * all links, UI badges, mailto actions, and EN/FR translations pull from window.NB_CONFIG.
  */
 window.NB_CONFIG = Object.freeze({
   instagramUrl: 'https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==',
-  instagramHandle: 'north.bridgeofficiel'
+  instagramHandle: 'north.bridgeofficiel',
+  contactEmail: 'contact@northbridge.ma'
 });
 
   </script>
@@ -3076,12 +3828,16 @@ window.NB_CONFIG = Object.freeze({
       taglineShort: 'Tech that connects'
     },
     nav: {
-      poles: 'Activity Poles',
+      poles: 'Poles',
       why: 'Why Us',
       audience: 'Ecosystem',
       tour: 'City Tour',
+      team: 'Team',
+      sponsors: 'Sponsors',
+      program: 'Program',
+      faq: 'FAQ',
       community: 'Community',
-      contact: 'Join Us'
+      contact: 'Contact'
     },
     cta: {
       instagram: 'Follow @' + igHandle
@@ -3396,6 +4152,159 @@ window.NB_CONFIG = Object.freeze({
         }
       }
     },
+    team: {
+      eyebrow: 'Governance & Organization',
+      title: 'Leadership Team & 6 Departments',
+      subtitle:
+        'A 5-associate SARL leadership team organized across 6 operational departments to deliver regional tech events, practical training, and employer partnerships.',
+      membersTitle: 'Founding Leadership Team',
+      adjustNote: '* Assignment split between Events & Competitions and Training & Content can be fine-tuned per edition.',
+      m1: {
+        name: 'Majida',
+        fullName: 'Abdelouahab Majida',
+        role: 'CEO · Tech & Digital Platform Dept.',
+        desc: 'Leads overall strategy, Knowledge Hub & digital platform architecture, and co-manages Finance & Administration.'
+      },
+      m2: {
+        name: 'Raouia',
+        fullName: 'Bouajaj Raouia',
+        role: 'Deputy CEO & HR · Partnerships & Commercial Dept.',
+        desc: 'Heads HR, university & corporate partnerships, commercial sponsorships, and co-manages Finance & Administration.'
+      },
+      m3: {
+        name: 'Aya',
+        fullName: 'El Mtili Aya',
+        role: 'Marketing, Communication & Media Dept.',
+        desc: 'Drives brand identity, digital campaigns, Instagram community growth, and visual event coverage.'
+      },
+      m4: {
+        name: 'Mariam & Yassmina',
+        fullName: 'Ouattassi Mariam · Sghiar Yassmina',
+        role: 'Events & Competitions + Training & Content Depts.',
+        desc: 'Coordinate 1) Events & Competitions (hackathons, CTFs, festival logistics) and 2) Training & Content (AI, Cyber, Robotics workshops & curricula).'
+      },
+      deptsTitle: 'Our 6 Structured Departments',
+      d1: {
+        num: '01',
+        title: 'Events & Competitions Dept.',
+        desc: 'Hackathons, Cyber CTFs, coding/robotics challenges, festival logistics, and on-site jury execution.'
+      },
+      d2: {
+        num: '02',
+        title: 'Training & Content Dept.',
+        desc: 'Hands-on bootcamps, technical workshops (AI, Cyber, Python, Cloud, Robotics), and speaker curation.'
+      },
+      d3: {
+        num: '03',
+        title: 'Tech & Digital Platform Dept.',
+        desc: 'NorthBridge web platform, Knowledge Hub, online challenge infrastructure, and live dashboards.'
+      },
+      d4: {
+        num: '04',
+        title: 'Partnerships & Commercial Dept.',
+        desc: 'Corporate sponsoring, Career Corner recruitment packs, and institutional agreements with schools.'
+      },
+      d5: {
+        num: '05',
+        title: 'Marketing & Communication Dept.',
+        desc: 'Brand strategy, @north.bridgeofficiel social media, campus outreach, and event media production.'
+      },
+      d6: {
+        num: '06',
+        title: 'Finance & Administrative Dept.',
+        desc: 'SARL governance, event budgeting, sponsor invoicing, and agile Kaizen cost control.'
+      }
+    },
+    sponsors: {
+      eyebrow: 'Sponsor Kit',
+      title: 'Sponsoring Packs (Bronze · Silver · Gold)',
+      subtitle:
+        'Connect directly with top regional engineering & IT talent across Morocco through tailored sponsorship packages ranging from 3,000 to 50,000 MAD per event.',
+      bronze: {
+        tier: 'Pack Bronze',
+        price: 'From 3,000 MAD',
+        summary: 'Essential brand presence and ecosystem visibility during an edition.',
+        b1: 'Logo placement on digital & event communication materials',
+        b2: 'Official partner mention during opening & social posts',
+        b3: 'Access to Career Corner & networking sessions'
+      },
+      silver: {
+        tier: 'Pack Silver',
+        price: '10,000 – 20,000 MAD',
+        summary: 'Active campus engagement, booth presence, and talent sourcing.',
+        b1: 'Enhanced branding on stage backdrops & event banners',
+        b2: 'Dedicated booth / showcase corner (depending on venue)',
+        b3: 'Company pitch or technical workshop slot',
+        b4: 'Curated access to participant CVs & top competition profiles'
+      },
+      gold: {
+        badge: 'Maximum Impact',
+        tier: 'Pack Gold',
+        price: '35,000 – 50,000 MAD',
+        summary: 'Headline co-branding, flagship challenge ownership, and priority hiring.',
+        b1: 'Major event sponsor / co-branding across all media & press',
+        b2: 'Flagship keynote talk, sponsored hackathon/CTF track & jury seat',
+        b3: 'Premium booth & priority PFE/PFA recruitment corner',
+        b4: 'Maximum employer branding & post-event talent report'
+      },
+      note: 'Note: Sponsorship amounts and deliverables adapt flexibly to each event format (3,000 to 50,000 MAD per event).',
+      cta: 'Request Sponsor Kit / Partner Now'
+    },
+    program: {
+      eyebrow: 'Festival Blueprint',
+      title: 'Typical 2-Day Festival Program',
+      subtitle:
+        'An action-packed 48-hour Carnaval Tech format combining high-level talks, live engineering competitions, hands-on workshops, and direct hiring.',
+      day1Tab: 'Day 1 · Launch & Build',
+      day2Tab: 'Day 2 · Demos & Hiring',
+      day1: {
+        badge: 'Day 1 — Kickoff, Talks & Challenge Launch',
+        items: [
+          { time: '08:30 – 09:30', title: 'Welcome, Badges & Team Check-In', desc: 'Participant onboarding, kit distribution, and campus networking coffee.' },
+          { time: '09:30 – 10:30', title: 'Opening Ceremony & Keynote Talk', desc: 'Welcome word from NorthBridge, host university, and headline sponsors.' },
+          { time: '10:45 – 12:30', title: 'Tech Panels & Practical Workshops', desc: 'Parallel sessions on GenAI, Zero-Day Cybersecurity, Cloud, and Git/GitHub.' },
+          { time: '14:00 – 18:00', title: 'Hackathon, Cyber CTF & Robotics Kickoff', desc: 'Official launch of live coding, AI, and security challenges with mentor support.' },
+          { time: '18:00 – 19:30', title: 'Networking & Speed-Mentoring', desc: 'Informal exchanges between students, trainers, startups, and recruiters.' }
+        ]
+      },
+      day2: {
+        badge: 'Day 2 — Final Sprint, Career Corner & Awards',
+        items: [
+          { time: '09:00 – 12:00', title: 'Final Sprint & AI / Robotics Zones', desc: 'Last build hours for teams alongside open AI, Robotics & Project Showcase booths.' },
+          { time: '12:00 – 14:30', title: 'Career Corner & PFE / PFA Interviews', desc: 'Live technical conversations and internship/job matching with partner companies.' },
+          { time: '14:30 – 16:30', title: 'Team Pitches & Live Jury Demos', desc: 'Finalist teams present working prototypes and CTF write-ups to industry judges.' },
+          { time: '16:45 – 17:45', title: 'Awards Ceremony & Partner Prizes', desc: 'Announcement of Hackathon, CTF, and Project Showcase winners + certificates.' },
+          { time: '17:45 – 18:30', title: 'Closing & Community Photo', desc: 'Official wrap-up, next city tour announcement, and Kaizen feedback collection.' }
+        ]
+      }
+    },
+    faq: {
+      eyebrow: 'Questions & Answers',
+      title: 'Frequently Asked Questions',
+      subtitle: 'Everything students, schools, and partner companies ask before joining a NorthBridge edition.',
+      items: [
+        {
+          q: 'Is it paid or free?',
+          a: 'Access depends on the profile and event format: campus talks, visitor zones, and several student initiatives are free or offered at accessible student rates, while specialized bootcamps or specific competition passes are clearly detailed per edition.'
+        },
+        {
+          q: 'Do I need to be an IT student to join?',
+          a: 'No! NorthBridge is open to motivated students from all academic backgrounds (engineering, science, business, design, communication) as well as young self-taught talents and tech professionals interested in AI, cybersecurity, product, and innovation.'
+        },
+        {
+          q: 'How can I register for upcoming hackathons, CTFs, or workshops?',
+          a: 'Simply fill out the registration form below choosing your profile (Student, School, Company, or Expert) and follow @north.bridgeofficiel on Instagram for open registration links and edition dates.'
+        },
+        {
+          q: 'Which cities does NorthBridge cover?',
+          a: 'We start in northern Morocco (Tétouan & Tangier) and travel across the Kingdom (Fes, Marrakech, Agadir, and more) through our mobile Carnaval Tech tour, alongside remote Online Challenges open to all Moroccan cities.'
+        },
+        {
+          q: 'How can a company or school become a partner or sponsor?',
+          a: 'Companies can choose from our Bronze, Silver, or Gold packs (3,000 to 50,000 MAD per event) or sponsor custom challenges, while schools can co-host Tech Days and Career Days. Reach out via the form below or email contact@northbridge.ma.'
+        }
+      ]
+    },
     community: {
       eyebrow: 'Community & Live Updates',
       title: 'Join the NorthBridge Community on Instagram',
@@ -3417,7 +4326,10 @@ window.NB_CONFIG = Object.freeze({
       card1Desc: 'Register early for CTFs, hackathons, training bootcamps, and project showcases.',
       card2Title: 'For Schools & Companies',
       card2Desc: 'Co-organize campus events, sponsor challenges, or recruit directly at Career Corner.',
-      socialPrompt: 'Prefer reaching out directly?'
+      emailLabel: 'Direct Contact Email',
+      copyEmail: 'Copy email',
+      copiedEmail: 'Copied!',
+      socialPrompt: 'Prefer reaching out on Instagram?'
     },
     form: {
       roleLabel: 'I am joining as',
@@ -3479,12 +4391,16 @@ window.NB_CONFIG = Object.freeze({
       taglineShort: 'Tech that connects'
     },
     nav: {
-      poles: 'Pôles d’activité',
+      poles: 'Pôles',
       why: 'Pourquoi nous',
       audience: 'Écosystème',
       tour: 'Tournée',
+      team: 'Équipe',
+      sponsors: 'Sponsors',
+      program: 'Programme',
+      faq: 'FAQ',
       community: 'Communauté',
-      contact: 'Rejoindre'
+      contact: 'Contact'
     },
     cta: {
       instagram: 'Suivre @' + igHandle
@@ -3799,6 +4715,159 @@ window.NB_CONFIG = Object.freeze({
         }
       }
     },
+    team: {
+      eyebrow: 'Gouvernance & Organisation',
+      title: 'Notre Équipe & Nos 6 Départements',
+      subtitle:
+        'Une équipe dirigeante SARL de 5 associées structurée autour de 6 départements complémentaires pour orchestrer nos événements tech, formations et partenariats.',
+      membersTitle: 'L’équipe dirigeante',
+      adjustNote: '* La répartition entre Événements & Compétitions et Formation & Contenu reste modulable selon chaque édition.',
+      m1: {
+        name: 'Majida',
+        fullName: 'Abdelouahab Majida',
+        role: 'CEO · Département Tech & Plateforme Numérique',
+        desc: 'Pilote la vision stratégique, la plateforme numérique Knowledge Hub et co-gère le département Finance & Administratif.'
+      },
+      m2: {
+        name: 'Raouia',
+        fullName: 'Bouajaj Raouia',
+        role: 'Sous-CEO & RH · Département Partenariats & Commercial',
+        desc: 'Supervise les RH, les partenariats écoles/entreprises, les offres de sponsoring et co-gère Finance & Administratif.'
+      },
+      m3: {
+        name: 'Aya',
+        fullName: 'El Mtili Aya',
+        role: 'Département Marketing & Communication / Média',
+        desc: 'Dirige l’image de marque, les campagnes digitales, la communauté @north.bridgeofficiel et la couverture média.'
+      },
+      m4: {
+        name: 'Mariam & Yassmina',
+        fullName: 'Ouattassi Mariam · Sghiar Yassmina',
+        role: 'Dépts. Événements & Compétitions · Formation & Contenu',
+        desc: 'Coordonnent 1) le Département Événements & Compétitions et 2) le Département Formation & Contenu (hackathons, CTF, ateliers IA/Cyber/Robotique).'
+      },
+      deptsTitle: 'Les 6 Départements NorthBridge',
+      d1: {
+        num: '01',
+        title: 'Département Événements & Compétitions',
+        desc: 'Conception et logistique des Hackathons, Cyber CTF, défis IA/Robotique et du festival itinérant.'
+      },
+      d2: {
+        num: '02',
+        title: 'Département Formation & Contenu',
+        desc: 'Programmes pédagogiques, workshops pratiques (Cybersécurité, IA, Python, Cloud, Robotique) et experts.'
+      },
+      d3: {
+        num: '03',
+        title: 'Département Tech & Plateforme Numérique',
+        desc: 'Développement du site, plateforme Knowledge Hub, défis en ligne et tableaux de bord temps réel.'
+      },
+      d4: {
+        num: '04',
+        title: 'Département Partenariats & Commercial',
+        desc: 'Sponsoring entreprises (Bronze, Argent, Or), Career Corner et conventions avec les écoles/universités.'
+      },
+      d5: {
+        num: '05',
+        title: 'Département Marketing & Communication',
+        desc: 'Communication digitale, animation Instagram, mobilisation des campus et relations média.'
+      },
+      d6: {
+        num: '06',
+        title: 'Département Finance & Administratif',
+        desc: 'Gestion financière SARL, facturation sponsors, maîtrise des coûts et amélioration continue Kaizen.'
+      }
+    },
+    sponsors: {
+      eyebrow: 'Kit Sponsor',
+      title: 'Offres de Sponsoring (Bronze · Argent · Or)',
+      subtitle:
+        'Associez votre marque aux futurs talents IT, IA et Cybersécurité du Maroc grâce à des formules modulables entre 3 000 et 50 000 MAD par événement.',
+      bronze: {
+        tier: 'Pack Bronze',
+        price: 'À partir de 3 000 MAD',
+        summary: 'Visibilité essentielle sur l’événement et présence au sein de l’écosystème.',
+        b1: 'Présence du logo sur les supports digitaux et événementiels',
+        b2: 'Mention partenaire officielle lors de l’ouverture et sur nos réseaux',
+        b3: 'Accès aux sessions de networking'
+      },
+      silver: {
+        tier: 'Pack Argent',
+        price: '10 000 – 20 000 MAD',
+        summary: 'Présence renforcée sur place, stand dédié et accès direct aux talents.',
+        b1: 'Visibilité renforcée sur scène, bannières et supports de communication',
+        b2: 'Stand ou espace dédié selon la configuration de l’événement',
+        b3: 'Créneau de pitch entreprise ou atelier pratique',
+        b4: 'Accès qualifié aux CV et profils techniques des participants'
+      },
+      gold: {
+        badge: 'Impact Maximal',
+        tier: 'Pack Or',
+        price: '35 000 – 50 000 MAD',
+        summary: 'Sponsoring majeur, co-branding complet et priorité recrutement PFE/Emploi.',
+        b1: 'Co-branding majeur de l’événement sur tous les supports & médias',
+        b2: 'Prise de parole / atelier flagship, challenge sponsorisé & place au jury',
+        b3: 'Stand premium et accès prioritaire au Career Corner',
+        b4: 'Visibilité marque employeur maximale & bilan talents post-événement'
+      },
+      note: 'Note : Les montants et contreparties s’adaptent au format et à l’envergure de chaque événement (3 000 à 50 000 MAD).',
+      cta: 'Demander le Kit Sponsor / Devenir Partenaire'
+    },
+    program: {
+      eyebrow: 'Format Festival',
+      title: 'Programme Type sur 2 Jours',
+      subtitle:
+        'Un condensé de 48 heures alliant conférences tech, compétitions en direct, ateliers pratiques, Career Corner et remise de prix.',
+      day1Tab: 'Jour 1 · Lancement & Défis',
+      day2Tab: 'Jour 2 · Pitchs & Recrutement',
+      day1: {
+        badge: 'Jour 1 — Accueil, Conférences & Lancement des Défis',
+        items: [
+          { time: '08h30 – 09h30', title: 'Accueil, Badges & Check-in', desc: 'Enregistrement des participants, kits de bienvenue et café networking.' },
+          { time: '09h30 – 10h30', title: 'Ouverture & Keynote d’Inspiration', desc: 'Mot d’accueil NorthBridge, partenaires académiques et sponsors majeurs.' },
+          { time: '10h45 – 12h30', title: 'Panels Tech & Ateliers Pratiques', desc: 'Sessions parallèles : GenAI, Cybersécurité Zero-Day, Cloud et Git/GitHub.' },
+          { time: '14h00 – 18h00', title: 'Lancement Hackathon, CTF & Robotique', desc: 'Top départ des défis techniques en équipe avec accompagnement des mentors.' },
+          { time: '18h00 – 19h30', title: 'Networking & Mentorat Rapide', desc: 'Échanges directs entre étudiants, formateurs, startups et recruteurs.' }
+        ]
+      },
+      day2: {
+        badge: 'Jour 2 — Sprint Final, Career Corner & Remise des Prix',
+        items: [
+          { time: '09h00 – 12h00', title: 'Sprint Final & Zones IA / Robotique', desc: 'Dernière ligne droite des compétitions et ouverture des stands Project Showcase.' },
+          { time: '12h00 – 14h30', title: 'Career Corner & Entretiens PFE / Emploi', desc: 'Rencontres directes entre candidats évalués sur le terrain et entreprises partenaires.' },
+          { time: '14h30 – 16h30', title: 'Pitchs & Démos devant le Jury', desc: 'Présentation des prototypes, applications et résolutions CTF face aux experts.' },
+          { time: '16h45 – 17h45', title: 'Remise des Prix & Distinctions', desc: 'Récompenses des meilleures équipes Hackathon, CTF et Project Showcase.' },
+          { time: '17h45 – 18h30', title: 'Clôture & Bilan Communautaire', desc: 'Mot de fin, annonce de la prochaine ville étape et retours d’expérience.' }
+        ]
+      }
+    },
+    faq: {
+      eyebrow: 'Questions Fréquentes',
+      title: 'Foire Aux Questions (FAQ)',
+      subtitle: 'Les réponses essentielles pour les étudiants, écoles et entreprises avant de rejoindre une édition.',
+      items: [
+        {
+          q: 'C’est payant ?',
+          a: 'L’accès varie selon le profil et le format : les conférences, espaces découvertes et plusieurs journées campus sont gratuits ou proposés à tarif étudiant très accessible, tandis que les formations certifiantes ou certains pass compétition sont précisés à chaque édition.'
+        },
+        {
+          q: 'Je dois être étudiant en IT ?',
+          a: 'Non ! L’initiative est ouverte aux étudiants de toutes filières motivés par la tech, l’IA, la cybersécurité, le produit, le design ou le business/communication, ainsi qu’aux jeunes talents autodidactes et professionnels.'
+        },
+        {
+          q: 'Comment s’inscrire aux prochains événements et défis ?',
+          a: 'Remplissez le formulaire ci-dessous en sélectionnant votre profil (Étudiant, École, Entreprise ou Expert) et suivez @north.bridgeofficiel sur Instagram pour recevoir les liens d’inscription dès l’ouverture.'
+        },
+        {
+          q: 'Dans quelles villes organisez-vous vos événements ?',
+          a: 'Nous démarrons dans le Nord du Maroc (Tétouan et Tanger) avant de rayonner vers Fès, Marrakech, Agadir et d’autres villes grâce à notre format itinérant, complété par des Online Challenges accessibles partout au Maroc.'
+        },
+        {
+          q: 'Comment devenir sponsor, partenaire ou intervenant ?',
+          a: 'Les entreprises peuvent choisir nos Packs Bronze, Argent ou Or (3 000 à 50 000 MAD par événement) et les écoles peuvent co-organiser des Tech Days. Contactez-nous via le formulaire ou directement à contact@northbridge.ma.'
+        }
+      ]
+    },
     community: {
       eyebrow: 'Communauté & Actualités',
       title: 'Rejoignez la Communauté NorthBridge sur Instagram',
@@ -3820,7 +4889,10 @@ window.NB_CONFIG = Object.freeze({
       card1Desc: 'Pré-inscrivez-vous aux CTF, hackathons, bootcamps et au Tech Project Showcase.',
       card2Title: 'Pour les Écoles & Entreprises',
       card2Desc: 'Co-organisez des journées tech, sponsorisez un challenge ou recrutez au Career Corner.',
-      socialPrompt: 'Vous préférez nous écrire directement ?'
+      emailLabel: 'E-mail de contact professionnel',
+      copyEmail: 'Copier l’adresse',
+      copiedEmail: 'Copié !',
+      socialPrompt: 'Vous préférez nous écrire sur Instagram ?'
     },
     form: {
       roleLabel: 'Je rejoins en tant que',
@@ -3892,11 +4964,13 @@ window.NB_CONFIG = Object.freeze({
 
   var translations = window.NB_TRANSLATIONS || {};
   var state = {
-    lang: 'en',
+    lang: 'fr',
     theme: 'dark',
     audience: 'students',
     city: 'tetouan',
-    role: 'student'
+    role: 'student',
+    programDay: 'day1',
+    openFaq: 0
   };
 
   /* --------------------------------------------------------------------------
@@ -3968,8 +5042,7 @@ window.NB_CONFIG = Object.freeze({
     if (saved === 'en' || saved === 'fr') {
       state.lang = saved;
     } else {
-      var navLang = (navigator.language || '').toLowerCase();
-      state.lang = navLang.indexOf('fr') === 0 ? 'fr' : 'en';
+      state.lang = 'fr';
     }
     applyLanguage(state.lang);
   }
@@ -4005,6 +5078,8 @@ window.NB_CONFIG = Object.freeze({
     // Re-render dynamic sections
     renderAudiencePanel(state.audience);
     renderCityDashboard(state.city);
+    renderProgram();
+    renderFaq();
     updateRolePlaceholders(state.role);
   }
 
@@ -4405,12 +5480,160 @@ window.NB_CONFIG = Object.freeze({
   }
 
   /* --------------------------------------------------------------------------
-     Centralized Social Links Config
+     2-Day Festival Program
+  -------------------------------------------------------------------------- */
+  function renderProgramList(containerId, items) {
+    var el = document.getElementById(containerId);
+    if (!el || !Array.isArray(items)) return;
+
+    el.innerHTML = items
+      .map(function (item) {
+        return (
+          '<div class="program-item">' +
+          '<span class="program-time">' + escapeHtml(item.time) + '</span>' +
+          '<h4>' + escapeHtml(item.title) + '</h4>' +
+          '<p>' + escapeHtml(item.desc) + '</p>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  function renderProgram() {
+    renderProgramList('program-day1-list', t('program.day1.items'));
+    renderProgramList('program-day2-list', t('program.day2.items'));
+
+    var d1Card = document.getElementById('program-day1-card');
+    var d2Card = document.getElementById('program-day2-card');
+    if (d1Card && d2Card) {
+      d1Card.classList.toggle('is-hidden-mobile', state.programDay !== 'day1');
+      d2Card.classList.toggle('is-hidden-mobile', state.programDay !== 'day2');
+    }
+
+    document.querySelectorAll('.program-tab').forEach(function (tab) {
+      var active = tab.getAttribute('data-day') === state.programDay;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function setupProgramTabs() {
+    document.querySelectorAll('.program-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        state.programDay = tab.getAttribute('data-day') || 'day1';
+        renderProgram();
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     FAQ Accordion
+  -------------------------------------------------------------------------- */
+  function renderFaq() {
+    var list = document.getElementById('faq-list');
+    var items = t('faq.items');
+    if (!list || !Array.isArray(items)) return;
+
+    list.innerHTML = items
+      .map(function (item, idx) {
+        var isOpen = state.openFaq === idx;
+        return (
+          '<div class="faq-item' + (isOpen ? ' open' : '') + '">' +
+          '<button type="button" class="faq-question" aria-expanded="' + (isOpen ? 'true' : 'false') + '" data-faq-index="' + idx + '">' +
+          '<span>' + escapeHtml(item.q) + '</span>' +
+          '<svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<polyline points="6 9 12 15 18 9"></polyline>' +
+          '</svg>' +
+          '</button>' +
+          '<div class="faq-answer"' + (isOpen ? '' : ' hidden') + '>' +
+          escapeHtml(item.a) +
+          '</div>' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  function setupFaqAccordion() {
+    var list = document.getElementById('faq-list');
+    if (!list) return;
+    list.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-faq-index]');
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute('data-faq-index'), 10);
+      state.openFaq = state.openFaq === idx ? -1 : idx;
+      renderFaq();
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     Sponsor CTA & Email Copy
+  -------------------------------------------------------------------------- */
+  function setupSponsorCta() {
+    var ctaBtn = document.getElementById('sponsor-cta-btn');
+    if (!ctaBtn) return;
+    ctaBtn.addEventListener('click', function () {
+      var companyChip = document.querySelector('.role-chip[data-role="company"]');
+      if (companyChip) {
+        companyChip.click();
+      }
+    });
+  }
+
+  function setupEmailCopy() {
+    var copyBtn = document.getElementById('copy-email-btn');
+    var copyText = document.getElementById('copy-email-text');
+    if (!copyBtn || !copyText) return;
+
+    copyBtn.addEventListener('click', function () {
+      var config = window.NB_CONFIG || {};
+      var email = config.contactEmail || 'contact@northbridge.ma';
+
+      var markCopied = function () {
+        copyBtn.classList.add('copied');
+        copyText.textContent = t('contact.copiedEmail');
+        setTimeout(function () {
+          copyBtn.classList.remove('copied');
+          copyText.textContent = t('contact.copyEmail');
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(markCopied, function () {
+          fallbackCopy(email);
+          markCopied();
+        });
+      } else {
+        fallbackCopy(email);
+        markCopied();
+      }
+    });
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'absolute';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand('copy');
+    } catch (e) {
+      // Ignore if copy is blocked
+    }
+    document.body.removeChild(area);
+  }
+
+  /* --------------------------------------------------------------------------
+     Centralized Social & Contact Config
   -------------------------------------------------------------------------- */
   function applySocialConfig() {
     var config = window.NB_CONFIG || {};
     var igUrl = config.instagramUrl || 'https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==';
     var igHandle = config.instagramHandle || 'north.bridgeofficiel';
+    var email = config.contactEmail || 'contact@northbridge.ma';
 
     document.querySelectorAll('a[data-instagram-link]').forEach(function (link) {
       link.setAttribute('href', igUrl);
@@ -4433,6 +5656,15 @@ window.NB_CONFIG = Object.freeze({
     document.querySelectorAll('[data-instagram-inline]').forEach(function (el) {
       el.textContent = 'Instagram @' + igHandle + ' →';
     });
+
+    document.querySelectorAll('a[data-contact-email]').forEach(function (el) {
+      el.setAttribute('href', 'mailto:' + email);
+      el.textContent = email;
+    });
+
+    document.querySelectorAll('[data-contact-email-text]').forEach(function (el) {
+      el.textContent = email;
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -4452,9 +5684,13 @@ window.NB_CONFIG = Object.freeze({
     setupPolesFilter();
     setupAudienceTabs();
     setupCityTour();
+    setupProgramTabs();
+    setupFaqAccordion();
+    setupSponsorCta();
+    setupEmailCopy();
     setupJoinForm();
 
-    // Initialize language (renders audience panel & city dashboard too)
+    // Initialize language (renders audience panel, city dashboard, program & FAQ)
     initLang();
   }
 
