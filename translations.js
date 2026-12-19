@@ -24,10 +24,17 @@
       program: 'Program',
       faq: 'FAQ',
       community: 'Community',
-      contact: 'Contact'
+      contact: 'Contact',
+      summit2027: 'Summit 2027'
     },
     cta: {
       instagram: 'Follow @' + igHandle
+    },
+    summitBanner: {
+      eyebrow: 'Flagship Event · Jan 30–31, 2027 · Tangier',
+      title: 'NorthBridge CyberAI Summit 2027 — Hôtel Barceló Tanger',
+      desc: '520+ expected attendees, Keynotes, Talk & Show Project, AI Hackathon ("AI Against Digital Fraud") & CTF ("Operation NorthBridge") with 21,000 DH in prizes.',
+      cta: 'Go to Event Website'
     },
     hero: {
       badge: 'Born in Northern Morocco · Nationwide Tech Tour',
@@ -36,6 +43,7 @@
       description:
         'NorthBridge bridges the gap between ambitious students, young tech talents, universities, and recruiting companies. Starting from Tétouan & Tangier to reach cities across Morocco, we turn live hackathons, CTFs, and training into direct career pathways.',
       ctaExplore: 'Explore Our 7 Poles',
+      ctaSummit: 'CyberAI Summit 2027',
       ctaJoin: 'Join / Partner With Us',
       ctaInstagram: 'Instagram',
       stat1: 'Activity Poles',
@@ -587,10 +595,17 @@
       program: 'Programme',
       faq: 'FAQ',
       community: 'Communauté',
-      contact: 'Contact'
+      contact: 'Contact',
+      summit2027: 'Summit 2027'
     },
     cta: {
       instagram: 'Suivre @' + igHandle
+    },
+    summitBanner: {
+      eyebrow: 'Événement Phare · 30–31 Janv. 2027 · Tanger',
+      title: 'NorthBridge CyberAI Summit 2027 — Hôtel Barceló Tanger',
+      desc: '520+ participants prévus, Conférences, Talk & Show Project, Hackathon IA (« L’IA contre la fraude numérique ») & CTF (« Opération NorthBridge ») avec 21 000 DH de prix.',
+      cta: 'Accéder au site de l’événement'
     },
     hero: {
       badge: 'Né dans le Nord du Maroc · Tournée Tech Nationale',
@@ -599,6 +614,7 @@
       description:
         'NorthBridge relie les étudiants ambitieux, les jeunes talents tech, les écoles/universités et les entreprises qui recrutent. En partant de Tétouan et Tanger pour toucher tout le Maroc, nous transformons hackathons, CTF et formations en passerelles concrètes vers l’emploi.',
       ctaExplore: 'Découvrir nos 7 pôles',
+      ctaSummit: 'CyberAI Summit 2027',
       ctaJoin: 'Rejoindre / Partenaire',
       ctaInstagram: 'Instagram',
       stat1: 'Pôles d’activité',

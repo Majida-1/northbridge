@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NorthBridge CyberAI Summit 2027 — L’avenir de la cybersécurité à l’ère de l’IA</title>
+  <meta name="description" content="NorthBridge CyberAI Summit 2027 : samedi 30 et dimanche 31 janvier 2027 à l’Hôtel Barceló Tanger. Conférences, Talk &amp; Show Project, Hackathon et CTF." />
+  <meta name="theme-color" content="#050A14" />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+
+  <!-- Fonts (same family as the main NorthBridge website) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Prevent flash of unstyled theme (same storage key as the main site) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nb_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Photo fallback: local assets/*.jpg -> Unsplash placeholder -> inline SVG -->
+  <script>
+    (function () {
+      function placeholder(label) {
+        var text = String(label || 'NorthBridge').replace(/[<>&]/g, '');
+        var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">' +
+          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050A14"/><stop offset="0.55" stop-color="#0A1A33"/><stop offset="1" stop-color="#062B3F"/></linearGradient></defs>' +
+          '<rect width="1200" height="750" fill="url(#g)"/>' +
+          '<circle cx="1010" cy="140" r="190" fill="#00B4D8" opacity="0.16"/>' +
+          '<circle cx="180" cy="640" r="220" fill="#2563EB" opacity="0.18"/>' +
+          '<path d="M360 500V300c0-110 100-160 240-160s240 50 240 160v200" fill="none" stroke="#00B4D8" stroke-width="22" stroke-linecap="round" opacity="0.85"/>' +
+          '<path d="M450 370h70l34-64 52 132 42-88 26 46h76" fill="none" stroke="#38BDF8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="600" y="620" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="44" font-weight="700" fill="#F8FAFC">' + text + '</text>' +
+          '<text x="600" y="672" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="24" fill="#94A3B8">NorthBridge CyberAI Summit 2027</text>' +
+          '</svg>';
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+      window.nbImgFallback = function (img) {
+        var stage = img.getAttribute('data-fb-stage') || '0';
+        if (stage === '0' && img.getAttribute('data-fallback')) {
+          img.setAttribute('data-fb-stage', '1');
+          img.src = img.getAttribute('data-fallback');
+        } else if (stage !== '2') {
+          img.setAttribute('data-fb-stage', '2');
+          img.src = placeholder(img.getAttribute('data-label'));
+        }
+      };
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip">Aller au contenu principal</a>
+
+  <!-- ==========================================================================
+       Navbar
+       ========================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#accueil" class="brand" aria-label="NorthBridge — CyberAI Summit 2027">
+        <div class="brand-logo-wrap">
+          <img src="./assets/logo.png" alt="NorthBridge" width="36" height="36" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span class="brand-logo-fallback" aria-hidden="true">NB</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NorthBridge</span>
+          <span class="brand-sub" data-i18n="brand.tagline">Tech that connects</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale" data-i18n-aria="nav.mainNav">
+        <a href="#accueil" class="nav-link" data-nav="accueil" data-i18n="nav.home">Accueil</a>
+        <a href="#programme" class="nav-link" data-nav="programme" data-i18n="nav.program">Programme</a>
+        <a href="#competitions" class="nav-link" data-nav="competitions" data-i18n="nav.competitions">Compétitions</a>
+        <a href="#talkshow" class="nav-link" data-nav="talkshow" data-i18n="nav.talkShow">Talk &amp; Show</a>
+        <a href="#inscription" class="nav-link" data-nav="inscription" data-i18n="nav.register">Inscription &amp; Sélection</a>
+        <a href="#benevoles" class="nav-link" data-nav="benevoles" data-i18n="nav.volunteers">Bénévoles</a>
+        <a href="#equipe" class="nav-link" data-nav="equipe" data-i18n="nav.team">Équipe &amp; Pôles</a>
+        <a href="#partenaires" class="nav-link" data-nav="partenaires" data-i18n="nav.partners">Partenaires</a>
+        <a href="#lieu" class="nav-link" data-nav="lieu" data-i18n="nav.venue">Lieu &amp; Budget</a>
+        <a href="#faq" class="nav-link" data-nav="faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://northbridge.northbridgetechpulse.workers.dev/" class="back-link" data-main-site target="_blank" rel="noopener" data-i18n="nav.back">← Retour au site NorthBridge</a>
+
+        <a href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==" target="_blank" rel="noopener noreferrer" class="btn-icon-ig" data-instagram-link aria-label="Instagram @north.bridgeofficiel" title="Instagram @north.bridgeofficiel" data-i18n-aria="nav.instagram" data-i18n-title="nav.instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+        </a>
+
+        <button type="button" id="lang-toggle" class="control-pill" aria-label="Changer de langue" data-i18n-aria="nav.lang" data-i18n-title="nav.lang" title="Changer de langue">
+          <span class="lang-opt" data-lang-opt="fr">FR</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="control-icon-btn" aria-label="Basculer le mode clair / sombre" data-i18n-aria="nav.theme" data-i18n-title="nav.theme" title="Clair / Sombre">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Ouvrir le menu" data-i18n-aria="nav.menuOpen" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" x2="21" y1="6" y2="6"></line>
+            <line x1="3" x2="21" y1="12" y2="12"></line>
+            <line x1="3" x2="21" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile navigation drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#accueil" class="mobile-nav-link" data-i18n="nav.home">Accueil</a>
+        <a href="#programme" class="mobile-nav-link" data-i18n="nav.program">Programme</a>
+        <a href="#competitions" class="mobile-nav-link" data-i18n="nav.competitions">Compétitions</a>
+        <a href="#talkshow" class="mobile-nav-link" data-i18n="nav.talkShow">Talk &amp; Show</a>
+        <a href="#inscription" class="mobile-nav-link" data-i18n="nav.register">Inscription &amp; Sélection</a>
+        <a href="#benevoles" class="mobile-nav-link" data-i18n="nav.volunteers">Bénévoles</a>
+        <a href="#equipe" class="mobile-nav-link" data-i18n="nav.team">Équipe &amp; Pôles</a>
+        <a href="#partenaires" class="mobile-nav-link" data-i18n="nav.partners">Partenaires</a>
+        <a href="#lieu" class="mobile-nav-link" data-i18n="nav.venue">Lieu &amp; Budget</a>
+        <a href="#faq" class="mobile-nav-link" data-i18n="nav.faq">FAQ</a>
+        <a href="#intervenants" class="mobile-nav-link" data-i18n="nav.speakers">Intervenants</a>
+        <a href="https://northbridge.northbridgetechpulse.workers.dev/" class="btn btn-outline mobile-back-btn" data-main-site target="_blank" rel="noopener" data-i18n="nav.back">← Retour au site NorthBridge</a>
+        <a href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==" target="_blank" rel="noopener noreferrer" class="btn btn-instagram" data-instagram-link>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>@north.bridgeofficiel</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==========================================================================
+         1. Home — Hero
+         ========================================================================== -->
+    <section id="accueil" class="hero-section">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-cyan" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-blue" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">Tanger, Maroc · Samedi 30 &amp; dimanche 31 janvier 2027</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-title-top" data-i18n="hero.titleTop">NorthBridge</span>
+            <span class="gradient-text hero-title-main" data-i18n="hero.titleMain">CyberAI Summit 2027</span>
+          </h1>
+          <p class="hero-headline" data-i18n="hero.headline">L’avenir de la cybersécurité à l’ère de l’IA</p>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">Conférences, Talk &amp; Show Project, Hackathon et CTF — Hôtel Barceló Tanger</p>
+          <p class="hero-desc" data-i18n="hero.desc">Deux jours à Tanger pour connecter étudiants, établissements et entreprises : conférences et table ronde le samedi, Hackathon et CTF le dimanche. 520 participants minimum, 24 équipes, 15 stands et 21 000 DH de prix.</p>
+
+          <ul class="hero-meta">
+            <li>
+              <span class="meta-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+              </span>
+              <span class="meta-text">
+                <span class="meta-label" data-i18n="hero.dateLabel">Dates</span>
+                <strong data-i18n="hero.dateValue">Samedi 30 &amp; dimanche 31 janvier 2027</strong>
+              </span>
+            </li>
+            <li>
+              <span class="meta-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </span>
+              <span class="meta-text">
+                <span class="meta-label" data-i18n="hero.venueLabel">Lieu</span>
+                <strong data-i18n="hero.venueValue">Hôtel Barceló Tanger — 43 Avenue Mohammed VI, Tanger</strong>
+              </span>
+            </li>
+          </ul>
+
+          <div class="countdown-wrap">
+            <p class="cd-title" data-i18n="hero.cdTitle">Ouverture des portes — 30 janvier 2027, 08:30 (heure du Maroc)</p>
+            <div class="countdown" id="countdown" role="timer" aria-live="off">
+              <div class="cd-cell"><span class="cd-num" id="cd-days">00</span><span class="cd-label" data-i18n="hero.cdDays">Jours</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cd-hours">00</span><span class="cd-label" data-i18n="hero.cdHours">Heures</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cd-mins">00</span><span class="cd-label" data-i18n="hero.cdMin">Minutes</span></div>
+              <div class="cd-cell"><span class="cd-num" id="cd-secs">00</span><span class="cd-label" data-i18n="hero.cdSec">Secondes</span></div>
+            </div>
+            <p class="cd-live" id="cd-live" hidden data-i18n="hero.cdLive">L’événement a commencé — bienvenue !</p>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#inscription" class="btn btn-primary btn-lg">
+              <span data-i18n="hero.ctaRegister">S’inscrire maintenant</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+            <a href="#programme" class="btn btn-outline btn-lg" data-i18n="hero.ctaProgram">Voir le programme</a>
+            <a href="#benevoles" class="btn btn-ghost btn-lg" data-i18n="hero.ctaVolunteer">Devenir bénévole</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-emblem-card">
+            <div class="emblem-ring emblem-ring-outer" aria-hidden="true"></div>
+            <div class="emblem-ring emblem-ring-inner" aria-hidden="true"></div>
+            <div class="hero-logo-stage">
+              <img src="./assets/logo.png" alt="NorthBridge" width="180" height="131" class="hero-logo-img" onerror="this.style.display='none'; document.getElementById('hero-logo-fallback').style.display='flex';" />
+              <div id="hero-logo-fallback" class="hero-logo-fallback" aria-hidden="true">
+                <svg width="150" height="112" viewBox="0 0 160 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M24 104V46C24 22 46 12 80 12C114 12 136 22 136 46V104" stroke="url(#heroArchGrad)" stroke-width="10" stroke-linecap="round"/>
+                  <path d="M36 60H54L64 38L78 82L90 48L98 60H124" stroke="#00B4D8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <defs>
+                    <linearGradient id="heroArchGrad" x1="24" y1="12" x2="136" y2="104" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#00B4D8"/><stop offset="0.5" stop-color="#2563EB"/><stop offset="1" stop-color="#38BDF8"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+            <div class="hero-emblem-caption">
+              <span class="caption-name" data-i18n="hero.emblemName">NorthBridge</span>
+              <span class="caption-sub" data-i18n="hero.emblemSub">Tech that connects · Where events become opportunities</span>
+            </div>
+
+            <div class="floating-chip chip-top-left"><span class="chip-dot cyan"></span><span data-i18n="hero.chip1">CTF « Opération NorthBridge »</span></div>
+            <div class="floating-chip chip-mid-right"><span class="chip-dot blue"></span><span data-i18n="hero.chip2">Hackathon « L’IA contre la fraude numérique »</span></div>
+            <div class="floating-chip chip-bottom-left"><span class="chip-dot cyan"></span><span data-i18n="hero.chip3">21 000 DH de prix</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlights ticker -->
+      <div class="hero-ticker" aria-label="Temps forts">
+        <div class="container hero-ticker-inner">
+          <span class="ticker-label"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.liveLabel">Temps forts</span></span>
+          <div class="ticker-track" id="hero-ticker"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick stats banner -->
+    <section class="stats-band" aria-label="Chiffres clés">
+      <div class="container">
+        <div class="stats-grid" id="stats-grid"></div>
+      </div>
+    </section>
+
+    <!-- Simulation / planning notice -->
+    <div class="notice-band-wrap">
+      <div class="container">
+        <div class="notice-band" role="note">
+          <span class="notice-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg>
+          </span>
+          <div class="notice-body">
+            <span class="notice-label" data-i18n="notice.label">Scénario de planification</span>
+            <p class="notice-text" data-i18n="notice.text">Document établi le 16 décembre 2026. Projet événementiel simulé : les partenaires, sponsors et intervenants cités sont ceux visés dans le scénario du projet. Les annonces publiques restent conditionnées à la signature des conventions et à la confirmation du plan d’implantation de l’hôtel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         2. Programme — filterable timeline (Day 1 / Day 2) + .ics
+         ========================================================================== -->
+    <section id="programme" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="program.eyebrow">Programme</span>
+          <h2 class="section-title" data-i18n="program.title">Programme interactif — Jour 1 &amp; Jour 2</h2>
+          <p class="section-subtitle" data-i18n="program.subtitle">Filtrez par jour et par parcours, puis ajoutez chaque session à votre calendrier (.ics).</p>
+        </div>
+
+        <div class="prog-filters" data-prog-filters>
+          <div class="filter-row">
+            <span class="filter-label" data-i18n="program.filterDayLabel">Jour</span>
+            <div class="filter-group" role="group" aria-label="Jour">
+              <button type="button" class="filter-chip active" data-prog-day="all" aria-pressed="true" data-i18n="program.dayAll">Tous les jours</button>
+              <button type="button" class="filter-chip" data-prog-day="day1" aria-pressed="false" data-i18n="program.day1">Jour 1 · Conférences</button>
+              <button type="button" class="filter-chip" data-prog-day="day2" aria-pressed="false" data-i18n="program.day2">Jour 2 · Compétitions</button>
+            </div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label" data-i18n="program.filterTrackLabel">Parcours</span>
+            <div class="filter-group" role="group" aria-label="Parcours">
+              <button type="button" class="filter-chip active" data-prog-track="all" aria-pressed="true" data-i18n="program.trackAll">Tous les parcours</button>
+              <button type="button" class="filter-chip" data-prog-track="ai" aria-pressed="false"><span class="track-dot dot-ai" aria-hidden="true"></span><span data-i18n="program.trackAi">IA</span></button>
+              <button type="button" class="filter-chip" data-prog-track="cyber" aria-pressed="false"><span class="track-dot dot-cyber" aria-hidden="true"></span><span data-i18n="program.trackCyber">Cyber</span></button>
+              <button type="button" class="filter-chip" data-prog-track="show" aria-pressed="false"><span class="track-dot dot-show" aria-hidden="true"></span><span data-i18n="program.trackShow">Talk &amp; Show</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="program-timeline" class="prog-timeline" aria-live="polite"></div>
+
+        <div class="prog-cta-row">
+          <a href="#intervenants" class="btn btn-outline" data-i18n="program.speakersCta">Voir les intervenants, jurys et mentors</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. Speakers, jury, CTF team & mentors (not in top nav; linked from programme)
+         ========================================================================== -->
+    <section id="intervenants" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="people.eyebrow">Intervenants</span>
+          <h2 class="section-title" data-i18n="people.title">Experts, jury, équipe CTF et mentors</h2>
+          <p class="section-subtitle" data-i18n="people.subtitle">Trois experts pour les conférences du Jour 1, un jury de 3 membres, une équipe technique CTF et 7 mentors.</p>
+        </div>
+        <p class="people-note" data-i18n="people.note">Intervenants visés dans le scénario de planification — présence à confirmer avant toute annonce publique.</p>
+
+        <div class="tabs-wrap people-tabs-wrap" data-tabs="people">
+          <div class="tabs people-tabs" role="tablist" aria-label="Intervenants">
+            <button type="button" class="tab-btn active" role="tab" id="tab-people-experts" aria-controls="people-panel-experts" aria-selected="true" data-tab="experts" data-i18n="people.tabs.experts">Experts — Jour 1</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-people-jury" aria-controls="people-panel-jury" aria-selected="false" tabindex="-1" data-tab="jury" data-i18n="people.tabs.jury">Jury du Hackathon</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-people-ctf" aria-controls="people-panel-ctf" aria-selected="false" tabindex="-1" data-tab="ctf" data-i18n="people.tabs.ctf">Équipe technique CTF</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-people-mentors" aria-controls="people-panel-mentors" aria-selected="false" tabindex="-1" data-tab="mentors" data-i18n="people.tabs.mentors">Mentors (7)</button>
+          </div>
+
+          <div class="tab-panel" id="people-panel-experts" role="tabpanel" aria-labelledby="tab-people-experts" data-panel="experts">
+            <div class="people-group-head">
+              <h3 data-i18n="people.groups.experts.title">Experts et conférenciers — Jour 1</h3>
+              <p data-i18n="people.groups.experts.sub">Grande salle · conférences, étude de cas et table ronde</p>
+            </div>
+            <div id="experts-grid" class="people-grid"></div>
+          </div>
+
+          <div class="tab-panel" id="people-panel-jury" role="tabpanel" aria-labelledby="tab-people-jury" data-panel="jury" hidden>
+            <div class="people-group-head">
+              <h3 data-i18n="people.groups.jury.title">Jury du Hackathon (3 membres)</h3>
+              <p data-i18n="people.groups.jury.sub">Évaluation des pitchs du dimanche 16:00 – 18:00, délibération 18:00 – 18:30</p>
+            </div>
+            <div id="jury-grid" class="people-grid"></div>
+          </div>
+
+          <div class="tab-panel" id="people-panel-ctf" role="tabpanel" aria-labelledby="tab-people-ctf" data-panel="ctf" hidden>
+            <div class="people-group-head">
+              <h3 data-i18n="people.groups.ctf.title">Équipe technique du CTF</h3>
+              <p data-i18n="people.groups.ctf.sub">Plateforme CTFd, challenges et déroulement de la compétition (Salle 2)</p>
+            </div>
+            <div id="ctfteam-grid" class="people-grid"></div>
+          </div>
+
+          <div class="tab-panel" id="people-panel-mentors" role="tabpanel" aria-labelledby="tab-people-mentors" data-panel="mentors" hidden>
+            <div class="people-group-head">
+              <h3 data-i18n="people.groups.mentors.title">Mentors du Hackathon (7)</h3>
+              <p data-i18n="people.groups.mentors.sub">4 enseignants universitaires + 3 experts d’entreprises sponsors, pour 12 équipes</p>
+            </div>
+            <div id="mentors-grid" class="people-grid"></div>
+            <p class="rule-banner" data-i18n="people.groups.mentors.rule">Règle de séparation : le jour 2, chaque personne n’a qu’un seul rôle — mentor, jury ou équipe CTF. Un jury n’a jamais mentoré les équipes qu’il évalue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. Competitions — CTF, Hackathon, prizes, certificates
+         ========================================================================== -->
+    <section id="competitions" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="comp.eyebrow">Compétitions</span>
+          <h2 class="section-title" data-i18n="comp.title">Deux compétitions, 24 équipes, 21 000 DH de prix</h2>
+          <p class="section-subtitle" data-i18n="comp.subtitle">Le dimanche 31 janvier, chaque participant choisit une seule compétition : Hackathon (Salle 1) ou CTF (Salle 2).</p>
+        </div>
+
+        <div class="comp-grid">
+          <!-- CTF -->
+          <article class="comp-card comp-ctf">
+            <div class="comp-head">
+              <span class="comp-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              </span>
+              <div>
+                <span class="comp-tag" data-i18n="comp.ctf.tag">Jour 2 · Salle 2 · 12 équipes × 5 = 60 participants</span>
+                <h3 data-i18n="comp.ctf.title">CTF « Opération NorthBridge »</h3>
+              </div>
+            </div>
+            <p class="comp-desc" data-i18n="comp.ctf.desc">Scénario : une entreprise fictive de Tanger, NorthTech, a subi une cyberattaque. Chaque équipe enquête, exploite les failles et récupère des « flags » pour marquer des points sur CTFd.</p>
+            <ul class="fact-list" id="ctf-facts"></ul>
+            <h4 class="comp-subtitle" data-i18n="comp.ctf.catsTitle">4 catégories</h4>
+            <div class="cat-grid" id="ctf-cats"></div>
+            <div class="flag-box">
+              <span class="flag-label" data-i18n="comp.ctf.flagLabel">Format des flags</span>
+              <code class="flag-code">NORTH{...}</code>
+            </div>
+            <h4 class="comp-subtitle" data-i18n="comp.ctf.rulesTitle">Règles</h4>
+            <ul class="rule-list" id="ctf-rules"></ul>
+          </article>
+
+          <!-- Hackathon -->
+          <article class="comp-card comp-hack">
+            <div class="comp-head">
+              <span class="comp-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.5V12l-5 2a3 3 0 0 0-2 2.8V21h18v-4.2a3 3 0 0 0-2-2.8l-5-2V9.5c1.2-.7 2-2 2-3.5a4 4 0 0 0-4-4Z"></path><path d="M9 21v-4h6v4"></path></svg>
+              </span>
+              <div>
+                <span class="comp-tag" data-i18n="comp.hack.tag">Jour 2 · Salle 1 · 12 équipes × 5 = 60 participants</span>
+                <h3 data-i18n="comp.hack.title">Hackathon « L’IA contre la fraude numérique »</h3>
+              </div>
+            </div>
+            <p class="comp-desc" data-i18n="comp.hack.desc">Les équipes développent un prototype contre la fraude numérique. 7 mentors guident les équipes sans réaliser le projet à leur place.</p>
+            <ul class="fact-list" id="hack-facts"></ul>
+            <h4 class="comp-subtitle" data-i18n="comp.hack.tracksTitle">3 parcours</h4>
+            <div class="track-grid" id="hack-tracks"></div>
+            <h4 class="comp-subtitle" data-i18n="comp.hack.evalTitle">Critères d’évaluation</h4>
+            <ul class="eval-list" id="hack-eval"></ul>
+          </article>
+        </div>
+
+        <!-- Prizes -->
+        <div class="prizes-head">
+          <span class="section-eyebrow" data-i18n="comp.prizesEyebrow">Récompenses</span>
+          <h3 class="prizes-title" data-i18n="comp.prizesTitle">21 000 DH de prix financés par les sponsors</h3>
+          <p class="section-subtitle" data-i18n="comp.prizesSubtitle">Chaque prix porte le nom du sponsor qui le finance.</p>
+        </div>
+        <div class="prizes-grid" id="prizes-grid"></div>
+        <p class="prizes-note" data-i18n="comp.prizesNote">Les prix en argent sont financés directement par les sponsors, en plus de leur package.</p>
+
+        <!-- Certificates -->
+        <div class="certs-block">
+          <h3 class="certs-title" data-i18n="comp.certsTitle">Certificats</h3>
+          <div class="certs-grid" id="certs-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. Talk & Show Project
+         ========================================================================== -->
+    <section id="talkshow" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="talkShow.eyebrow">Talk &amp; Show Project</span>
+          <h2 class="section-title" data-i18n="talkShow.title">Talk &amp; Show Project — les projets étudiants sur les stands</h2>
+          <p class="section-subtitle" data-i18n="talkShow.subtitle">Les projets technologiques des étudiants sont présentés sur les stands du foyer pendant l’exposition du samedi (15:30 – 16:30).</p>
+        </div>
+
+        <div class="talkshow-layout">
+          <div class="talkshow-main">
+            <p class="status-badge"><span class="status-dot" aria-hidden="true"></span><span data-i18n="talkShow.badge">Jour 1 · Samedi 15:30 – 16:30 · Foyer</span></p>
+            <ul class="talkshow-facts" id="talkshow-facts"></ul>
+            <h3 class="subsection-title" data-i18n="talkShow.stepsTitle">Comment participer</h3>
+            <ol class="steps-list" id="talkshow-steps"></ol>
+          </div>
+          <aside class="ts-stand-card">
+            <span class="ts-stand-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"></path><path d="M4 9v11h16V9"></path><path d="M9 20v-6h6v6"></path></svg>
+            </span>
+            <h3 data-i18n="talkShow.standTitle">Réserver un stand</h3>
+            <p data-i18n="talkShow.standDesc">15 stands au total, pour toute entreprise ou tout club étudiant. 500 DH par stand, 2 stands inclus dans les packages Gold.</p>
+            <strong class="ts-stand-price" data-i18n="talkShow.standPrice">500 DH / stand</strong>
+            <a href="#inscription" class="btn btn-primary" data-open-tab="stand" data-i18n="talkShow.standCta">Demander un stand</a>
+          </aside>
+        </div>
+        <p class="talkshow-note" data-i18n="talkShow.note">Projets retenus : entre 5 et 8, selon les stands réservés aux clubs étudiants.</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. Registration & Selection — timeline, pricing, forms, badge preview
+         ========================================================================== -->
+    <section id="inscription" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="reg.eyebrow">Inscription &amp; Sélection</span>
+          <h2 class="section-title" data-i18n="reg.title">Inscription, billetterie et badges</h2>
+          <p class="section-subtitle" data-i18n="reg.subtitle">Inscription et paiement en ligne sur la plateforme NorthBridge : billet électronique avec QR Code, gestion des inscrits et scan à l’entrée.</p>
+        </div>
+
+        <!-- Selection timeline -->
+        <ol class="phase-timeline phase-timeline-6" id="phase-timeline"></ol>
+        <p class="timeline-note" data-i18n="reg.timelineNote">Conférences du Jour 1 : accès sans sélection sur dossier. Compétitions du Jour 2 : sélection sur dossier.</p>
+
+        <!-- Pricing -->
+        <div class="pricing-head">
+          <h3 class="subsection-title" data-i18n="reg.pricingTitle">Billetterie</h3>
+          <p class="section-subtitle" data-i18n="reg.pricingSub">Trois pass, 520 participants attendus, 18 000 DH de recettes prévues</p>
+        </div>
+        <div class="pricing-grid" id="pricing-grid"></div>
+        <p class="pricing-note" data-i18n="reg.pricingNote">Total billetterie : 520 participants · 18 000 DH prévus. Les invités, speakers, partenaires, VIP et bénévoles entrent gratuitement (capacité totale 600).</p>
+        <div class="free-note">
+          <strong data-i18n="reg.freeTitle">Entrée gratuite sur invitation &amp; badges</strong>
+          <p data-i18n="reg.freeNote">Invités NORTHBRIDGE, speakers, partenaires et VIP. Badges nominatifs papier pour les 120 compétiteurs, l’encadrement et l’organisation et les 3 experts, soit environ 160 badges.</p>
+        </div>
+
+        <div class="reg-layout">
+          <!-- Registration tabs -->
+          <div class="tabs-wrap reg-tabs-wrap" data-tabs="reg">
+            <div class="tabs reg-tabs" role="tablist" aria-label="Formulaires d’inscription">
+              <button type="button" class="tab-btn active" role="tab" id="tab-reg-conf" aria-controls="panel-reg-conf" aria-selected="true" data-tab="conf" data-i18n="reg.tabs.conf">Pass Conférences 30 DH</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-reg-ctf" aria-controls="panel-reg-ctf" aria-selected="false" tabindex="-1" data-tab="ctf" data-i18n="reg.tabs.ctf">Équipe CTF 50 DH</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-reg-hack" aria-controls="panel-reg-hack" aria-selected="false" tabindex="-1" data-tab="hack" data-i18n="reg.tabs.hack">Équipe Hackathon 50 DH</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-reg-stand" aria-controls="panel-reg-stand" aria-selected="false" tabindex="-1" data-tab="stand" data-i18n="reg.tabs.stand">Stand / Partenaire</button>
+            </div>
+
+            <!-- 1. Conference attendee -->
+            <div class="tab-panel" id="panel-reg-conf" role="tabpanel" aria-labelledby="tab-reg-conf" data-panel="conf">
+              <div class="reg-panel">
+                <div class="reg-panel-head">
+                  <div>
+                    <h3 data-i18n="reg.conf.title">Pass Conférences — Jour 1</h3>
+                    <p data-i18n="reg.conf.desc">Samedi 30 janvier 2027 : conférences, pause-café offerte, Career Corner et exposition Talk &amp; Show Project.</p>
+                  </div>
+                  <span class="reg-price" data-i18n="reg.conf.price">30 DH</span>
+                </div>
+                <p class="status-badge"><span class="status-dot" aria-hidden="true"></span><span data-i18n="reg.badges.conf">Inscription ouverte — accès sans sélection sur dossier</span></p>
+
+                <form class="reg-form" data-form="conf" data-ref-prefix="CONF" novalidate>
+                  <div class="form-grid">
+                    <div class="field"><label for="conf-name" data-i18n="form.fullName">Nom complet</label><input type="text" id="conf-name" name="fullName" autocomplete="name" required data-i18n-placeholder="form.fullNamePh" placeholder="Ex. : Youssef El Amrani" /><span class="field-error"></span></div>
+                    <div class="field"><label for="conf-email" data-i18n="form.email">Adresse e-mail</label><input type="email" id="conf-email" name="email" autocomplete="email" required data-i18n-placeholder="form.emailPh" placeholder="vous@exemple.com" /><span class="field-error"></span></div>
+                    <div class="field"><label for="conf-phone" data-i18n="form.phone">Téléphone</label><input type="tel" id="conf-phone" name="phone" autocomplete="tel" required data-i18n-placeholder="form.phonePh" placeholder="+212 6 00 00 00 00" /><span class="field-error"></span></div>
+                    <div class="field"><label for="conf-org" data-i18n="form.org">Université / entreprise</label><input type="text" id="conf-org" name="organization" required data-i18n-placeholder="form.orgPh" placeholder="Ex. : ENSA Tanger" /><span class="field-error"></span></div>
+                    <div class="field field-full"><label for="conf-profile" data-i18n="form.profile">Profil</label><select id="conf-profile" name="profile" required><option value="" data-i18n="form.selectPh">Choisir une option</option><option value="student" data-i18n="form.profiles.student">Étudiant(e)</option><option value="professional" data-i18n="form.profiles.pro">Professionnel(le)</option><option value="guest" data-i18n="form.profiles.guest">Invité(e)</option></select><span class="field-error"></span></div>
+                  </div>
+
+                  <div class="field">
+                    <span class="field-label" data-i18n="form.topicsLabel">Sujets d’intérêt</span>
+                    <p class="field-hint" data-i18n="form.topicsHint">Facultatif — cochez ce qui vous intéresse.</p>
+                    <div class="check-grid">
+                      <label class="check-field"><input type="checkbox" name="topics" value="topic-cyber" /><span data-i18n="form.topics.0">Cybersécurité &amp; menaces 2027</span></label>
+                      <label class="check-field"><input type="checkbox" name="topics" value="topic-ai" /><span data-i18n="form.topics.1">IA pour la défense &amp; SOC</span></label>
+                      <label class="check-field"><input type="checkbox" name="topics" value="topic-case" /><span data-i18n="form.topics.2">Étude de cas &amp; retours d’expérience</span></label>
+                      <label class="check-field"><input type="checkbox" name="topics" value="topic-panel" /><span data-i18n="form.topics.3">Table ronde université-entreprise</span></label>
+                      <label class="check-field"><input type="checkbox" name="topics" value="topic-career" /><span data-i18n="form.topics.4">Career Corner &amp; recrutement</span></label>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label class="check-field check-highlight"><input type="checkbox" id="conf-talkshow" name="talkShow" value="yes" /><span><span data-i18n="form.talkShow">Je souhaite assister au Career Corner &amp; au Talk &amp; Show Project (14:30 – 16:30)</span><small class="field-hint" data-i18n="form.talkShowHint">Exposition des projets étudiants sur les stands du foyer (15:30 – 16:30) et rencontres recruteurs.</small></span></label>
+                  </div>
+
+                  <p class="form-alert" role="alert" hidden></p>
+                  <button type="submit" class="btn btn-primary btn-lg" data-i18n="reg.conf.submit">Envoyer ma pré-inscription</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- 2. CTF team -->
+            <div class="tab-panel" id="panel-reg-ctf" role="tabpanel" aria-labelledby="tab-reg-ctf" data-panel="ctf" hidden>
+              <div class="reg-panel">
+                <div class="reg-panel-head">
+                  <div>
+                    <h3 data-i18n="reg.ctf.title">Candidature équipe CTF — Jour 2</h3>
+                    <p data-i18n="reg.ctf.desc">« Opération NorthBridge » : 12 équipes de 5 membres (60 participants). Dossier collectif avec le CV de chaque membre ; paiement du pass après sélection.</p>
+                  </div>
+                  <span class="reg-price" data-i18n="reg.ctf.price">50 DH / participant</span>
+                </div>
+                <p class="status-badge"><span class="status-dot" aria-hidden="true"></span><span data-i18n="reg.badges.ctf">Phase 1 · Candidature — sélection sur dossier</span></p>
+
+                <form class="reg-form" data-form="ctf" data-ref-prefix="CTF" novalidate>
+                  <div class="form-grid">
+                    <div class="field"><label for="ctf-team" data-i18n="form.teamName">Nom de l’équipe</label><input type="text" id="ctf-team" name="teamName" required data-i18n-placeholder="form.teamNamePh" placeholder="Ex. : ZeroDay Tanger" /><span class="field-error"></span></div>
+                    <div class="field"><label for="ctf-level" data-i18n="form.level">Niveau d’expérience</label><select id="ctf-level" name="experienceLevel" required><option value="" data-i18n="form.selectPh">Choisir une option</option><option value="beginner" data-i18n="form.levels.beginner">Débutant(e)</option><option value="intermediate" data-i18n="form.levels.intermediate">Intermédiaire</option><option value="advanced" data-i18n="form.levels.advanced">Avancé(e)</option></select><span class="field-error"></span></div>
+                  </div>
+
+                  <fieldset class="form-fieldset">
+                    <legend data-i18n="form.leaderLegend">Chef d’équipe (contact principal)</legend>
+                    <div class="form-grid form-grid-3">
+                      <div class="field"><label for="ctf-leader-name" data-i18n="form.leaderName">Nom du chef d’équipe</label><input type="text" id="ctf-leader-name" name="leaderName" required /><span class="field-error"></span></div>
+                      <div class="field"><label for="ctf-leader-email" data-i18n="form.leaderEmail">E-mail du chef d’équipe</label><input type="email" id="ctf-leader-email" name="leaderEmail" required /><span class="field-error"></span></div>
+                      <div class="field"><label for="ctf-leader-phone" data-i18n="form.leaderPhone">Téléphone du chef d’équipe</label><input type="tel" id="ctf-leader-phone" name="leaderPhone" required /><span class="field-error"></span></div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="form-fieldset">
+                    <legend data-i18n="form.membersLegend">Les 5 membres de l’équipe</legend>
+                    <div id="ctf-members"></div>
+                  </fieldset>
+
+                  <div class="field"><label for="ctf-links" data-i18n="form.linksLabel">Lien du dossier collectif (CV de chaque membre)</label><input type="url" id="ctf-links" name="links" required data-validate="link" data-i18n-placeholder="form.linksPh" placeholder="https://..." /><p class="field-hint" data-i18n="form.linksHint">Un lien commun suffit : dossier Drive, LinkedIn ou GitHub contenant le CV de chaque membre.</p><span class="field-error"></span></div>
+
+                  <div class="field">
+                    <label class="check-field check-highlight"><input type="checkbox" id="ctf-charter" name="charter" required data-error-key="form.errors.charter" /><span data-i18n="form.charterText">Nous acceptons la charte du CTF : les attaques sont limitées aux machines de la compétition, aucune collaboration entre équipes n’est autorisée et chaque membre signe la charte.</span></label>
+                    <span class="field-error"></span>
+                  </div>
+
+                  <p class="form-alert" role="alert" hidden></p>
+                  <button type="submit" class="btn btn-primary btn-lg" data-i18n="reg.ctf.submit">Envoyer la candidature de l’équipe</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- 3. Hackathon team -->
+            <div class="tab-panel" id="panel-reg-hack" role="tabpanel" aria-labelledby="tab-reg-hack" data-panel="hack" hidden>
+              <div class="reg-panel">
+                <div class="reg-panel-head">
+                  <div>
+                    <h3 data-i18n="reg.hack.title">Candidature équipe Hackathon — Jour 2</h3>
+                    <p data-i18n="reg.hack.desc">« L’IA contre la fraude numérique » : 12 équipes de 5 membres (60 participants), un seul parcours par équipe. Dossier collectif avec le CV de chaque membre ; paiement après sélection.</p>
+                  </div>
+                  <span class="reg-price" data-i18n="reg.hack.price">50 DH / participant</span>
+                </div>
+                <p class="status-badge"><span class="status-dot" aria-hidden="true"></span><span data-i18n="reg.badges.hack">Phase 1 · Candidature — sélection sur dossier</span></p>
+
+                <form class="reg-form" data-form="hack" data-ref-prefix="HACK" novalidate>
+                  <div class="form-grid">
+                    <div class="field"><label for="hack-team" data-i18n="form.teamName">Nom de l’équipe</label><input type="text" id="hack-team" name="teamName" required data-i18n-placeholder="form.teamNamePh" placeholder="Ex. : ZeroDay Tanger" /><span class="field-error"></span></div>
+                    <div class="field"><label for="hack-track" data-i18n="form.track">Parcours choisi</label><select id="hack-track" name="track" required><option value="" data-i18n="form.selectPh">Choisir une option</option><option value="A" data-i18n="form.tracks.0">Parcours A — Phishing</option><option value="B" data-i18n="form.tracks.1">Parcours B — Deepfake</option><option value="C" data-i18n="form.tracks.2">Parcours C — Sensibilisation</option></select><span class="field-error"></span></div>
+                  </div>
+
+                  <fieldset class="form-fieldset">
+                    <legend data-i18n="form.leaderLegend">Chef d’équipe (contact principal)</legend>
+                    <div class="form-grid form-grid-3">
+                      <div class="field"><label for="hack-leader-name" data-i18n="form.leaderName">Nom du chef d’équipe</label><input type="text" id="hack-leader-name" name="leaderName" required /><span class="field-error"></span></div>
+                      <div class="field"><label for="hack-leader-email" data-i18n="form.leaderEmail">E-mail du chef d’équipe</label><input type="email" id="hack-leader-email" name="leaderEmail" required /><span class="field-error"></span></div>
+                      <div class="field"><label for="hack-leader-phone" data-i18n="form.leaderPhone">Téléphone du chef d’équipe</label><input type="tel" id="hack-leader-phone" name="leaderPhone" required /><span class="field-error"></span></div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="form-fieldset">
+                    <legend data-i18n="form.membersLegend">Les 5 membres de l’équipe</legend>
+                    <div id="hack-members"></div>
+                  </fieldset>
+
+                  <div class="field"><label for="hack-links" data-i18n="form.linksLabel">Lien du dossier collectif (CV de chaque membre)</label><input type="url" id="hack-links" name="links" required data-validate="link" data-i18n-placeholder="form.linksPh" placeholder="https://..." /><p class="field-hint" data-i18n="form.linksHint">Un lien commun suffit : dossier Drive, LinkedIn ou GitHub contenant le CV de chaque membre.</p><span class="field-error"></span></div>
+
+                  <div class="field"><label for="hack-motivation" data-i18n="form.motivation">Motivation du projet</label><textarea id="hack-motivation" name="motivation" rows="4" required data-i18n-placeholder="form.motivationPh" placeholder="Décrivez brièvement l’idée de l’équipe, le problème visé et l’approche envisagée…"></textarea><span class="field-error"></span></div>
+
+                  <p class="form-alert" role="alert" hidden></p>
+                  <button type="submit" class="btn btn-primary btn-lg" data-i18n="reg.hack.submit">Envoyer la candidature de l’équipe</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- 4. Stand / Club / Guest / Partner -->
+            <div class="tab-panel" id="panel-reg-stand" role="tabpanel" aria-labelledby="tab-reg-stand" data-panel="stand" hidden>
+              <div class="reg-panel">
+                <div class="reg-panel-head">
+                  <div>
+                    <h3 data-i18n="reg.stand.title">Stand, club étudiant, invité ou partenaire</h3>
+                    <p data-i18n="reg.stand.desc">15 stands pour les entreprises et les clubs étudiants (500 DH par stand, 2 inclus dans les packages Gold). Club étudiant pour le Talk &amp; Show Project, invité / VIP, conférencier ou partenaire.</p>
+                  </div>
+                  <span class="reg-price" data-i18n="reg.stand.price">Stand : 500 DH</span>
+                </div>
+                <p class="status-badge"><span class="status-dot" aria-hidden="true"></span><span data-i18n="reg.badges.stand">Demande de stand ou de partenariat — réponse par e-mail</span></p>
+
+                <form class="reg-form" data-form="stand" data-ref-prefix="STAND" novalidate>
+                  <div class="form-grid">
+                    <div class="field"><label for="stand-name" data-i18n="form.fullName">Nom complet</label><input type="text" id="stand-name" name="fullName" autocomplete="name" required data-i18n-placeholder="form.fullNamePh" placeholder="Ex. : Youssef El Amrani" /><span class="field-error"></span></div>
+                    <div class="field"><label for="stand-email" data-i18n="form.email">Adresse e-mail</label><input type="email" id="stand-email" name="email" autocomplete="email" required data-i18n-placeholder="form.emailPh" placeholder="vous@exemple.com" /><span class="field-error"></span></div>
+                    <div class="field"><label for="stand-org" data-i18n="form.org">Université / entreprise</label><input type="text" id="stand-org" name="organization" required data-i18n-placeholder="form.orgPh" placeholder="Ex. : ENSA Tanger" /><span class="field-error"></span></div>
+                    <div class="field"><label for="stand-type" data-i18n="form.orgType">Type de demande</label><select id="stand-type" name="requestType" required><option value="" data-i18n="form.selectPh">Choisir une option</option><option value="stand" data-i18n="form.orgTypes.0">Stand entreprise (500 DH)</option><option value="club" data-i18n="form.orgTypes.1">Club étudiant — Talk &amp; Show Project</option><option value="vip" data-i18n="form.orgTypes.2">Invité(e) / VIP</option><option value="speaker" data-i18n="form.orgTypes.3">Conférencier(ère) / partenaire</option></select><span class="field-error"></span></div>
+                  </div>
+                  <div class="field"><label for="stand-message" data-i18n="form.message">Message</label><textarea id="stand-message" name="message" rows="4" required data-i18n-placeholder="form.messagePh" placeholder="Précisez votre demande, votre organisation et vos attentes…"></textarea><span class="field-error"></span></div>
+
+                  <p class="form-alert" role="alert" hidden></p>
+                  <button type="submit" class="btn btn-primary btn-lg" data-i18n="reg.stand.submit">Envoyer la demande</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Digital Badge Preview -->
+          <aside class="badge-preview" aria-live="polite">
+            <h3 class="badge-preview-title" data-i18n="reg.badgePreview.title">Aperçu du badge numérique</h3>
+            <p class="badge-preview-hint" data-i18n="reg.badgePreview.hint">Tapez votre nom et votre organisation : le badge se met à jour en direct.</p>
+            <div class="badge-card">
+              <div class="badge-card-top">
+                <img src="./assets/logo.png" alt="NorthBridge" width="28" height="28" class="brand-logo" onerror="this.style.display='none';" />
+                <span class="badge-card-brand">NorthBridge</span>
+                <span class="badge-card-year">2027</span>
+              </div>
+              <div class="badge-card-body">
+                <span class="badge-card-role" id="badge-role">Pass Conférences · Jour 1</span>
+                <strong class="badge-card-name" id="badge-name">Votre nom</strong>
+                <span class="badge-card-org" id="badge-org">Votre organisation</span>
+              </div>
+              <div class="badge-card-bottom">
+                <div class="badge-qr" aria-hidden="true">
+                  <svg viewBox="0 0 29 29" width="52" height="52" shape-rendering="crispEdges">
+                    <rect width="29" height="29" fill="#fff"/>
+                    <path fill="#050A14" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM22 0h7v7h-7zM23 1v5h5V1zM24 2h3v3h-3zM0 22h7v7H0zM1 23v5h5v-5zM2 24h3v3H2zM9 1h3v3H9zM13 0h2v4h-2zM17 2h3v2h-3zM8 5h4v2H8zM14 6h4v2h-4zM20 8h3v3h-3zM0 9h3v3H0zM4 10h4v2H4zM10 9h2v4h-2zM13 11h4v3h-4zM19 12h4v2h-4zM25 9h4v2h-4zM8 15h3v3H8zM12 16h2v4h-2zM16 15h3v2h-3zM21 15h3v4h-3zM25 17h4v2h-4zM0 16h2v4H0zM4 15h3v3H4zM16 19h2v4h-2zM19 20h4v2h-4zM25 20h2v4h-2zM8 22h3v2H8zM12 22h2v4h-2zM15 24h3v2h-3zM20 23h3v4h-3zM25 25h2v4h-2zM8 26h4v3H8zM13 27h4v2h-4zM18 27h3v2h-3z"/>
+                  </svg>
+                </div>
+                <div class="badge-meta">
+                  <span class="badge-meta-label" data-i18n="reg.badgePreview.refLabel">Référence</span>
+                  <code class="badge-ref" id="badge-ref">NB27-XXXX</code>
+                  <span class="badge-card-footer" data-i18n="reg.badgePreview.footer">30–31 janvier 2027 · Hôtel Barceló Tanger</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. Volunteers
+         ========================================================================== -->
+    <section id="benevoles" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="vol.eyebrow">Bénévoles</span>
+          <h2 class="section-title" data-i18n="vol.title">Bénévoles — les clubs des écoles partenaires</h2>
+          <p class="section-subtitle" data-i18n="vol.subtitle">Les bénévoles sont fournis par les clubs universitaires des écoles partenaires (ENSA Tanger, FST Tanger, EST Tétouan), coordonnés par un responsable NORTHBRIDGE.</p>
+        </div>
+
+        <div class="vol-layout">
+          <div class="vol-info">
+            <h3 class="vol-subtitle" data-i18n="vol.sourcesTitle">Écoles partenaires</h3>
+            <div class="vol-sources" id="vol-sources"></div>
+            <h3 class="vol-subtitle" data-i18n="vol.rolesTitle">6 missions</h3>
+            <ul class="vol-roles" id="vol-roles"></ul>
+            <p class="vol-note" data-i18n="vol.note">Règle : les bénévoles accueillent, orientent et soutiennent la logistique. Ils n’évaluent pas les équipes et ne prennent aucune décision technique.</p>
+          </div>
+
+          <div class="reg-panel vol-panel">
+            <p class="status-badge"><span class="status-dot" aria-hidden="true"></span><span data-i18n="vol.badge">Recrutement ouvert · Bénévoles</span></p>
+            <h3 data-i18n="vol.formTitle">Formulaire bénévole</h3>
+            <p class="vol-form-desc" data-i18n="vol.formDesc">Indiquez votre école ou club, vos disponibilités et votre mission préférée.</p>
+
+            <form class="reg-form" data-form="volunteer" data-ref-prefix="BEN" novalidate>
+              <div class="form-grid">
+                <div class="field"><label for="vol-name" data-i18n="form.fullName">Nom complet</label><input type="text" id="vol-name" name="fullName" autocomplete="name" required data-i18n-placeholder="form.fullNamePh" placeholder="Ex. : Youssef El Amrani" /><span class="field-error"></span></div>
+                <div class="field"><label for="vol-email" data-i18n="form.email">Adresse e-mail</label><input type="email" id="vol-email" name="email" autocomplete="email" required data-i18n-placeholder="form.emailPh" placeholder="vous@exemple.com" /><span class="field-error"></span></div>
+                <div class="field"><label for="vol-phone" data-i18n="form.phone">Téléphone</label><input type="tel" id="vol-phone" name="phone" autocomplete="tel" required data-i18n-placeholder="form.phonePh" placeholder="+212 6 00 00 00 00" /><span class="field-error"></span></div>
+                <div class="field"><label for="vol-university" data-i18n="form.university">École / club</label><input type="text" id="vol-university" name="university" list="vol-schools" required data-i18n-placeholder="form.universityPh" placeholder="Ex. : ENSA Tanger — Club Cyber" /><datalist id="vol-schools"><option value="ENSA Tanger"></option><option value="FST Tanger"></option><option value="EST Tétouan"></option></datalist><span class="field-error"></span></div>
+                <div class="field"><label for="vol-availability" data-i18n="form.availability">Disponibilité</label><select id="vol-availability" name="availability" required><option value="" data-i18n="form.selectPh">Choisir une option</option><option value="day1" data-i18n="form.avails.0">Jour 1 — Samedi 30 janvier</option><option value="day2" data-i18n="form.avails.1">Jour 2 — Dimanche 31 janvier</option><option value="both" data-i18n="form.avails.2">Les deux jours</option></select><span class="field-error"></span></div>
+                <div class="field"><label for="vol-mission" data-i18n="form.mission">Mission préférée</label><select id="vol-mission" name="mission" required><option value="" data-i18n="form.selectPh">Choisir une option</option><option value="welcome" data-i18n="form.missions.0">Accueil</option><option value="orientation" data-i18n="form.missions.1">Orientation</option><option value="logistics" data-i18n="form.missions.2">Assistance logistique</option><option value="ctf" data-i18n="form.missions.3">Assistance CTF</option><option value="hackathon" data-i18n="form.missions.4">Assistance Hackathon</option><option value="coordination" data-i18n="form.missions.5">Coordination</option></select><span class="field-error"></span></div>
+              </div>
+              <div class="field"><label for="vol-motivation" data-i18n="form.motivation">Motivation du projet</label><textarea id="vol-motivation" name="motivation" rows="4" required data-i18n-placeholder="form.motivationPh" placeholder="Expliquez en quelques lignes pourquoi vous souhaitez rejoindre l’équipe bénévole…"></textarea><span class="field-error"></span></div>
+              <div class="field">
+                <label class="check-field"><input type="checkbox" id="vol-confirm" name="confirm" required data-error-key="form.errors.confirm" /><span data-i18n="form.confirm">Je confirme l’exactitude de ces informations et j’accepte d’être contacté(e) par e-mail ou téléphone au sujet de l’événement.</span></label>
+                <span class="field-error"></span>
+              </div>
+              <p class="form-alert" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary btn-lg" data-i18n="vol.submit">Envoyer ma candidature bénévole</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         8. Team & Units
+         ========================================================================== -->
+    <section id="equipe" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="team.eyebrow">Équipe &amp; Pôles</span>
+          <h2 class="section-title" data-i18n="team.title">L’équipe dirigeante et les 7 pôles</h2>
+          <p class="section-subtitle" data-i18n="team.subtitle">NORTHBRIDGE (SARL initiative) — IT, IA, cybersécurité et robotique.</p>
+        </div>
+
+        <h3 class="subsection-title" data-i18n="team.leadersTitle">Équipe dirigeante</h3>
+        <div class="leaders-grid" id="leaders-grid"></div>
+
+        <h3 class="subsection-title" data-i18n="team.polesTitle">Organisation par pôles</h3>
+        <div class="poles-grid" id="poles-grid"></div>
+
+        <div class="process-block">
+          <h3 class="subsection-title" data-i18n="team.processTitle">Démarche de partenariat</h3>
+          <ol class="process-steps" id="process-steps"></ol>
+          <p class="process-note" data-i18n="team.processNote">Canaux de communication : LinkedIn, Instagram, Facebook, affiches numériques et relais des établissements partenaires — sans budget publicitaire.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         9. Partners & Sponsors
+         ========================================================================== -->
+    <section id="partenaires" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="partners.eyebrow">Partenaires &amp; sponsoring</span>
+          <h2 class="section-title" data-i18n="partners.title">Trois niveaux de sponsoring, 37 500 DH en numéraire</h2>
+          <p class="section-subtitle" data-i18n="partners.subtitle">Gold, Silver et Bronze : des packages clairs, des contreparties concrètes et des prix associés au nom des sponsors.</p>
+        </div>
+
+        <div class="partner-tiers" id="partner-tiers"></div>
+
+        <div class="cash-total">
+          <div>
+            <span class="cash-total-label" data-i18n="partners.cashTotalLabel">Total en numéraire (2 Gold + 3 Silver + 1 Bronze)</span>
+            <p class="cash-total-note" data-i18n="partners.cashTotalNote">Le traiteur partenaire est un Bronze en nature (valeur 2 500 DH), non compté dans les recettes en numéraire.</p>
+          </div>
+          <strong class="cash-total-value" data-i18n="partners.cashTotalValue">37 500 DH</strong>
+        </div>
+
+        <div class="stand-band">
+          <h3 data-i18n="partners.standTitle">Stand — 500 DH</h3>
+          <p data-i18n="partners.standDesc">15 stands : pour toute entreprise ou tout club étudiant. Hors package, sauf stand inclus pour les 2 Gold (13 stands payants × 500 DH = 6 500 DH).</p>
+        </div>
+
+        <h3 class="subsection-title" data-i18n="partners.academicTitle">Partenaires académiques et associatifs</h3>
+        <div class="academic-grid" id="academic-list"></div>
+
+        <h3 class="subsection-title" data-i18n="partners.technicalTitle">Partenaires techniques, logistiques et matériels</h3>
+        <div class="tech-grid" id="technical-list"></div>
+
+        <div class="sponsor-cta-row">
+          <p class="sponsor-note" data-i18n="partners.note">Scénario de planification : les sponsors et partenaires cités sont ceux visés par le projet, sous réserve de la signature des conventions.</p>
+          <a href="#inscription" class="btn btn-primary" data-open-tab="stand" data-i18n="partners.cta">Demander un stand ou un partenariat</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         10. Venue & Budget
+         ========================================================================== -->
+    <section id="lieu" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="gallery.eyebrow">Lieu &amp; Budget</span>
+          <h2 class="section-title" data-i18n="gallery.title">Hôtel Barceló Tanger — lieu, budget et cadre légal</h2>
+          <p class="section-subtitle" data-i18n="gallery.subtitle">Capacité annoncée de 600 personnes en format conférence, 4 espaces.</p>
+        </div>
+
+        <!-- Venue & contact -->
+        <div class="venue-contact">
+          <div class="venue-contact-card">
+            <span class="venue-contact-label" data-i18n="gallery.venue.addressLabel">Adresse</span>
+            <strong class="venue-contact-value">Hôtel Barceló Tanger</strong>
+            <span class="venue-contact-sub">43 Avenue Mohammed VI, Tanger 90000, Maroc</span>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=H%C3%B4tel+Barcel%C3%B3+Tanger" target="_blank" rel="noopener noreferrer" class="venue-map-link" data-i18n="gallery.venue.mapCta">Ouvrir dans Google Maps</a>
+          </div>
+          <div class="venue-contact-card">
+            <span class="venue-contact-label" data-i18n="gallery.venue.emailLabel">E-mail</span>
+            <a href="mailto:contact@northbridge.ma" class="venue-contact-link" data-contact-email>contact@northbridge.ma</a>
+            <span class="venue-contact-sub">NorthBridge — organisation</span>
+          </div>
+          <div class="venue-contact-card">
+            <span class="venue-contact-label" data-i18n="gallery.venue.instagramLabel">Instagram</span>
+            <a href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==" target="_blank" rel="noopener noreferrer" class="venue-contact-link" data-instagram-link>@north.bridgeofficiel</a>
+            <span class="venue-contact-sub">Suivez l’événement</span>
+          </div>
+        </div>
+        <ul class="venue-facts" id="venue-facts"></ul>
+
+        <!-- Venue photos -->
+        <div class="gallery-grid venue-grid">
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./assets/hotel-barcelo-exterior.jpg" data-fallback="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" data-label="Hôtel Barceló Tanger" alt="Hôtel Barceló Tanger — extérieur" data-i18n-alt="gallery.items.exterior.title" width="800" height="500" loading="lazy" decoding="async" onerror="nbImgFallback(this)" />
+              <span class="photo-badge" data-i18n="gallery.badgeVenue">Le lieu</span>
+            </div>
+            <figcaption class="photo-caption">
+              <h3 data-i18n="gallery.items.exterior.title">Hôtel Barceló Tanger</h3>
+              <p data-i18n="gallery.items.exterior.desc">Façade et entrée principale, 43 Avenue Mohammed VI, Tanger.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./assets/hotel-conference-hall.jpg" data-fallback="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" data-label="Grande salle" alt="Grande salle — conférences" data-i18n-alt="gallery.items.hall.title" width="800" height="500" loading="lazy" decoding="async" onerror="nbImgFallback(this)" />
+              <span class="photo-badge" data-i18n="gallery.badgeVenue">Le lieu</span>
+            </div>
+            <figcaption class="photo-caption">
+              <h3 data-i18n="gallery.items.hall.title">Grande salle — conférences</h3>
+              <p data-i18n="gallery.items.hall.desc">Jour 1 — keynotes, conférence, étude de cas, table ronde et remise des certificats.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./assets/hotel-competition-room.jpg" data-fallback="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" data-label="Salle de compétition" alt="Salle de compétition — Hackathon et CTF" data-i18n-alt="gallery.items.room.title" width="800" height="500" loading="lazy" decoding="async" onerror="nbImgFallback(this)" />
+              <span class="photo-badge" data-i18n="gallery.badgeVenue">Le lieu</span>
+            </div>
+            <figcaption class="photo-caption">
+              <h3 data-i18n="gallery.items.room.title">Salle de compétition</h3>
+              <p data-i18n="gallery.items.room.desc">Jour 2 — Hackathon (Salle 1) et CTF (Salle 2), avec Wi-Fi dédié au CTF.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="gallery-grid action-grid">
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./assets/hackathon.jpg" data-fallback="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&amp;fit=crop&amp;w=900&amp;q=70" data-label="Hackathon" alt="Équipes de hackathon" data-i18n-alt="gallery.items.hackathon.title" width="700" height="500" loading="lazy" decoding="async" onerror="nbImgFallback(this)" />
+              <span class="photo-badge" data-i18n="gallery.badgeAction">En action</span>
+            </div>
+            <figcaption class="photo-caption">
+              <h3 data-i18n="gallery.items.hackathon.title">Hackathon</h3>
+              <p data-i18n="gallery.items.hackathon.desc">« L’IA contre la fraude numérique » — 12 équipes développent et pitchent leurs prototypes.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./assets/ctf.jpg" data-fallback="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=900&amp;q=70" data-label="CTF" alt="CTF Opération NorthBridge" data-i18n-alt="gallery.items.ctf.title" width="700" height="500" loading="lazy" decoding="async" onerror="nbImgFallback(this)" />
+              <span class="photo-badge" data-i18n="gallery.badgeAction">En action</span>
+            </div>
+            <figcaption class="photo-caption">
+              <h3 data-i18n="gallery.items.ctf.title">CTF « Opération NorthBridge »</h3>
+              <p data-i18n="gallery.items.ctf.desc">12 équipes sur CTFd, environ 20 épreuves (Web, Crypto, Forensics, IA).</p>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="./assets/workshops.jpg" data-fallback="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&amp;fit=crop&amp;w=900&amp;q=70" data-label="Conférences &amp; échanges" alt="Conférences et échanges" data-i18n-alt="gallery.items.workshops.title" width="700" height="500" loading="lazy" decoding="async" onerror="nbImgFallback(this)" />
+              <span class="photo-badge" data-i18n="gallery.badgeAction">En action</span>
+            </div>
+            <figcaption class="photo-caption">
+              <h3 data-i18n="gallery.items.workshops.title">Conférences &amp; échanges</h3>
+              <p data-i18n="gallery.items.workshops.desc">Experts nationaux, étude de cas, table ronde et networking.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Budget -->
+        <div class="budget-block" id="budget">
+          <div class="budget-head">
+            <span class="section-eyebrow" data-i18n="gallery.budget.eyebrow">Budget prévisionnel</span>
+            <h3 class="budget-title" data-i18n="gallery.budget.title">Budget prévisionnel du sommet</h3>
+            <p class="section-subtitle" data-i18n="gallery.budget.subtitle">Recettes, dépenses et résultat prévisionnel.</p>
+          </div>
+
+          <div class="budget-cards" id="budget-cards"></div>
+
+          <div class="budget-grid">
+            <div class="budget-table-wrap">
+              <h4 class="budget-table-title" data-i18n="gallery.budget.recettesTitle">Recettes</h4>
+              <div class="budget-table-scroll">
+                <table class="budget-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="gallery.budget.colLabel">Poste</th>
+                      <th scope="col" data-i18n="gallery.budget.colDetail">Détail</th>
+                      <th scope="col" class="budget-amount" data-i18n="gallery.budget.colAmount">Montant</th>
+                    </tr>
+                  </thead>
+                  <tbody id="budget-recettes"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="budget-table-wrap">
+              <h4 class="budget-table-title" data-i18n="gallery.budget.depensesTitle">Dépenses</h4>
+              <div class="budget-table-scroll">
+                <table class="budget-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="gallery.budget.colLabel">Poste</th>
+                      <th scope="col" data-i18n="gallery.budget.colDetail">Détail</th>
+                      <th scope="col" class="budget-amount" data-i18n="gallery.budget.colAmount">Montant</th>
+                    </tr>
+                  </thead>
+                  <tbody id="budget-depenses"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <ul class="budget-notes" id="budget-notes"></ul>
+
+          <div class="legal-next-grid">
+            <div class="legal-card">
+              <h4 data-i18n="gallery.budget.legalTitle">Protection des données et droit à l’image</h4>
+              <p data-i18n="gallery.budget.legalText">Documents à rédiger avant l’ouverture des inscriptions : politique de protection des données (loi 09-08, CNDP) et droit à l’image.</p>
+            </div>
+            <div class="legal-card">
+              <h4 data-i18n="gallery.budget.nextTitle">Prochaines étapes</h4>
+              <ul class="next-list" id="budget-next"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         11. FAQ
+         ========================================================================== -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="faq.eyebrow">Questions fréquentes</span>
+          <h2 class="section-title" data-i18n="faq.title">Foire aux questions</h2>
+          <p class="section-subtitle" data-i18n="faq.subtitle">Les réponses essentielles avant de vous inscrire, de candidater ou de venir sur place.</p>
+        </div>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Footer
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#accueil" class="brand">
+          <div class="brand-logo-wrap">
+            <img src="./assets/logo.png" alt="NorthBridge" width="32" height="32" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="brand-logo-fallback" aria-hidden="true">NB</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">NorthBridge</span>
+            <span class="brand-sub" data-i18n="brand.tagline">Tech that connects</span>
+          </div>
+        </a>
+        <p class="footer-tagline" data-i18n="footer.mission">« Where events become opportunities » — NorthBridge connecte les étudiants, les écoles et les entreprises autour de la tech, de l’IA, de la cybersécurité et de la robotique.</p>
+        <p class="footer-event">NorthBridge CyberAI Summit 2027 · 30–31.01.2027 · Hôtel Barceló Tanger</p>
+        <p class="footer-simulation" data-i18n="footer.simulation">Scénario de planification — dossier du 16 décembre 2026.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.navTitle">Navigation</h4>
+        <ul>
+          <li><a href="#accueil" data-i18n="nav.home">Accueil</a></li>
+          <li><a href="#programme" data-i18n="nav.program">Programme</a></li>
+          <li><a href="#competitions" data-i18n="nav.competitions">Compétitions</a></li>
+          <li><a href="#talkshow" data-i18n="nav.talkShow">Talk &amp; Show</a></li>
+          <li><a href="#intervenants" data-i18n="nav.speakers">Intervenants</a></li>
+          <li><a href="#equipe" data-i18n="nav.team">Équipe &amp; Pôles</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.eventTitle">Événement</h4>
+        <ul>
+          <li><a href="#inscription" data-i18n="nav.register">Inscription &amp; Sélection</a></li>
+          <li><a href="#benevoles" data-i18n="nav.volunteers">Bénévoles</a></li>
+          <li><a href="#partenaires" data-i18n="nav.partners">Partenaires</a></li>
+          <li><a href="#lieu" data-i18n="nav.venue">Lieu &amp; Budget</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.contactTitle">Contact</h4>
+        <a href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==" target="_blank" rel="noopener noreferrer" class="footer-ig-btn" data-instagram-link>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span>@north.bridgeofficiel</span>
+        </a>
+        <div class="footer-email-row">
+          <a href="mailto:contact@northbridge.ma" class="footer-email-link" data-contact-email>contact@northbridge.ma</a>
+          <button type="button" id="copy-email-btn" class="email-copy-btn" data-i18n="footer.copyEmail">Copier</button>
+          <span id="copy-email-status" class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <a href="https://northbridge.northbridgetechpulse.workers.dev/" class="btn btn-outline footer-back-btn" data-main-site target="_blank" rel="noopener" data-i18n="footer.back">← Retour au site NorthBridge</a>
+        <p class="footer-legal" data-i18n="footer.legal">NorthBridge — initiative SARL · Tanger, Maroc</p>
+      </div>
+    </div>
+
+    <div class="container footer-privacy">
+      <h4 data-i18n="footer.privacyTitle">Protection des données (loi 09-08 / CNDP)</h4>
+      <p data-i18n="footer.privacy">Les données collectées via les formulaires servent uniquement à l’organisation du NorthBridge CyberAI Summit 2027.</p>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2027 NorthBridge. <span data-i18n="footer.rights">Tous droits réservés.</span></p>
+      <p class="footer-motto" data-i18n="footer.motto">Tech that connects · Where events become opportunities</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       Confirmation modal (reference ID + printable / downloadable summary)
+       ========================================================================== -->
+  <div class="modal-overlay" id="summary-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card" role="document">
+      <div class="modal-head">
+        <span class="modal-check" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+        </span>
+        <div>
+          <p class="modal-brand">NorthBridge CyberAI Summit 2027</p>
+          <h3 id="modal-title" data-i18n="modal.title">Demande enregistrée</h3>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="ref-box">
+          <span class="ref-label" data-i18n="modal.refLabel">Votre référence unique</span>
+          <strong class="ref-value" id="modal-ref">NB27-XXXX-0000</strong>
+        </div>
+        <dl class="summary-list" id="modal-summary"></dl>
+        <p class="modal-note" data-i18n="modal.note">Conservez cette référence. Votre place devient définitive après validation du dossier (pour les compétitions) et paiement du pass.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="print-summary-btn" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span data-i18n="modal.print">Imprimer le récapitulatif</span>
+        </button>
+        <button type="button" id="download-summary-btn" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>
+          <span data-i18n="modal.download">Télécharger le récapitulatif</span>
+        </button>
+        <button type="button" id="modal-close-btn" class="btn btn-outline" data-i18n="modal.close">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./translations.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

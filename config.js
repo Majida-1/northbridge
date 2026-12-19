@@ -6,5 +6,6 @@
 window.NB_CONFIG = Object.freeze({
   instagramUrl: 'https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==',
   instagramHandle: 'north.bridgeofficiel',
-  contactEmail: 'contact@northbridge.ma'
+  contactEmail: 'contact@northbridge.ma',
+  summitEventUrl: 'https://northbridge-summit-2027.pages.dev/'
 });

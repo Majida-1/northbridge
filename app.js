@@ -682,6 +682,13 @@
     var igUrl = config.instagramUrl || 'https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==';
     var igHandle = config.instagramHandle || 'north.bridgeofficiel';
     var email = config.contactEmail || 'contact@northbridge.ma';
+    var summitUrl = config.summitEventUrl || 'https://northbridge-summit-2027.pages.dev/';
+
+    document.querySelectorAll('a[data-summit-link]').forEach(function (link) {
+      link.setAttribute('href', summitUrl);
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    });
 
     document.querySelectorAll('a[data-instagram-link]').forEach(function (link) {
       link.setAttribute('href', igUrl);

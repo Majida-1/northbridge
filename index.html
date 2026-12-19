@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NorthBridge — Where events become opportunities | Tech that connects</title>
+  <meta name="google-site-verification" content="dpHiQC8wws71eYhpRlgeB9YyrT-M8deSLMU9Ltnn2sc" />
   <meta name="description" content="NorthBridge is a Moroccan tech initiative starting from northern Morocco and expanding nationwide to connect students, young tech talents, universities, and companies through hackathons, CTFs, training, and mobile tech festivals." />
   <link rel="icon" type="image/png" href="./assets/logo.png" />
 
@@ -2442,6 +2443,42 @@ textarea:focus {
   font-weight: 600;
 }
 
+/* Summit 2027 Spotlight Banner on Company Website */
+.summit-spotlight-wrap {
+  padding: 0 0 28px;
+}
+
+.summit-spotlight {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 28px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(37, 99, 235, 0.14) 50%, rgba(124, 58, 237, 0.18) 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
+.summit-spotlight h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  margin: 6px 0 8px;
+}
+
+.summit-spotlight p {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+
+@media (min-width: 820px) {
+  .summit-spotlight {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
@@ -2542,6 +2579,9 @@ textarea:focus {
         <a href="#program" class="nav-link" data-i18n="nav.program">Programme</a>
         <a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a>
         <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+        <a href="https://northbridge-summit-2027.pages.dev/" target="_blank" rel="noopener noreferrer" class="nav-link" style="color:var(--cyan);font-weight:700;" data-summit-link>
+          <span data-i18n="nav.summit2027">Summit 2027</span> ↗
+        </a>
       </nav>
 
       <div class="nav-actions">
@@ -2601,6 +2641,9 @@ textarea:focus {
         <a href="#program" class="mobile-nav-link" data-i18n="nav.program">Programme</a>
         <a href="#faq" class="mobile-nav-link" data-i18n="nav.faq">FAQ</a>
         <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
+        <a href="https://northbridge-summit-2027.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-summit-link>
+          <span data-i18n="summitBanner.cta">Accéder au site de l’événement</span> ↗
+        </a>
         <a
           href="https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ=="
           target="_blank"
@@ -2643,12 +2686,11 @@ textarea:focus {
           </p>
 
           <div class="hero-cta-group">
-            <a href="#poles" class="btn btn-primary">
+            <a href="https://northbridge-summit-2027.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-summit-link>
+              <span data-i18n="hero.ctaSummit">CyberAI Summit 2027</span> ↗
+            </a>
+            <a href="#poles" class="btn btn-outline">
               <span data-i18n="hero.ctaExplore">Explore Our 7 Poles</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m12 5 7 7-7 7"></path>
-              </svg>
             </a>
             <a href="#contact" class="btn btn-outline" data-i18n="hero.ctaJoin">Join / Partner With Us</a>
             <a
@@ -2729,6 +2771,24 @@ textarea:focus {
               <span data-i18n="hero.chip2">PFE / PFA &amp; Talent Bridge</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Event Link: NorthBridge CyberAI Summit 2027 -->
+    <section class="summit-spotlight-wrap" aria-label="NorthBridge CyberAI Summit 2027">
+      <div class="container">
+        <div class="summit-spotlight">
+          <div>
+            <span class="section-eyebrow" data-i18n="summitBanner.eyebrow">Événement Phare · 30–31 Janv. 2027 · Tanger</span>
+            <h2 data-i18n="summitBanner.title">NorthBridge CyberAI Summit 2027 — Hôtel Barceló Tanger</h2>
+            <p data-i18n="summitBanner.desc">
+              520+ participants prévus, Conférences, Talk &amp; Show Project, Hackathon IA (« L’IA contre la fraude numérique ») &amp; CTF (« Opération NorthBridge ») avec 21 000 DH de prix.
+            </p>
+          </div>
+          <a href="https://northbridge-summit-2027.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex-shrink:0;" data-summit-link>
+            <span data-i18n="summitBanner.cta">Accéder au site de l’événement</span> ↗
+          </a>
         </div>
       </div>
     </section>
@@ -3749,6 +3809,7 @@ textarea:focus {
       <div class="footer-col">
         <h4 data-i18n="footer.linksTitle">Navigation</h4>
         <ul>
+          <li><a href="https://northbridge-summit-2027.pages.dev/" target="_blank" rel="noopener noreferrer" data-summit-link style="color:var(--cyan);font-weight:700;" data-i18n="nav.summit2027">Summit 2027</a> ↗</li>
           <li><a href="#poles" data-i18n="nav.poles">Pôles</a></li>
           <li><a href="#team" data-i18n="nav.team">Équipe</a></li>
           <li><a href="#sponsors" data-i18n="nav.sponsors">Sponsors</a></li>
@@ -3806,7 +3867,8 @@ textarea:focus {
 window.NB_CONFIG = Object.freeze({
   instagramUrl: 'https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==',
   instagramHandle: 'north.bridgeofficiel',
-  contactEmail: 'contact@northbridge.ma'
+  contactEmail: 'contact@northbridge.ma',
+  summitEventUrl: 'https://northbridge-summit-2027.pages.dev/'
 });
 
   </script>
@@ -3837,10 +3899,17 @@ window.NB_CONFIG = Object.freeze({
       program: 'Program',
       faq: 'FAQ',
       community: 'Community',
-      contact: 'Contact'
+      contact: 'Contact',
+      summit2027: 'Summit 2027'
     },
     cta: {
       instagram: 'Follow @' + igHandle
+    },
+    summitBanner: {
+      eyebrow: 'Flagship Event · Jan 30–31, 2027 · Tangier',
+      title: 'NorthBridge CyberAI Summit 2027 — Hôtel Barceló Tanger',
+      desc: '520+ expected attendees, Keynotes, Talk & Show Project, AI Hackathon ("AI Against Digital Fraud") & CTF ("Operation NorthBridge") with 21,000 DH in prizes.',
+      cta: 'Go to Event Website'
     },
     hero: {
       badge: 'Born in Northern Morocco · Nationwide Tech Tour',
@@ -3849,6 +3918,7 @@ window.NB_CONFIG = Object.freeze({
       description:
         'NorthBridge bridges the gap between ambitious students, young tech talents, universities, and recruiting companies. Starting from Tétouan & Tangier to reach cities across Morocco, we turn live hackathons, CTFs, and training into direct career pathways.',
       ctaExplore: 'Explore Our 7 Poles',
+      ctaSummit: 'CyberAI Summit 2027',
       ctaJoin: 'Join / Partner With Us',
       ctaInstagram: 'Instagram',
       stat1: 'Activity Poles',
@@ -4400,10 +4470,17 @@ window.NB_CONFIG = Object.freeze({
       program: 'Programme',
       faq: 'FAQ',
       community: 'Communauté',
-      contact: 'Contact'
+      contact: 'Contact',
+      summit2027: 'Summit 2027'
     },
     cta: {
       instagram: 'Suivre @' + igHandle
+    },
+    summitBanner: {
+      eyebrow: 'Événement Phare · 30–31 Janv. 2027 · Tanger',
+      title: 'NorthBridge CyberAI Summit 2027 — Hôtel Barceló Tanger',
+      desc: '520+ participants prévus, Conférences, Talk & Show Project, Hackathon IA (« L’IA contre la fraude numérique ») & CTF (« Opération NorthBridge ») avec 21 000 DH de prix.',
+      cta: 'Accéder au site de l’événement'
     },
     hero: {
       badge: 'Né dans le Nord du Maroc · Tournée Tech Nationale',
@@ -4412,6 +4489,7 @@ window.NB_CONFIG = Object.freeze({
       description:
         'NorthBridge relie les étudiants ambitieux, les jeunes talents tech, les écoles/universités et les entreprises qui recrutent. En partant de Tétouan et Tanger pour toucher tout le Maroc, nous transformons hackathons, CTF et formations en passerelles concrètes vers l’emploi.',
       ctaExplore: 'Découvrir nos 7 pôles',
+      ctaSummit: 'CyberAI Summit 2027',
       ctaJoin: 'Rejoindre / Partenaire',
       ctaInstagram: 'Instagram',
       stat1: 'Pôles d’activité',
@@ -5634,6 +5712,13 @@ window.NB_CONFIG = Object.freeze({
     var igUrl = config.instagramUrl || 'https://www.instagram.com/north.bridgeofficiel?hvrq=MTVrYjBxNm9uZHlscQ==';
     var igHandle = config.instagramHandle || 'north.bridgeofficiel';
     var email = config.contactEmail || 'contact@northbridge.ma';
+    var summitUrl = config.summitEventUrl || 'https://northbridge-summit-2027.pages.dev/';
+
+    document.querySelectorAll('a[data-summit-link]').forEach(function (link) {
+      link.setAttribute('href', summitUrl);
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    });
 
     document.querySelectorAll('a[data-instagram-link]').forEach(function (link) {
       link.setAttribute('href', igUrl);
